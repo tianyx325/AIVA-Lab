@@ -1,0 +1,668 @@
+/* ── Awards · academic table (5 columns) ─────────────────────────────
+   获奖名称 / 获奖项目名称 / 参赛成员 / 指导老师 / 年份。
+   每行 <tr> 仍是 .lab-list-item，由 lab-list-filter-engine.js 负责
+   搜索、年份筛选与前端分页（10 条/页）。
+   配色沿用 $lab-table-* 变量，表头使用浅蓝紫底 $lab-award-head-bg。
+   第一列「获奖名称」为链接，进入二级页面 layouts/award/single.html（获奖图片）。
+*/
+
+.lab-list-page--awards {
+  /* 放宽标题/筛选与表格共用的列宽（1120），让六列表格更舒展 */
+  --lab-list-column: #{$lab-award-table-width};
+  padding-bottom: var(--lab-space-7);
+  background: $lab-table-page-bg;
+}
+
+/* 筛选器靠右，与表格右缘对齐 */
+.lab-list-page--awards .lab-list-header .lab-list-filters {
+  justify-content: flex-end;
+  max-width: none;
+}
+
+/* 上下留白收紧：标题带更紧凑，表格紧随其后 */
+.lab-list-page--awards .lab-hub-sticky .lab-list-header {
+  padding-top: var(--lab-space-4);
+  padding-bottom: var(--lab-space-3);
+}
+
+.lab-list-page--awards .lab-hub-filters {
+  padding-bottom: var(--lab-space-3);
+}
+
+/* 表格主体加宽到 1120px：覆盖 sticky 页的居中内边距公式（原公式按 900 列宽），
+   同时去掉多余底部留白，让分页更贴近表格。 */
+body:has(.page-body [data-lab-sticky]) .lab-list-page--awards .lab-list-body {
+  max-width: none;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: max(var(--lab-page-gutter), calc((100% - (#{$lab-award-table-width} + 2 * var(--lab-page-gutter))) / 2 + var(--lab-page-gutter)));
+  padding-right: max(var(--lab-page-gutter), calc((100% - (#{$lab-award-table-width} + 2 * var(--lab-page-gutter))) / 2 + var(--lab-page-gutter)));
+}
+
+.lab-list-page--awards .lab-list-body {
+  padding-top: 0;
+}
+
+.lab-award-table-card {
+  margin-top: 0;
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid $lab-award-line;
+  border-radius: $lab-radius-md;
+  background: $lab-table-surface;
+  box-shadow: 0 2px 12px rgba(38, 52, 73, 0.06);
+}
+
+.lab-award-table {
+  width: 100%;
+  min-width: 880px; /* 窄屏横向滚动，保证五列内容不被挤压截断 */
+  max-width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: $lab-table-title;
+  font-size: $lab-text-xs;
+  box-sizing: border-box;
+}
+
+/* 合计 100：25 + 25 + 22 + 16 + 12
+   列宽只由 <colgroup> 的这组类定义一次，表头与数据行共用。 */
+.lab-award-col--name    { width: 25%; }
+.lab-award-col--project { width: 25%; }
+.lab-award-col--team    { width: 22%; }
+.lab-award-col--advisor { width: 16%; }
+.lab-award-col--year    { width: 12%; }
+
+/* 表头：加高，极浅蓝紫底 */
+.lab-award-table th {
+  padding: var(--lab-space-4) var(--lab-space-3);
+  border-bottom: 1px solid $lab-award-line;
+  background: $lab-award-head-bg;
+  color: $lab-table-title;
+  font-size: $lab-text-xs;
+  font-weight: $lab-weight-semibold;
+  letter-spacing: $lab-tracking-label;
+  line-height: 1.6;
+  text-align: center;
+  vertical-align: middle;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 单元格：上下内边距约 20px，内容自然换行，不设固定行高 */
+.lab-award-table td {
+  padding: 1.15rem var(--lab-space-3);
+  border-top: 1px solid $lab-award-line;
+  line-height: 1.7;
+  vertical-align: middle;
+  background: $lab-table-surface;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* 列对齐：获奖名称 / 获奖项目名称 左对齐；参赛成员 / 指导老师 / 年份 居中；
+   所有单元格（含表头）垂直居中。 */
+.lab-award-table td.lab-award-cell--name,
+.lab-award-table td.lab-award-cell--project {
+  text-align: left;
+}
+
+.lab-award-table th,
+.lab-award-table td.lab-award-cell--team,
+.lab-award-table td.lab-award-cell--advisor,
+.lab-award-table td.lab-award-cell--year {
+  text-align: center;
+}
+
+/* 获奖项目名称仅有占位符「—」时居中 */
+.lab-award-table td.lab-award-cell--project:has(.lab-award-empty:only-child) {
+  text-align: center;
+}
+
+/* .lab-list-item is a flex column for card grids; table rows must stay rows. */
+.lab-award-table tbody tr.lab-list-item {
+  display: table-row;
+}
+
+.lab-award-table tbody tr {
+  transition: background-color 0.18s ease;
+}
+
+.lab-award-table tbody tr:hover,
+.lab-award-table tbody tr:hover td {
+  background: $lab-award-row-hover;
+}
+
+.lab-award-table tbody tr.lab-list-item.is-filtered-out,
+.lab-award-table tbody tr.lab-list-item.is-paged-out {
+  display: none;
+}
+
+/* 获奖名称：加粗标题文字，也是进入获奖图片二级页面的链接 */
+.lab-award-table a.lab-award-name {
+  color: $lab-table-title;
+  font-weight: $lab-weight-semibold;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.lab-award-table a.lab-award-name:hover,
+.lab-award-table a.lab-award-name:focus-visible {
+  color: $lab-award-accent; /* 悬停变为主题蓝紫色 */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* 获奖项目名称 */
+.lab-award-cell--project {
+  color: $lab-table-title;
+}
+
+/* 人名保持完整，不在姓名中间断行 */
+.lab-award-table .lab-award-person {
+  display: inline-block;
+  color: $lab-table-title;
+  white-space: nowrap;
+}
+
+.lab-award-table a.lab-award-person {
+  color: $lab-award-accent;
+  text-decoration: none;
+}
+
+.lab-award-table a.lab-award-person:hover,
+.lab-award-table a.lab-award-person:focus-visible {
+  color: $lab-award-accent-strong;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lab-award-sep {
+  color: $lab-table-muted;
+}
+
+.lab-award-empty {
+  color: $lab-table-muted;
+}
+
+/* 年份：水平 + 垂直居中（td 已是 vertical-align: middle） */
+.lab-award-cell--year {
+  white-space: nowrap;
+  color: $lab-table-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-award-cell--year time {
+  display: inline-block;
+}
+
+/* 空状态由过滤引擎插入，位置在表格卡片之后 */
+.lab-list-page--awards .lab-filter-empty {
+  margin-top: var(--lab-space-4);
+}
+
+/* 底部分页：上一页 / 页码 / 下一页，蓝紫色主题 */
+.lab-list-page--awards .lab-pagination {
+  margin-top: var(--lab-space-4);
+}
+
+.lab-list-page--awards .lab-pagination-list {
+  gap: var(--lab-space-2);
+}
+
+.lab-list-page--awards .lab-pagination-link {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 var(--lab-space-2);
+  border: 1px solid $lab-award-line;
+  border-radius: 8px;
+  background: $lab-table-surface;
+  color: $lab-table-muted;
+  font-size: $lab-text-xs;
+  font-weight: $lab-weight-medium;
+  letter-spacing: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.lab-list-page--awards .lab-pagination-link--text {
+  min-width: auto;
+  padding: 0 var(--lab-space-3);
+  letter-spacing: $lab-tracking-ui;
+}
+
+.lab-list-page--awards .lab-pagination-link:hover:not(.is-disabled):not(.is-current) {
+  border-color: $lab-award-accent-border;
+  background: $lab-award-accent-soft;
+  color: $lab-award-accent-strong;
+}
+
+.lab-list-page--awards .lab-pagination-link.is-current {
+  border-color: $lab-award-accent;
+  background: $lab-award-accent;
+  color: $lab-white;
+  font-weight: $lab-weight-semibold;
+}
+
+.lab-list-page--awards .lab-pagination-link.is-disabled {
+  border-color: $lab-award-line;
+  background: $lab-table-surface;
+  color: color-mix(in srgb, $lab-table-muted 55%, $lab-table-surface);
+  cursor: default;
+}
+
+.lab-list-page--awards .lab-pagination-link:focus-visible {
+  outline: $lab-focus-width solid rgba($lab-award-accent, 0.5);
+  outline-offset: $lab-focus-offset;
+}
+
+/* ═══ 获奖图片二级页面 ═══════════════════════════════════════════════ */
+
+.lab-award-photo-page {
+  padding-top: var(--lab-space-6);
+  padding-bottom: var(--lab-space-8);
+  background: $lab-table-page-bg;
+}
+
+/* 左上角返回按钮：与其它二级页面共用 .lab-back-pill */
+.lab-award-back {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 0 var(--lab-space-3);
+}
+
+.lab-award-crumbs {
+  margin-bottom: var(--lab-space-3);
+}
+
+.lab-award-crumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lab-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: $lab-text-xs;
+  line-height: 1.6;
+}
+
+.lab-award-crumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lab-space-2);
+}
+
+.lab-award-crumb-link {
+  color: $lab-table-link;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.lab-award-crumb-link:hover,
+.lab-award-crumb-link:focus-visible {
+  color: $lab-blue;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lab-award-crumb-sep {
+  color: $lab-table-muted;
+}
+
+.lab-award-crumb-current {
+  color: $lab-table-title;
+  font-weight: $lab-weight-medium;
+}
+
+.lab-award-photo-head {
+  margin-bottom: var(--lab-space-4);
+}
+
+.lab-award-photo-title {
+  margin: 0;
+  color: $lab-table-title;
+  font-size: $lab-text-display-sm;
+  font-weight: $lab-weight-semibold;
+  line-height: $lab-leading-heading;
+}
+
+/* 获奖信息卡 */
+.lab-award-info-card {
+  margin-bottom: var(--lab-space-4);
+  padding: var(--lab-space-4);
+  border: 1px solid $lab-table-line;
+  border-radius: 14px;
+  background: $lab-table-surface;
+  box-shadow: 0 2px 10px rgba(38, 52, 73, 0.05);
+}
+
+.lab-award-info-list {
+  display: grid;
+  gap: var(--lab-space-2);
+  margin: 0;
+}
+
+.lab-award-info-item {
+  display: flex;
+  gap: var(--lab-space-3);
+  align-items: baseline;
+}
+
+.lab-award-info-label {
+  flex: 0 0 7rem;
+  color: $lab-table-muted;
+  font-size: $lab-text-xs;
+  font-weight: $lab-weight-medium;
+  line-height: 1.7;
+}
+
+.lab-award-info-value {
+  margin: 0;
+  color: $lab-table-title;
+  font-size: $lab-text-sm;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.lab-award-info-value--name {
+  font-weight: $lab-weight-semibold;
+}
+
+.lab-award-info-value--year {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 信息卡里的参赛成员 / 指导老师：姓名完整显示，链接用主题蓝紫色 */
+.lab-award-info-value .lab-award-person {
+  display: inline-block;
+  color: $lab-table-title;
+  white-space: nowrap;
+}
+
+.lab-award-info-value a.lab-award-person {
+  color: $lab-award-accent;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.lab-award-info-value a.lab-award-person:hover,
+.lab-award-info-value a.lab-award-person:focus-visible {
+  color: $lab-award-accent-strong;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 证书展示卡 */
+.lab-award-gallery-card {
+  padding: var(--lab-space-5);
+  border: 1px solid $lab-table-line;
+  border-radius: 14px;
+  background: $lab-table-surface;
+  box-shadow: 0 2px 10px rgba(38, 52, 73, 0.05);
+}
+
+.lab-award-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--lab-space-4);
+  border-radius: 10px;
+  background: $lab-table-page-bg;
+}
+
+.lab-award-stage-btn {
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: 6px;
+}
+
+.lab-award-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 6px;
+  background: $lab-table-surface;
+}
+
+.lab-award-nophoto {
+  margin: 0;
+  padding: var(--lab-space-7) var(--lab-space-4);
+  color: $lab-table-muted;
+  font-size: $lab-text-sm;
+  text-align: center;
+}
+
+.lab-award-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--lab-space-3);
+  margin: var(--lab-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-award-thumb-item {
+  margin: 0;
+}
+
+.lab-award-thumb {
+  display: block;
+  width: 7.5rem;
+  height: 4.75rem;
+  padding: 0;
+  border: 2px solid $lab-table-line;
+  border-radius: 8px;
+  background: $lab-table-surface;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lab-award-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lab-award-thumb:hover {
+  border-color: $lab-table-link;
+}
+
+.lab-award-thumb.is-active {
+  border-color: $lab-blue;
+  box-shadow: 0 0 0 2px rgba($lab-blue, 0.18);
+}
+
+/* ── 大图查看（点击证书放大） ─────────────────────────────────────── */
+
+.lab-award-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: $lab-z-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--lab-space-4);
+}
+
+.lab-award-lightbox[hidden] {
+  display: none;
+}
+
+.lab-award-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: $lab-lightbox-backdrop;
+  backdrop-filter: blur(2px);
+}
+
+.lab-award-lightbox-close {
+  position: absolute;
+  top: var(--lab-space-4);
+  right: var(--lab-space-4);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: $lab-lightbox-control;
+  color: $lab-white;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.lab-award-lightbox-close:hover,
+.lab-award-lightbox-close:focus-visible {
+  background: $lab-lightbox-control-hover;
+}
+
+.lab-award-lightbox-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.lab-award-lightbox-img {
+  display: block;
+  margin: auto;
+  max-width: 94vw;
+  max-height: 88vh;
+  object-fit: contain;
+  cursor: zoom-in;
+  border-radius: 6px;
+  background: $lab-table-surface;
+}
+
+.lab-award-lightbox.is-actual .lab-award-lightbox-img {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+body.lab-award-lightbox-open {
+  overflow: hidden;
+}
+
+/* English table: longer titles & full pinyin names need a wider primary
+   column, a slightly narrower year/project mix and tighter leading so rows
+   stay balanced instead of stretching into a tall stack of short lines. */
+html[lang^="en"] {
+  .lab-award-col--name { width: 30%; }
+  .lab-award-col--project { width: 23%; }
+  .lab-award-col--team { width: 21%; }
+  .lab-award-col--advisor { width: 16%; }
+  .lab-award-col--year { width: 10%; }
+
+  .lab-award-table th {
+    letter-spacing: 0.02em;
+  }
+
+  .lab-award-table td {
+    line-height: 1.55;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .lab-award-table a.lab-award-name {
+    line-height: 1.45;
+  }
+}
+
+/* 手机端：筛选器换行，证书展示与信息区纵向排布 */
+@include lab-bp-down(md) {
+  .lab-list-page--awards .lab-list-header .lab-list-filters {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow-x: visible;
+  }
+
+  .lab-list-page--awards .lab-list-header .lab-list-filters .filter-search {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lab-list-page--awards .lab-list-body {
+    margin-top: var(--lab-space-2);
+  }
+
+  .lab-award-table th {
+    padding: var(--lab-space-3) var(--lab-space-2);
+  }
+
+  .lab-award-table td {
+    padding: var(--lab-space-3) var(--lab-space-2);
+  }
+
+  .lab-list-page--awards .lab-pagination-list {
+    gap: var(--lab-space-1);
+  }
+
+  .lab-award-photo-page {
+    padding-top: var(--lab-space-4);
+    padding-bottom: var(--lab-space-6);
+  }
+
+  .lab-award-info-card {
+    padding: var(--lab-space-3);
+  }
+
+  .lab-award-info-item {
+    flex-direction: column;
+    gap: var(--lab-space-1);
+  }
+
+  .lab-award-info-label {
+    flex: none;
+  }
+
+  .lab-award-gallery-card {
+    padding: var(--lab-space-3);
+  }
+
+  .lab-award-stage {
+    padding: var(--lab-space-2);
+  }
+
+  .lab-award-thumb {
+    width: 6rem;
+    height: 3.75rem;
+  }
+
+  .lab-award-lightbox {
+    padding: 0;
+  }
+
+  .lab-award-lightbox-close {
+    top: var(--lab-space-3);
+    right: var(--lab-space-3);
+  }
+}

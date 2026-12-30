@@ -20,7 +20,6 @@ site/.tavily/
 .screenshots/
 *.bak
 *.bak-*
-_awards-table.scss
 
 # Sensitive local files
 codearts-openapi.txt
