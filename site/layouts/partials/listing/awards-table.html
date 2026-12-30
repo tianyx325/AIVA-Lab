@@ -1,0 +1,71 @@
+{{- /*
+  Awards table — 五列：获奖名称 / 获奖项目名称 / 参赛成员 / 指导老师 / 年份
+  每行 <tr> 带 .lab-list-item 与 year-YYYY 类，交由
+  lab-list-filter-engine.js 负责搜索、年份筛选与前端分页（10 条/页）。
+  第一列「获奖名称」是链接，进入该奖项的二级页面
+  （layouts/award/single.html = 获奖图片）。
+  Usage: {{ partial "listing/awards-table.html" (dict "pages" $pages) }}
+*/ -}}
+{{- $pages := .pages -}}
+{{- $isEn := eq site.Language.Lang "en" -}}
+{{- $sep := cond $isEn ", " "、" -}}
+{{- $dash := "—" -}}
+
+<div class="lab-award-table-card" data-lab-filter-root data-page-size="10">
+  <table class="lab-award-table">
+    <colgroup>
+      <col class="lab-award-col lab-award-col--name">
+      <col class="lab-award-col lab-award-col--project">
+      <col class="lab-award-col lab-award-col--team">
+      <col class="lab-award-col lab-award-col--advisor">
+      <col class="lab-award-col lab-award-col--year">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">{{ i18n "lab_awards_col_name" }}</th>
+        <th scope="col">{{ i18n "lab_awards_col_project" }}</th>
+        <th scope="col">{{ i18n "lab_awards_col_team" }}</th>
+        <th scope="col">{{ i18n "lab_awards_col_advisor" }}</th>
+        <th scope="col">{{ i18n "lab_awards_col_year" }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $pages }}
+      {{- $item := . -}}
+      {{- $people := partial "components/award-people.html" (dict "page" $item) -}}
+      {{- $teamNames := $people.team -}}
+      {{- $advNames := $people.advisors -}}
+
+      <tr class="lab-list-item {{ partial "listing/item-classes.html" (dict "section" "award" "item" $item) }}" data-lab-award-row>
+        <td class="lab-award-cell lab-award-cell--name" data-label="{{ i18n "lab_awards_col_name" }}">
+          <a class="lab-award-name" href="{{ $item.RelPermalink }}" data-award-photo>{{ $item.Title }}</a>
+        </td>
+        <td class="lab-award-cell lab-award-cell--project" data-label="{{ i18n "lab_awards_col_project" }}">
+          {{- with $item.Params.project -}}{{ . }}{{- else -}}<span class="lab-award-empty">{{ $dash }}</span>{{- end -}}
+        </td>
+        <td class="lab-award-cell lab-award-cell--team" data-label="{{ i18n "lab_awards_col_team" }}">
+          {{- if $teamNames -}}
+            {{- range $i, $a := $teamNames -}}
+              {{- if $i }}<span class="lab-award-sep" aria-hidden="true">{{ $sep }}</span>{{ end -}}
+              {{- if $a.href -}}<a class="lab-award-person" href="{{ $a.href }}">{{ $a.name }}</a>
+              {{- else -}}<span class="lab-award-person">{{ $a.name }}</span>{{ end -}}
+            {{- end -}}
+          {{- else -}}<span class="lab-award-empty">{{ $dash }}</span>{{- end -}}
+        </td>
+        <td class="lab-award-cell lab-award-cell--advisor" data-label="{{ i18n "lab_awards_col_advisor" }}">
+          {{- if $advNames -}}
+            {{- range $i, $a := $advNames -}}
+              {{- if $i }}<span class="lab-award-sep" aria-hidden="true">{{ $sep }}</span>{{ end -}}
+              {{- if $a.href -}}<a class="lab-award-person" href="{{ $a.href }}">{{ $a.name }}</a>
+              {{- else -}}<span class="lab-award-person">{{ $a.name }}</span>{{ end -}}
+            {{- end -}}
+          {{- else -}}<span class="lab-award-empty">{{ $dash }}</span>{{- end -}}
+        </td>
+        <td class="lab-award-cell lab-award-cell--year" data-label="{{ i18n "lab_awards_col_year" }}">
+          <time datetime="{{ $item.Date.Format "2006" }}">{{ $item.Date.Format "2006" }}</time>
+        </td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

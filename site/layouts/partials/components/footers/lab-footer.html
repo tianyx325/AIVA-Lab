@@ -4,6 +4,49 @@
 {{ $isEn := eq site.Language.Lang "en" }}
 {{ $ui := cond $isEn ($lab.ui_en | default ($lab.ui | default dict)) ($lab.ui | default dict) }}
 {{ $address := cond $isEn ($lab.address_en | default $lab.address) $lab.address }}
+{{ $orgName := cond $isEn ($lab.org_name_en | default $lab.org_name) $lab.org_name }}
+{{ $displayName := cond $isEn ($lab.name_en | default site.Title) ($lab.name | default site.Title) }}
+{{- if .IsHome }}
+<div class="lab-home-footer">
+  <div class="lab-home-footer-inner">
+    <div class="lab-home-footer-main">
+      <div class="lab-home-footer-brand">
+        <a class="lab-home-footer-brand-link lab-home-footer-link" href="{{ site.Home.RelPermalink }}">
+          <img class="lab-home-footer-logo" src="{{ "images/brand/AIVA_XUT_exact_original.svg" | relURL }}" alt="" width="40" height="40" loading="lazy" decoding="async">
+          <span class="lab-home-footer-name">{{ $displayName }}</span>
+        </a>
+      </div>
+      <nav class="lab-home-footer-nav" aria-label="{{ cond $isEn "Footer navigation" "页脚导航" }}">
+        <ul class="lab-home-footer-nav-list">
+          {{ range site.Menus.main }}
+          <li><a class="lab-home-footer-link" href="{{ partial "lab-menu-url.html" .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+      </nav>
+      <div class="lab-home-footer-info">
+        {{ with $lab.email }}
+        <a class="lab-home-footer-link lab-home-footer-email" href="mailto:{{ . }}">{{ . }}</a>
+        {{ end }}
+        {{ with $address }}
+        <span class="lab-home-footer-address">{{ . }}</span>
+        {{ end }}
+        {{ with $orgName }}
+        <span class="lab-home-footer-org">
+          {{- if $lab.org_url -}}
+          <a class="lab-home-footer-link" href="{{ $lab.org_url }}" target="_blank" rel="noopener">{{ . }}</a>
+          {{- else -}}
+          {{ . }}
+          {{- end -}}
+        </span>
+        {{ end }}
+      </div>
+    </div>
+    <div class="lab-home-footer-bottom">
+      <span class="lab-home-footer-copy">© {{ now.Year }} {{ $displayName }}</span>
+    </div>
+  </div>
+</div>
+{{- else }}
 <div class="lab-footer">
   <div class="lab-footer-inner">
     {{ if or $lab.email $address }}
@@ -37,3 +80,4 @@
     {{ end }}
   </div>
 </div>
+{{- end }}

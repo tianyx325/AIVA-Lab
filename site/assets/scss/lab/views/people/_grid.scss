@@ -1,4 +1,4 @@
-﻿/* Layer 5b · people views: member cards, profiles, roles
+/* Layer 5b · people views: member cards, profiles, roles
    Source: template.scss lines 1648-2402 (order-preserving split). */
 /* Shared member cards (homepage + /people/) — whole card is square */
 .home-section.lab-people-section {
@@ -30,45 +30,49 @@
   line-height: $lab-leading-body;
 }
 
+/* Three stacked areas — 导师 / 博士生 / 研究生 — get one generous gap. */
 .lab-people-group + .lab-people-group {
   margin-top: $lab-space-section-sm;
 }
 
+/* Area headings (h2): 导师 / 博士生 / 研究生. Ink + a short blue rule keeps
+   the academic hierarchy quiet but visible. */
 .lab-people-group-title {
-  margin: 0 0 $lab-space-4;
+  margin: 0 0 $lab-space-5;
   text-align: center;
-  font-size: $lab-text-md;
-  font-weight: $lab-weight-medium;
-  letter-spacing: $lab-tracking-xl;
-  color: var(--lab-color-fg-muted);
+  font-size: $lab-text-xl;
+  font-weight: $lab-weight-semibold;
+  letter-spacing: $lab-tracking-wide;
+  line-height: $lab-leading-tight;
+  color: var(--lab-color-fg);
 }
 
-/* Sub-sections inside an aggregated group: 博士生 / 研究生 / 本科生 */
-.lab-people-subgroup-title {
-  margin: $lab-space-block 0 $lab-space-4;
-  text-align: center;
-  font-size: $lab-text-md;
-  font-weight: $lab-weight-medium;
-  letter-spacing: $lab-tracking-xl;
-  color: var(--lab-color-fg-muted);
+.lab-people-group-title::after {
+  content: "";
+  display: block;
+  width: $lab-space-5;
+  height: $lab-focus-width;
+  margin: $lab-space-2 auto 0;
+  border-radius: $lab-radius-pill;
+  background: var(--lab-color-border-brand);
 }
 
-.lab-people-group-title + .lab-people-subgroup-title {
-  margin-top: 0;
+/* Enrollment-cohort labels (h3): 2024级 / 2025级 / 2026级 as soft blue chips. */
+.lab-people-cohort + .lab-people-cohort {
+  margin-top: $lab-space-5;
 }
 
-/* Enrollment-cohort labels (2024级) inside 研究生 */
 .lab-people-cohort-title {
-  margin: $lab-space-block 0 $lab-space-3;
-  text-align: center;
-  font-size: $lab-text-sm;
+  width: fit-content;
+  margin: 0 auto $lab-space-3;
+  padding: $lab-space-1 $lab-space-3;
+  font-size: $lab-text-xs;
   font-weight: $lab-weight-medium;
-  letter-spacing: $lab-tracking-overline-wide;
-  color: var(--lab-color-fg-muted);
-}
-
-.lab-people-subgroup-title + .lab-people-cohort-title {
-  margin-top: 0;
+  letter-spacing: $lab-tracking-ui;
+  line-height: $lab-leading-ui;
+  color: var(--lab-color-brand);
+  background: var(--lab-color-bg-brand-soft);
+  border-radius: $lab-radius-pill;
 }
 
 .lab-people-grid {
@@ -89,7 +93,9 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--lab-card-gap);
+  /* Airier rows; the column gap stays on the shared card-gap token so the
+     5-per-row cap below keeps matching the rendered card widths. */
+  gap: $lab-space-5 var(--lab-card-gap);
   max-width: calc(5 * $lab-row-media-width + 4 * var(--lab-card-gap));
   margin-inline: auto;
 }
@@ -102,20 +108,22 @@ a.lab-member-card,
   align-items: center;
   box-sizing: border-box;
   width: $lab-row-media-width;
-  padding: var(--lab-space-3);
+  padding: $lab-space-4 $lab-space-3 $lab-space-3;
   text-align: center;
   text-decoration: none;
   color: var(--lab-color-fg);
   background: var(--lab-color-bg-raised);
-  border: $lab-hairline solid var(--lab-color-border);
-  border-radius: var(--lab-card-radius);
+  /* Light-blue hairline + soft elevation reads as a calm academic tile */
+  border: $lab-hairline solid var(--lab-color-border-brand);
+  border-radius: $lab-radius-md;
   box-shadow: var(--lab-color-elevate);
-  transition: border-color $lab-transition, box-shadow $lab-transition, transform $lab-duration-pulse ease;
+  transition: border-color $lab-transition, box-shadow $lab-transition,
+    transform $lab-transition;
 }
 
 a.lab-member-card:hover {
   color: var(--lab-color-fg);
-  border-color: var(--lab-color-border-brand);
+  border-color: var(--lab-color-brand);
   box-shadow: var(--lab-color-elevate-hover);
   transform: translateY(-$lab-space-0-5);
 }
@@ -129,22 +137,27 @@ a.lab-member-card:hover {
   max-width: $lab-row-media-width;
 }
 
-/* Phones: five columns would crush the cards — natural wrapping again */
+/* Phones: two tiles per row — full-width enough to read, still compact. */
 @include lab-bp-down(md) {
   .lab-list-page--people .lab-member-card {
-    flex: 0 0 auto;
-    width: $lab-row-media-width;
-    max-width: none;
+    flex: 0 1 calc(50% - #{$lab-space-2});
+    width: auto;
+    max-width: $lab-row-media-width;
+  }
+
+  .lab-people-grid--advisors,
+  .lab-people-grid--students {
+    gap: $lab-space-3;
   }
 }
 
 .lab-member-card-avatar {
   flex: 0 0 auto;
-  width: $lab-member-photo;
-  height: $lab-member-photo;
+  width: $lab-member-photo-card;
+  height: $lab-member-photo-card;
   border-radius: 50%;
   overflow: hidden;
-  border: $lab-hairline solid var(--lab-color-border);
+  border: $lab-hairline solid var(--lab-color-border-brand);
   background: var(--lab-color-bg-subtle);
 }
 
@@ -157,10 +170,12 @@ a.lab-member-card:hover {
 }
 
 .lab-member-card-name {
+  display: block;
   margin: var(--lab-space-2) 0 0;
   max-width: 100%;
-  font-size: $lab-text-base;
-  font-weight: $lab-weight-medium;
+  font-size: $lab-text-sm;
+  font-weight: $lab-weight-semibold;
+  letter-spacing: $lab-tracking-ui;
   line-height: $lab-leading-tight;
   color: var(--lab-color-fg);
   transition: color $lab-duration-quick ease;
@@ -176,6 +191,192 @@ a.lab-member-card:hover .lab-member-card-name {
   font-size: $lab-text-2xs;
   line-height: $lab-leading-ui;
   color: var(--lab-color-fg-muted);
+}
+
+/* Default member card keeps the original stacked anatomy: the body wrapper
+   is transparent so name/role stay direct flex children of the card. */
+.lab-member-card-body {
+  display: contents;
+}
+
+/* Arrow affordance is rendered by the homepage advisor spotlight only. */
+.lab-member-card-arrow {
+  display: none;
+}
+
+/* ── Homepage advisor spotlight ──
+   Three equal horizontal cards in one row (avatar · name/role · chevron);
+   balanced without a lone orphan card. Scoped to the homepage people block
+   so /people/ keeps its compact grid. */
+.lab-page--home .lab-people-section .lab-people-grid--advisors {
+  /* Break out of the 900px text column to span the page column width. */
+  --lab-advisor-grid-w: min(68rem, calc(100% + 2 * var(--lab-page-gutter)));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--lab-space-4);
+  width: var(--lab-advisor-grid-w);
+  max-width: none;
+  margin-left: calc((100% - var(--lab-advisor-grid-w)) / 2);
+  margin-right: 0;
+}
+
+.lab-page--home .lab-people-grid--advisors .lab-member-card {
+  flex: 1 1 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.85rem;
+  width: auto;
+  max-width: none;
+  padding: 1.25rem;
+  text-align: left;
+  border: $lab-hairline solid color-mix(in srgb, var(--lab-color-brand) 12%, transparent);
+  border-radius: $lab-radius-lg;
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--lab-color-bg-raised) 96%, transparent), color-mix(in srgb, var(--lab-color-bg-ice) 70%, transparent));
+  box-shadow:
+    0 $lab-space-1 $lab-space-3 color-mix(in srgb, var(--lab-color-brand) 8%, transparent),
+    0 $lab-space-2 $lab-space-6 color-mix(in srgb, var(--lab-color-brand) 6%, transparent);
+}
+
+.lab-page--home .lab-people-grid--advisors a.lab-member-card:hover {
+  border-color: color-mix(in srgb, var(--lab-color-brand) 38%, transparent);
+  box-shadow:
+    0 $lab-space-2 $lab-space-5 color-mix(in srgb, var(--lab-color-brand) 16%, transparent),
+    0 $lab-space-3 $lab-space-8 color-mix(in srgb, var(--lab-color-brand) 10%, transparent);
+  transform: translateY(-$lab-space-1);
+}
+
+.lab-page--home .lab-people-grid--advisors .lab-member-card-avatar {
+  width: 5rem;
+  height: 5rem;
+  border: $lab-space-1 solid var(--lab-color-bg-raised);
+  box-shadow:
+    0 0 0 $lab-hairline color-mix(in srgb, var(--lab-color-brand) 18%, transparent),
+    0 $lab-space-1 $lab-space-3 color-mix(in srgb, var(--lab-color-brand) 16%, transparent);
+}
+
+.lab-page--home .lab-people-grid--advisors .lab-member-card-avatar.is-placeholder {
+  border-color: color-mix(in srgb, $lab-home-secondary 22%, var(--lab-color-bg-raised));
+  background:
+    radial-gradient(circle at 32% 28%, color-mix(in srgb, $lab-home-secondary 26%, transparent), transparent 62%),
+    color-mix(in srgb, var(--lab-color-bg-brand-soft) 68%, var(--lab-color-bg-raised));
+}
+
+.lab-page--home .lab-people-grid--advisors .lab-member-card-avatar.is-placeholder .lab-member-photo-initial {
+  opacity: 0.8;
+  color: color-mix(in srgb, var(--lab-color-brand) 82%, $lab-home-secondary);
+}
+
+.lab-page--home .lab-people-grid--advisors .lab-member-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lab-space-1);
+  min-width: 0;
+}
+
+.lab-page--home .lab-people-grid--advisors .lab-member-card-name {
+  margin: 0;
+  font-size: $lab-text-lg;
+  font-weight: $lab-weight-semibold;
+  letter-spacing: $lab-tracking-heading;
+  line-height: $lab-leading-tight;
+}
+
+.lab-page--home .lab-people-grid--advisors .lab-member-card-role {
+  margin: 0;
+  font-size: $lab-text-xs;
+  line-height: $lab-leading-snug;
+  text-wrap: balance;
+}
+
+.lab-page--home .lab-people-grid--advisors .lab-member-card-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--lab-color-bg-brand-soft);
+  color: var(--lab-color-brand);
+  font-size: $lab-text-md;
+  line-height: $lab-leading-none;
+  transition:
+    background-color $lab-transition,
+    color $lab-transition,
+    transform $lab-transition;
+}
+
+.lab-page--home .lab-people-grid--advisors .lab-member-card-arrow::before {
+  content: "\203A"; /* › */
+  transform: translateX($lab-optical-nudge);
+}
+
+.lab-page--home .lab-people-grid--advisors a.lab-member-card:hover .lab-member-card-arrow {
+  background: var(--lab-color-brand);
+  color: var(--lab-color-on-brand);
+  transform: translateX($lab-space-0-5);
+}
+
+/* Tablet: one full-width card per row — the horizontal anatomy needs the
+   full measure to keep name and role on one line. */
+@include lab-bp-down(xl) {
+  .lab-page--home .lab-people-section .lab-people-grid--advisors {
+    --lab-advisor-grid-w: min(100%, 42rem);
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 42rem);
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    gap: var(--lab-space-3);
+  }
+
+  .lab-page--home .lab-people-grid--advisors .lab-member-card {
+    gap: var(--lab-space-4);
+    padding: var(--lab-space-4) var(--lab-space-5);
+  }
+
+  .lab-page--home .lab-people-grid--advisors .lab-member-card-avatar {
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+
+  .lab-page--home .lab-people-grid--advisors .lab-member-card-name {
+    font-size: $lab-text-xl;
+  }
+
+  .lab-page--home .lab-people-grid--advisors .lab-member-card-role {
+    font-size: $lab-text-sm;
+  }
+
+  .lab-page--home .lab-people-grid--advisors .lab-member-card-arrow {
+    width: $lab-space-6;
+    height: $lab-space-6;
+    font-size: $lab-text-lg;
+  }
+}
+
+/* Phones: keep the side gutters (never bleed to the viewport edge). */
+@include lab-bp-down(md) {
+  .lab-page--home .lab-people-section .lab-people-grid--advisors {
+    --lab-advisor-grid-w: 100%;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .lab-page--home .lab-people-grid--advisors .lab-member-card {
+    gap: var(--lab-space-3);
+    padding: var(--lab-space-3) var(--lab-space-4);
+  }
+
+  .lab-page--home .lab-people-grid--advisors .lab-member-card-avatar {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
 }
 
 /* No photo: soft wash placeholder + brand-tinted initial */
@@ -219,24 +420,62 @@ a.lab-member-card:hover .lab-member-photo-initial {
 .lab-member-profile {
   --lab-detail-accent: #{$lab-blue};
   --lab-detail-wash: var(--lab-color-bg-brand-soft);
+  /* Clear the fixed navbar, then let the card own the rhythm */
+  padding-top: $lab-space-3;
+  padding-bottom: var(--lab-page-end);
+}
+
+/* One centred white card wraps the identity band and every body section */
+.lab-member-panel {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  padding: $lab-space-5 $lab-space-5 $lab-space-6;
+  background: linear-gradient(160deg, var(--lab-color-bg-raised), var(--lab-color-bg-ice));
+  border: $lab-hairline solid color-mix(in srgb, var(--lab-color-brand) 16%, transparent);
+  border-radius: $lab-radius-lg;
+  box-shadow:
+    0 $lab-space-1 $lab-space-3 color-mix(in srgb, var(--lab-color-brand) 8%, transparent),
+    var(--lab-color-elevate);
+}
+
+/* Brand hairline across the panel top — the same accent language as the
+   homepage stage and list headers. */
+.lab-member-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: $lab-border-emphasis;
+  background: var(--lab-gradient-brand);
 }
 
 .lab-member-identity-band {
-  margin: 0 0 $lab-space-6;
-  padding: $lab-space-5 0 0;
-  background: var(--lab-color-bg);
+  /* Tighten the gap down to the first section (was 6rem combined) */
+  margin: 0 0 $lab-space-4;
+  padding: 0;
+  background: transparent;
 }
 
-.lab-member-identity-band > .container {
-  width: 100%;
-  max-width: var(--lab-page-width);
-  margin: 0 auto;
-  padding-left: var(--lab-page-gutter);
-  padding-right: var(--lab-page-gutter);
+.lab-member-body {
+  min-width: 0;
 }
 
-.lab-member-profile .lab-list-body {
-  max-width: var(--lab-page-width);
+/* First section sits right under the identity band — no doubled top gap */
+.lab-member-body > .lab-member-section:first-child {
+  margin-top: 0;
+}
+
+@include lab-bp-down(md) {
+  .lab-member-profile {
+    padding-top: $lab-space-2;
+  }
+
+  .lab-member-panel {
+    padding: $lab-space-4 $lab-space-3;
+    border-radius: $lab-radius-md;
+  }
 }
 
 /* Avatar left · name / tags right; text column height == avatar */
@@ -255,8 +494,8 @@ $lab-member-avatar-lg: $lab-member-avatar-lg;
   flex: 0 0 auto;
   align-self: flex-start;
   margin: 0;
-  width: $lab-member-avatar-sm;
-  height: $lab-member-avatar-sm;
+  width: 6.5rem;
+  height: 6.5rem;
 }
 
 .lab-member-avatar-img {
@@ -266,8 +505,11 @@ $lab-member-avatar-lg: $lab-member-avatar-lg;
   object-fit: cover;
   object-position: center;
   border-radius: 50%;
-  border: $lab-hairline solid var(--lab-color-border-brand);
+  border: $lab-space-1 solid var(--lab-color-bg-raised);
   background: var(--lab-color-bg-brand-soft);
+  box-shadow:
+    0 0 0 $lab-hairline color-mix(in srgb, var(--lab-color-brand) 20%, transparent),
+    0 $lab-space-2 $lab-space-5 color-mix(in srgb, var(--lab-color-brand) 16%, transparent);
 }
 
 .lab-member-avatar-img.is-square {
@@ -315,13 +557,27 @@ $lab-member-avatar-lg: $lab-member-avatar-lg;
 }
 
 .lab-member-identity-name {
+  position: relative;
   flex: 0 0 auto;
   margin: 0;
+  padding-bottom: $lab-space-2;
   font-size: $lab-text-lg;
   font-weight: $lab-weight-semibold;
   letter-spacing: $lab-tracking-wide;
   line-height: $lab-leading-tight;
   color: var(--lab-color-fg);
+}
+
+/* Short brand rule under the name — one title accent across the site. */
+.lab-member-identity-name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: $lab-space-6;
+  height: $lab-focus-width;
+  border-radius: $lab-radius-pill;
+  background: var(--lab-gradient-brand);
 }
 
 .lab-member-identity-meta {
@@ -330,7 +586,7 @@ $lab-member-avatar-lg: $lab-member-avatar-lg;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: $lab-space-1;
+  gap: $lab-space-2;
   margin: 0;
   max-width: 100%;
   overflow: hidden;

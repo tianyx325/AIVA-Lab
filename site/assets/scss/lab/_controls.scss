@@ -1,7 +1,7 @@
 ﻿/* Layer 4 · shared controls: buttons, page titles, card chrome
    Source: template.scss lines 592-772 (order-preserving split). */
 /* Buttons — 3 variants: wash (solid brand blue CTA) · outline · icon + .btn-sm.
-   The violet accent is never used for .lab-btn--wash. */
+   The lighter blue accent is reserved for vendor buttons. */
 .lab-btn--wash,
 .lab-btn--outline,
 .lab-btn--icon,
@@ -30,7 +30,7 @@
     background-color $lab-transition, opacity $lab-transition;
 }
 
-/* Primary CTA (homepage 研究方向) — brand blue, never the violet accent. */
+/* Primary CTA (homepage 研究方向) — always the brand blue. */
 .lab-btn--wash {
   background-color: var(--lab-color-brand);
   border-color: var(--lab-color-brand);
@@ -127,6 +127,61 @@
   .lab-btn--icon {
     width: $lab-touch-target;
     height: $lab-touch-target;
+  }
+}
+
+/* Second-level page back control — one pill for every detail page:
+   white fill, light-blue hairline, left arrow + 返回. */
+.lab-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: $lab-space-1-5;
+  width: fit-content;
+  margin: 0;
+  padding: $lab-space-2 $lab-space-3;
+  font-size: $lab-text-xs;
+  font-weight: $lab-weight-medium;
+  line-height: $lab-leading-none;
+  letter-spacing: $lab-tracking-ui;
+  color: var(--lab-color-brand);
+  background: var(--lab-color-bg-raised);
+  border: $lab-hairline solid var(--lab-color-border-brand);
+  border-radius: $lab-radius-pill;
+  text-decoration: none;
+  transition: color $lab-transition, background-color $lab-transition,
+    border-color $lab-transition, box-shadow $lab-transition;
+}
+
+.lab-back-pill:hover {
+  color: var(--lab-color-brand);
+  background: var(--lab-color-bg-brand-soft);
+  border-color: var(--lab-color-brand);
+  text-decoration: none;
+}
+
+.lab-back-pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 $lab-focus-width var(--lab-color-brand);
+}
+
+.lab-back-pill-arrow {
+  flex: 0 0 auto;
+  width: $lab-icon-arrow;
+  height: $lab-icon-arrow;
+  transition: transform $lab-transition;
+}
+
+.lab-back-pill:hover .lab-back-pill-arrow {
+  transform: translateX(-$lab-space-0-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-back-pill-arrow {
+    transition: none;
+  }
+
+  .lab-back-pill:hover .lab-back-pill-arrow {
+    transform: none;
   }
 }
 
@@ -361,10 +416,20 @@ a.lab-card.view-card:hover {
   /* DOM order is meta → text; without an explicit order the sparse grid
      cursor would push the constrained-column text onto a second row */
   order: 2;
+  /* Side rail: facts on top, action pills stacked and centred on one axis */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem; /* 12px breathing room between facts / DOI / 代码 */
   align-self: center;
-  justify-content: flex-start;
-  padding: var(--lab-space-4) var(--lab-space-5) var(--lab-space-4) 0;
-  text-align: left;
+  /* Symmetric gutters so the centred stack sits on the rail's true axis */
+  padding: var(--lab-space-4) var(--lab-space-3);
+  text-align: center;
+}
+
+/* Equal-width pills read as one tidy pair under the centred facts */
+.lab-card.view-card.lab-card--media-row .lab-card-link-pill {
+  min-width: 5rem;
 }
 
 /* 15% rail is narrow: venue names wrap onto extra lines rather than being
@@ -425,8 +490,18 @@ a.lab-card.view-card:hover {
     flex: 1 1 auto;
   }
 
+  /* Stacked card: meta sits beside the text again as a compact inline row */
   .lab-card.view-card.lab-card--media-row .lab-card-meta {
     flex: 0 0 auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--lab-space-1);
+    text-align: left;
+  }
+
+  .lab-card.view-card.lab-card--media-row .lab-card-link-pill {
+    min-width: 0;
   }
 }
 

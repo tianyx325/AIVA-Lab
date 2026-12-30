@@ -1,5 +1,57 @@
 ﻿/* Blog stream — empty state (all cards share the standard poster grid) */
 
+@use "sass:math";
+
+/* /blog/ news wall: three centered cards (380×440, 16:9 cover ≈ 214px,
+   28px gaps → 1196px wall), two columns on tablets, one on phones. */
+/* `.container` included so this outranks .lab-page--list .page-body .container
+   (same specificity, declared later) and the 1196px wall actually fits. */
+.lab-list-page--blog .lab-list-body.container {
+  max-width: calc(#{$lab-blog-wall-width} + 2 * var(--lab-page-gutter));
+}
+
+.lab-list-page--blog .lab-list-grid {
+  @include lab-grid-cols(3);
+  gap: $lab-blog-card-gap;
+  max-width: $lab-blog-wall-width;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Blog cards keep the poster skin but take the larger news proportions. */
+.lab-list-page--blog .lab-list-grid .lab-card.view-card {
+  aspect-ratio: #{math.div($lab-blog-card-width, $lab-blog-card-height)};
+}
+
+.lab-list-page--blog .lab-list-grid .lab-card.view-card .lab-card-media {
+  flex: 0 0 auto;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+}
+
+.lab-list-page--blog .lab-list-grid .lab-card.view-card .lab-card-body {
+  flex: 1 1 auto;
+}
+
+/* News cards give the headline and summary more room before truncating. */
+.lab-list-page--blog .lab-list-grid .lab-card.view-card .lab-card-title,
+.lab-list-page--blog .lab-list-grid .lab-card.view-card .lab-card-summary {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+@include lab-bp-down(lg) {
+  .lab-list-page--blog .lab-list-grid {
+    @include lab-grid-cols(2);
+  }
+}
+
+@include lab-bp-down(md) {
+  .lab-list-page--blog .lab-list-grid {
+    @include lab-grid-cols(1);
+  }
+}
+
 .lab-blog-empty {
   display: flex;
   flex-direction: column;

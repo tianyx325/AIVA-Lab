@@ -1,0 +1,294 @@
+/* ── /research/ · 研究方向页 ────────────────────────────────────────
+   标题区 + 双列方向表（30% / 70%）。桌面端真 <table>，平板降档，
+   手机端每行折叠为纵向卡片。所有规则以 .lab-list-page--research /
+   .lab-research-table* 限定，不触及其他页面。 */
+
+/* ── 标题区 ────────────────────────────────────────────────────── */
+/* 默认标题带是 3rem 内边距 + 3rem 外边距，表格上方会空出一大片；
+   这里收成「紧贴下划线 + 适中段后距」。 */
+.lab-list-page--research .lab-list-header {
+  padding-top: var(--lab-space-4);
+  padding-bottom: var(--lab-space-3);
+  margin-bottom: var(--lab-space-5);
+}
+
+.lab-list-page--research .lab-list-title {
+  padding-bottom: $lab-space-3;
+  color: var(--lab-color-fg);
+  font-size: 2rem; /* 36px（根字号 18px） */
+}
+
+/* 标题下的紫色短横线 —— 60 × 3px */
+.lab-list-page--research .lab-list-title::after {
+  width: 60px;
+  height: 3px;
+}
+
+/* 小号英文副标题（仅中文页渲染） */
+.lab-list-page--research .lab-list-subtitle {
+  margin: $lab-space-3 0 0;
+  color: color-mix(in srgb, var(--lab-color-brand) 32%, var(--lab-color-fg-muted));
+  font-size: $lab-text-2xs;
+  font-weight: $lab-weight-medium;
+  letter-spacing: $lab-tracking-xl;
+  line-height: $lab-leading-snug;
+}
+
+/* ── 内容列 ────────────────────────────────────────────────────── */
+/* 表格要 1160px 的伸展空间：页面列宽与 body 上限一起放宽，表格自身
+   再以 max-width 居中，窄屏时自然收缩。 */
+.lab-list-page--research {
+  --lab-list-column: 1160px;
+}
+
+.lab-list-page--research .lab-list-body.container {
+  width: 100%;
+  max-width: calc(1160px + 2 * var(--lab-page-gutter));
+}
+
+/* ── 表格外壳 ─────────────────────────────────────────────────── */
+.lab-research-table-wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  border: 1px solid $lab-award-line;
+  border-radius: 12px;
+  background: $lab-table-surface;
+  box-shadow: $lab-card-shadow;
+  /* 让浅紫表头贴合外圆角，不露出直角 */
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.lab-research-table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: $lab-table-surface;
+  color: $lab-research-body-fg;
+  font-size: $lab-text-sm; /* 18px 正文 */
+  box-sizing: border-box;
+}
+
+/* 30 + 70 = 100；table-layout:fixed 保证列宽不被内容撑开 */
+.lab-research-col--area {
+  width: 30%;
+}
+
+.lab-research-col--detail {
+  width: 70%;
+}
+
+.lab-research-table thead th {
+  padding: $lab-space-3 $lab-space-5;
+  border-bottom: 1px solid $lab-award-line;
+  background: $lab-research-head-bg;
+  color: $lab-award-accent;
+  /* 表头比表体正文高一号（18px），并居中；表体仍左对齐 */
+  font-size: $lab-text-sm;
+  font-weight: $lab-weight-semibold;
+  letter-spacing: $lab-tracking-caps;
+  line-height: $lab-leading-loose;
+  text-align: center;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* 两列之间的细竖线，与行线同一灰度 */
+.lab-research-table thead th + th {
+  border-left: 1px solid $lab-award-line;
+}
+
+/* tbody th = 研究方向，td = 研究内容：左对齐 + 垂直居中 + 长文换行 */
+.lab-research-table tbody th,
+.lab-research-table tbody td {
+  padding: $lab-space-4 $lab-space-5;
+  border-top: 1px solid $lab-award-line;
+  line-height: 1.75;
+  text-align: left;
+  vertical-align: middle;
+  background: transparent;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.lab-research-table tbody td {
+  border-left: 1px solid $lab-award-line;
+  color: $lab-research-body-fg;
+  font-weight: $lab-weight-body;
+}
+
+/* 左侧：紫色编号 + 紫色加粗方向名（≈19px） */
+.lab-research-table tbody th {
+  color: $lab-award-accent;
+  font-weight: $lab-weight-semibold;
+}
+
+.lab-research-num {
+  display: inline-block;
+  min-width: 1.5em;
+  margin-right: $lab-space-2;
+  color: $lab-award-accent;
+  font-size: $lab-research-title-size;
+  font-weight: $lab-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: $lab-tracking-meta;
+}
+
+.lab-research-name {
+  color: $lab-award-accent;
+  font-size: $lab-research-title-size;
+  font-weight: $lab-weight-semibold;
+  text-decoration: none;
+  transition: color $lab-duration-slow ease;
+}
+
+.lab-research-name:hover,
+.lab-research-name:focus-visible {
+  color: $lab-award-accent-strong;
+  text-decoration: none;
+}
+
+/* 行悬停：极浅紫底 + 0.24s 过渡，不做缩放/位移 */
+.lab-research-table tbody tr {
+  transition: background-color $lab-duration-slow ease;
+}
+
+.lab-research-table tbody tr:hover,
+.lab-research-table tbody tr:hover th,
+.lab-research-table tbody tr:hover td {
+  background: $lab-award-row-hover;
+}
+
+/* ── 平板：字号与内边距各降一档 ───────────────────────────────── */
+@include lab-bp-down(lg) {
+  .lab-research-table thead th {
+    padding: $lab-space-2 $lab-space-4;
+  }
+
+  .lab-research-table tbody th,
+  .lab-research-table tbody td {
+    padding: $lab-space-3 $lab-space-4;
+    font-size: $lab-text-sm;
+    line-height: 1.7;
+  }
+
+  .lab-research-num,
+  .lab-research-name {
+    font-size: $lab-text-sm;
+  }
+}
+
+/* ── 手机：每行折叠成纵向卡片 ─────────────────────────────────── */
+@include lab-bp-down(md) {
+  .lab-research-table-wrap {
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .lab-research-table,
+  .lab-research-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  /* 手机上不保留表头与列宽，内容自然流动 */
+  .lab-research-table colgroup,
+  .lab-research-table thead {
+    display: none;
+  }
+
+  .lab-research-table tbody tr {
+    display: block;
+    padding: $lab-space-4;
+    border: 1px solid $lab-award-line;
+    border-radius: 12px;
+    background: $lab-table-surface;
+  }
+
+  .lab-research-table tbody tr + tr {
+    margin-top: $lab-space-3;
+  }
+
+  .lab-research-table tbody th,
+  .lab-research-table tbody td {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  /* 先方向名称、后研究内容 */
+  .lab-research-table tbody td {
+    margin-top: $lab-space-2;
+  }
+
+  .lab-research-table tbody th {
+    line-height: $lab-leading-snug;
+  }
+}
+
+/* ── 深色模式 ─────────────────────────────────────────────────── */
+.dark .lab-research-table-wrap {
+  border-color: var(--lab-color-border);
+  background: var(--lab-color-bg-raised);
+  box-shadow: var(--lab-color-elevate);
+}
+
+.dark .lab-research-table {
+  background: var(--lab-color-bg-raised);
+  color: var(--lab-color-fg);
+}
+
+.dark .lab-research-table thead th {
+  border-bottom-color: var(--lab-color-border);
+  background: color-mix(in srgb, var(--lab-color-brand) 12%, var(--lab-color-bg-raised));
+  color: var(--lab-color-fg);
+}
+
+.dark .lab-research-table thead th + th {
+  border-left-color: var(--lab-color-border);
+}
+
+.dark .lab-research-table tbody th,
+.dark .lab-research-table tbody td {
+  border-top-color: var(--lab-color-border);
+}
+
+.dark .lab-research-table tbody td {
+  border-left-color: var(--lab-color-border);
+  color: var(--lab-color-fg-muted);
+}
+
+.dark .lab-research-num,
+.dark .lab-research-name {
+  color: var(--lab-color-brand-strong);
+}
+
+.dark .lab-research-name:hover,
+.dark .lab-research-name:focus-visible {
+  color: var(--lab-color-fg);
+}
+
+.dark .lab-list-page--research .lab-list-subtitle {
+  color: color-mix(in srgb, var(--lab-color-brand) 45%, var(--lab-color-fg-muted));
+}
+
+.dark .lab-research-table tbody tr:hover,
+.dark .lab-research-table tbody tr:hover th,
+.dark .lab-research-table tbody tr:hover td {
+  background: var(--lab-color-bg-subtle);
+}
+
+@include lab-bp-down(md) {
+  .dark .lab-research-table tbody tr {
+    border-color: var(--lab-color-border);
+    background: var(--lab-color-bg-raised);
+  }
+}

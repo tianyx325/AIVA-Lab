@@ -44,8 +44,10 @@
 }
 
 .lab-contact-section-title {
+  position: relative;
   @include lab-font-serif;
   margin: 0 0 $lab-space-5;
+  padding-left: $lab-space-3;
   font-size: $lab-text-lg;
   font-weight: $lab-weight-heading;
   letter-spacing: $lab-tracking-heading;
@@ -53,28 +55,67 @@
   color: var(--lab-color-fg);
 }
 
-/* Subgrid: title / lead / list share one row track across columns so
-   content baselines match even when copy lengths differ. */
+/* Same left accent bar as the member profile section titles. */
+.lab-contact-section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: $lab-border-emphasis;
+  height: 1.1em;
+  border-radius: $lab-radius-pill;
+  background: var(--lab-gradient-brand);
+}
+
+/* Three equal-height admission cards (icon + label head, lead, blue-dot list) */
 .lab-contact-admit-grid {
-  display: grid;
-  @include lab-grid-cols(3);
-  grid-template-rows: auto auto 1fr;
-  align-items: stretch;
-  column-gap: $lab-space-6;
-  row-gap: $lab-space-3;
+  @include lab-card-grid(3);
 }
 
 .lab-contact-admit-col {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 3;
+  display: flex;
+  flex-direction: column;
+  gap: $lab-space-3;
   min-width: 0;
-  padding: 0;
+  padding: $lab-space-3;
+  background: var(--lab-color-bg-raised);
+  border: $lab-hairline solid var(--lab-color-border);
+  border-radius: $lab-radius-md;
+  box-shadow: var(--lab-color-elevate);
+}
+
+.lab-contact-admit-head {
+  display: flex;
+  align-items: center;
+  gap: $lab-space-2;
+  min-width: 0;
+}
+
+.lab-contact-admit-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: $lab-radius-sm;
+  background: var(--lab-color-bg-brand-soft);
+  color: var(--lab-color-brand);
+}
+
+/* Vendor `svg { fill: currentColor }` must not flood the outline glyphs */
+.lab-contact-admit-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
 }
 
 .lab-contact-admit-title {
   @include lab-font-sans;
   margin: 0;
+  min-width: 0;
   font-size: $lab-text-md;
   font-weight: $lab-weight-semibold;
   letter-spacing: $lab-tracking-label;
@@ -83,39 +124,45 @@
 }
 
 .lab-contact-admit-lead {
-  @include lab-type-body;
   margin: 0;
+  font-size: $lab-text-sm;
+  line-height: $lab-leading-body;
   color: var(--lab-color-fg-muted);
 }
 
 .lab-contact-admit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  align-self: stretch;
 }
 
+/* Row = 18px pale-blue badge (6px brand dot) + text; no black list markers */
 .lab-contact-admit-list li {
-  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: $lab-space-2;
   margin: 0;
-  padding: $lab-space-2 0 $lab-space-2 $lab-space-4;
-  @include lab-type-body;
+  padding: 0;
+  font-size: $lab-text-sm;
+  line-height: $lab-leading-body;
   color: var(--lab-color-fg);
-}
-
-.lab-contact-admit-list li + li {
-  margin-top: $lab-space-1;
+  /* Avoid a lone trailing character on the second line */
+  text-wrap: pretty;
+  overflow-wrap: break-word;
 }
 
 .lab-contact-admit-list li::before {
   content: "";
-  position: absolute;
-  left: 0;
-  top: calc(#{$lab-space-2} + $lab-space-em-sm);
-  width: $lab-space-1;
-  height: $lab-space-1;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.25em;
   border-radius: 50%;
-  background: var(--lab-color-fg-muted);
+  background-color: var(--lab-color-bg-brand-soft);
+  background-image: radial-gradient(circle at center, var(--lab-color-brand) 0 3px, transparent 3.5px);
 }
 
 .lab-mailto-toast {
@@ -189,28 +236,8 @@
 }
 
 @include lab-bp-down(lg) {
-  .lab-contact-admit-grid,
   .lab-contact-ways-meta {
     grid-template-columns: 1fr;
-    grid-template-rows: none;
-    gap: 0;
-  }
-
-  .lab-contact-admit-col {
-    display: flex;
-    flex-direction: column;
-    grid-row: auto;
-    row-gap: $lab-space-3;
-    padding: 0 0 $lab-space-5;
-    margin: 0 0 $lab-space-5;
-  }
-
-  .lab-contact-admit-col:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  .lab-contact-ways-meta {
     gap: $lab-space-5;
   }
 }

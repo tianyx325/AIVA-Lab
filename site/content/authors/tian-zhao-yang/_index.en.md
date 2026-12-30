@@ -13,9 +13,9 @@ user_groups:
 enroll_year: 2026
 ---
 
-**Zhaoyang Tian** is an **M.S. student** at the School of Computer Science and Engineering, Xi'an University of Technology, supervised by Professor Zhaolin Xiao.
+**Zhaoyang Tian** is an **M.S. student** in the School of Computer Science and Technology, Xi'an University of Technology, advised by Prof. Zhaolin Xiao.
 
-**Research Focus:** Event-camera depth estimation
+**Research:** Event-camera depth estimation
 
 **Study and Research**
 

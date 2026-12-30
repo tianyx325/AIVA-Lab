@@ -14,7 +14,7 @@ From November 10–14, 2026, ACM Multimedia 2026 was held in Rio de Janeiro. Our
 
 ## Authors
 
-Guangbin Zhou (Ph.D. student / first author), Zhaolin Xiao (advisor / corresponding author), Wengai Li, Haonan Su, and Lifeng He (Aichi Prefectural University).
+Guangbin Zhou (Ph.D. student, first author), Zhaolin Xiao (advisor, corresponding author), Wengai Li, Haonan Su, and Lifeng He (Aichi Prefectural University).
 
 ## Key finding
 
@@ -22,16 +22,16 @@ Joint low-light detail enhancement and deblurring exhibits a Sequential Inductiv
 
 ![Sequential inductive bias in joint low-light enhancement and deblurring](gallery/01.jpg "Figure 1. Sequential inductive bias in joint low-light image detail enhancement and deblurring")
 
-The result drew interest from researchers during the conference.
+The work drew interest from attendees at the conference.
 
 ![Conference photo of the paper authors](gallery/02.jpg "Figure 2. Conference photo of the paper authors")
 
 ## Venue and funding
 
-ACM MM is a premier multimedia venue (CCF-A). This edition received 7,103 valid submissions and accepted 1,703 papers (23.9%). Supported by NSFC 62371389 and Shaanxi Education Department grant 25JK0382.
+ACM MM is a premier multimedia venue (CCF-A). This edition received 7,103 valid submissions and accepted 1,703 papers (23.9%). This work was supported by NSFC grant 62371389 and Shaanxi Education Department grant 25JK0382.
 
 **Paper:** [https://doi.org/10.1145/3767308.3836239](https://doi.org/10.1145/3767308.3836239)
 
 **Code:** [https://github.com/simpleOnly1/DDSNet](https://github.com/simpleOnly1/DDSNet)
 
-**Citation:** Guangbin Zhou, Zhaolin Xiao, Wengai Li, Haonan Su, and Lifeng He. Enhance-Then-Deblur: Revealing the Sequential Inductive Bias in Joint Low-Light Image Enhancement and Deblurring [C]. In Proceedings of the 34th ACM International Conference on Multimedia (MM '26). Rio de Janeiro, Brazil, 2026, pp. 15852–15860.
+**Citation:** Guangbin Zhou, Zhaolin Xiao, Wengai Li, Haonan Su, and Lifeng He. Enhance-Then-Deblur: Revealing the Sequential Inductive Bias in Joint Low-Light Image Enhancement and Deblurring. In Proceedings of the 34th ACM International Conference on Multimedia (MM '26). Rio de Janeiro, Brazil, 2026, pp. 15852–15860.

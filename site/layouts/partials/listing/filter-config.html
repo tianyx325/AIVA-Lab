@@ -44,7 +44,7 @@
 {{- end -}}
 
 {{- if $filterable -}}
-  {{- $selects = $selects | append (dict "label" $lblYear "group" "year" "all" $lblYear "options" (partial "listing/collect-years.html" (dict "pages" $pages "scratch" (newScratch)))) -}}
+  {{- $selects = $selects | append (dict "label" $lblYear "group" "year" "all" $lblYear "options" (partial "listing/collect-years.html" (dict "pages" $pages "scratch" (newScratch) "section" $section))) -}}
 {{- end -}}
 
 {{- /* Per-year counts for the year group heads (papers / patents). */ -}}

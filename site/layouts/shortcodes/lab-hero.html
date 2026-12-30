@@ -1,56 +1,80 @@
 {{- /*
-  Homepage hero. Brand/lead follow active language (site.Title + params.lead).
-  Intro body + build-time aggregated stats + dual CTAs.
+  Homepage hero · campus masthead.
+  Left: wordmark (trailing 实验室 in blue-purple gradient) + research motto
+        + 2-line intro + dual CTAs.
+  Right: the original XAUT campus-gate photo (with spring blossoms) — copied
+        verbatim to static/images/campus-entrance.png; soft left fade & rounded
+        edge are CSS-only so the photo itself stays untouched.
+  The faculty team follows immediately in the next landing section.
 */ -}}
 {{- $lab := site.Params.lab | default dict -}}
 {{- $is_en := eq site.Language.Lang "en" -}}
 {{- $name := site.Title | default ($lab.name | default "") -}}
-{{- $tagline := $lab.tagline | default "" -}}
-{{- $leadDefault := cond $is_en ($lab.lead_en | default ($lab.lead | default "")) ($lab.lead | default "") -}}
-{{- $lead := site.Params.lead | default $leadDefault -}}
-{{- $intro := site.Params.intro | default "" -}}
-<div class="lab-hero">
-  <h1 class="lab-hero-brand">{{- $name -}}</h1>
-  {{- with $tagline -}}
-  <p class="lab-hero-title">{{- . -}}</p>
-  {{- end -}}
-  {{- with $lead -}}
-  <p class="lab-hero-lead">{{- . -}}</p>
-  {{- end -}}
-  {{- with $intro -}}
-  <p class="lab-hero-intro">{{- . -}}</p>
-  {{- end -}}
-{{- /* Stats block is gated: hidden by default, enable via
-      params.lab.show_hero_stats: true (counts stay build-time aggregated) */ -}}
-{{- if site.Params.lab.show_hero_stats | default false -}}
-{{- $pubs := len (where site.RegularPages "Section" "publications") -}}
-{{- $pats := len (where site.RegularPages "Section" "patent") -}}
-{{- $awds := len (where site.RegularPages "Section" "award") -}}
-{{- $team := len (where site.Pages "Section" "authors") -}}
-  <dl class="lab-hero-stats">
-    {{- /* Count-up a11y: .sr-only span always holds the real value for screen
-        readers; the visible span (aria-hidden) is what lab-reveal.js animates
-        from 0 — AT never hears the intermediate counts. */ -}}
-    <div class="lab-hero-stat">
-      <dt class="lab-hero-stat-num"><span class="sr-only">{{ $pubs }}</span><span class="lab-hero-stat-count" aria-hidden="true">{{ $pubs }}</span></dt>
-      <dd class="lab-hero-stat-label">{{ cond $is_en "Papers" "论文" }}</dd>
-    </div>
-    <div class="lab-hero-stat">
-      <dt class="lab-hero-stat-num"><span class="sr-only">{{ $pats }}</span><span class="lab-hero-stat-count" aria-hidden="true">{{ $pats }}</span></dt>
-      <dd class="lab-hero-stat-label">{{ cond $is_en "Patents" "专利" }}</dd>
-    </div>
-    <div class="lab-hero-stat">
-      <dt class="lab-hero-stat-num"><span class="sr-only">{{ $awds }}</span><span class="lab-hero-stat-count" aria-hidden="true">{{ $awds }}</span></dt>
-      <dd class="lab-hero-stat-label">{{ cond $is_en "Awards" "获奖" }}</dd>
-    </div>
-    <div class="lab-hero-stat">
-      <dt class="lab-hero-stat-num"><span class="sr-only">{{ $team }}</span><span class="lab-hero-stat-count" aria-hidden="true">{{ $team }}</span></dt>
-      <dd class="lab-hero-stat-label">{{ cond $is_en "Members" "成员" }}</dd>
-    </div>
-  </dl>
+{{- $accent := cond $is_en "Lab" "实验室" -}}
+{{- $motto := cond $is_en "Depth Perception · Intelligent Applications · Action Understanding" "深度感知 · 智能应用 · 动作理解" -}}
+{{- $lead := cond $is_en "Research on large models and agents, low-light vision, depth estimation, and human action recognition — exploring frontier technologies in artificial intelligence and computer vision." "聚焦大模型与智能体、弱光视觉、深度估计及人体动作识别等研究领域，探索人工智能与计算机视觉前沿技术。" -}}
+{{- /* Two-line wordmark. Keep the connector 「与」 on the first line so it
+       never dangles at the start of line two (人工智能视觉 / 与应用实验室). */ -}}
+{{- $n := strings.RuneCount $name -}}
+{{- $cut := div $n 2 -}}
+{{- if and (not $is_en) (gt $n 4) -}}
+  {{- $cut = add $cut 1 -}}
 {{- end -}}
-  <div class="lab-hero-actions">
-    <a class="lab-btn--wash" href="{{ "research/" | relLangURL }}">{{ cond $is_en "Research" "研究方向" }}</a>
-    <a class="lab-btn--outline" href="{{ "contact/" | relLangURL }}">{{ cond $is_en "Join us" "加入我们" }}</a>
+{{- $lineOne := substr $name 0 $cut -}}
+{{- $lineTwo := substr $name $cut -}}
+{{- $lineTwoRest := $lineTwo -}}
+{{- $lineTwoTail := "" -}}
+{{- if and (gt $n 4) (hasSuffix $lineTwo $accent) -}}
+  {{- $lineTwoRest = strings.TrimSuffix $accent $lineTwo -}}
+  {{- $lineTwoTail = $accent -}}
+{{- end -}}
+{{- $enRest := $name -}}
+{{- $enTail := "" -}}
+{{- if and (gt $n 2) (hasSuffix $name $accent) -}}
+  {{- $enRest = strings.TrimSuffix $accent $name -}}
+  {{- $enTail = $accent -}}
+{{- end -}}
+<div class="lab-hero-stage">
+  <div class="lab-hero">
+    <div class="lab-hero-copy">
+      <h1 class="lab-hero-brand">
+        {{- if $is_en -}}
+        <span class="lab-hero-brand-line">
+          {{- $enRest -}}
+          {{- with $enTail -}}<span class="lab-hero-brand-accent">{{ . }}</span>{{- end -}}
+        </span>
+        {{- else -}}
+        <span class="lab-hero-brand-line">{{- $lineOne -}}</span>
+        <span class="lab-hero-brand-line">
+          {{- $lineTwoRest -}}
+          {{- with $lineTwoTail -}}<span class="lab-hero-brand-accent">{{ . }}</span>{{- end -}}
+        </span>
+        {{- end -}}
+      </h1>
+
+      <p class="lab-hero-motto">{{ $motto }}</p>
+      <p class="lab-hero-lead">{{ $lead }}</p>
+
+      <div class="lab-hero-actions">
+        <a class="lab-btn--wash lab-hero-cta" href="{{ "research/" | relLangURL }}">
+          <span>{{ cond $is_en "Research" "研究方向" }}</span>
+          <span class="lab-hero-cta-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="lab-btn--outline lab-hero-cta" href="{{ "contact/" | relLangURL }}">
+          <span class="lab-hero-cta-users" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span>{{ cond $is_en "Join us" "加入我们" }}</span>
+        </a>
+      </div>
+    </div>
+
+    <figure class="lab-hero-photo">
+      <img src="{{ "images/campus-entrance.png" | relURL }}"
+           alt="{{ cond $is_en "Xi'an University of Technology campus gate framed by spring blossoms" "西安理工大学校门与春日紫花" }}"
+           width="2612" height="1636" loading="eager" fetchpriority="high" decoding="async">
+    </figure>
   </div>
 </div>

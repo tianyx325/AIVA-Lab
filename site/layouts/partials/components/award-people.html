@@ -1,0 +1,38 @@
+{{- /*
+  Resolve an award page's 参赛成员 (team) and 指导老师 (advisors).
+  Explicit `advisors` param wins; otherwise authors whose profile has an
+  advisor user_group move to advisors, the rest stay in team.
+  Returns dict "team" / "advisors" — each a slice of {name, href} dicts
+  produced by resolve-author.html.
+  Usage: {{ partial "components/award-people.html" (dict "page" $item) }}
+*/ -}}
+{{- $item := .page -}}
+{{- $advisorGroups := slice "导师" "Faculty" "Advisor" "Advisors" "Supervisor" -}}
+{{- $team := slice -}}
+{{- $adv := slice -}}
+{{- $hasAdvisorsParam := isset $item.Params "advisors" -}}
+{{- with $item.Params.advisors -}}
+  {{- range . -}}
+    {{- $adv = $adv | append (partial "components/resolve-author.html" (dict "id" .)) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $item.Params.authors -}}
+  {{- $id := . -}}
+  {{- $isAdv := false -}}
+  {{- if not $hasAdvisorsParam -}}
+    {{- with site.GetPage (printf "/authors/%s" (urlize (printf "%v" $id))) -}}
+      {{- with .Params.user_groups -}}
+        {{- range . -}}
+          {{- if in $advisorGroups . -}}{{- $isAdv = true -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $res := partial "components/resolve-author.html" (dict "id" $id) -}}
+  {{- if $isAdv -}}
+    {{- $adv = $adv | append $res -}}
+  {{- else -}}
+    {{- $team = $team | append $res -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "team" $team "advisors" $adv) -}}

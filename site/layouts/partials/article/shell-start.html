@@ -4,6 +4,9 @@
   {{- with .File }}{{ with .Dir }}{{ $vtMedia = printf "lab-vt-media-%d" (hash.FNV32a .) }}{{ end }}{{ end -}}
   <header class="lab-article-header"{{ with $vtMedia }} style="view-transition-name:{{ . }}"{{ end }}>
     <div class="container">
+      <div class="lab-article-back">
+        {{ partial "components/back-link.html" (dict "page" .) }}
+      </div>
       {{- $vtName := "" -}}
       {{- with .File }}{{ with .Dir }}{{ $vtName = printf "lab-vt-%d" (hash.FNV32a .) }}{{ end }}{{ end -}}
       <h1 class="lab-article-title"{{ with $vtName }} style="view-transition-name:{{ . }}"{{ end }}>{{ .Title }}</h1>

@@ -1,0 +1,71 @@
+{{- /*
+  Patents table — 六列：专利名称 / 发明人 / 专利号 / 全文链接 / PDF / 年份
+  每行 <tr> 带 .lab-list-item 与 year-YYYY 类，交由
+  lab-list-filter-engine.js 负责搜索、年份筛选与前端分页（10 条/页）。
+  年份取原始申请年份（application_date），缺失时退回 date。
+  Usage: {{ partial "listing/patents-table.html" (dict "pages" $pages) }}
+*/ -}}
+{{- $pages := .pages -}}
+{{- $isEn := eq site.Language.Lang "en" -}}
+{{- $sep := cond $isEn ", " "、" -}}
+{{- $none := i18n "lab_empty_none" -}}
+
+<div class="lab-patent-table-card" data-lab-filter-root data-page-size="10">
+  <table class="lab-patent-table">
+    <colgroup>
+      <col class="lab-patent-col lab-patent-col--title">
+      <col class="lab-patent-col lab-patent-col--inventors">
+      <col class="lab-patent-col lab-patent-col--number">
+      <col class="lab-patent-col lab-patent-col--fulltext">
+      <col class="lab-patent-col lab-patent-col--pdf">
+      <col class="lab-patent-col lab-patent-col--year">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">{{ i18n "lab_patents_col_title" }}</th>
+        <th scope="col">{{ i18n "lab_label_inventors" }}</th>
+        <th scope="col">{{ i18n "lab_patent_number" }}</th>
+        <th scope="col">{{ i18n "lab_patents_col_fulltext" }}</th>
+        <th scope="col">PDF</th>
+        <th scope="col">{{ i18n "lab_awards_col_year" }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $pages }}
+      {{- $item := . -}}
+      {{- $year := $item.Date.Format "2006" -}}
+      {{- with $item.Params.application_date -}}{{- $year = . | time.Format "2006" -}}{{- end -}}
+      <tr class="lab-list-item {{ partial "listing/item-classes.html" (dict "section" "patent" "item" $item) }}" data-lab-patent-row>
+        <td class="lab-patent-cell lab-patent-cell--title" data-label="{{ i18n "lab_patents_col_title" }}">
+          <a class="lab-patent-title-link" href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+        </td>
+        <td class="lab-patent-cell lab-patent-cell--inventors" data-label="{{ i18n "lab_label_inventors" }}">
+          {{- with $item.Params.authors -}}
+            {{- range $i, $id := . -}}
+              {{- if $i }}<span class="lab-patent-sep" aria-hidden="true">{{ $sep }}</span>{{ end -}}
+              {{- $author := partial "components/resolve-author.html" (dict "id" $id) -}}
+              <span class="lab-patent-person">{{ $author.name }}</span>
+            {{- end -}}
+          {{- else -}}<span class="lab-patent-empty">{{ $none }}</span>{{- end -}}
+        </td>
+        <td class="lab-patent-cell lab-patent-cell--number" data-label="{{ i18n "lab_patent_number" }}">
+          {{- with $item.Params.patent_number -}}{{ . }}{{- else -}}<span class="lab-patent-empty">{{ $none }}</span>{{- end -}}
+        </td>
+        <td class="lab-patent-cell lab-patent-cell--fulltext" data-label="{{ i18n "lab_patents_col_fulltext" }}">
+          {{- with $item.Params.url_patent -}}
+            <a class="lab-patent-action" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "lab_label_fulltext" }}</a>
+          {{- else -}}<span class="lab-patent-empty">{{ $none }}</span>{{- end -}}
+        </td>
+        <td class="lab-patent-cell lab-patent-cell--pdf" data-label="PDF">
+          {{- with $item.Params.url_pdf -}}
+            <a class="lab-patent-action" href="{{ . }}" target="_blank" rel="noopener">PDF</a>
+          {{- else -}}<span class="lab-patent-empty">{{ $none }}</span>{{- end -}}
+        </td>
+        <td class="lab-patent-cell lab-patent-cell--year" data-label="{{ i18n "lab_awards_col_year" }}">
+          <time datetime="{{ $year }}">{{ $year }}</time>
+        </td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

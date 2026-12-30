@@ -1,0 +1,37 @@
+{{- /* /research/ — 研究方向双列表格。
+   桌面端渲染为真正的 <table>（研究方向 / 研究内容）；手机端由
+   _research-table.scss 把每一行折叠成纵向信息卡片。
+   数据取自 content/research 下各页面 front matter 的 title + summary。 */ -}}
+{{- $pages := where site.RegularPages "Section" "research" -}}
+{{- $pages = sort $pages "Weight" "asc" -}}
+{{- if not $pages -}}
+  {{- $pages = where (where site.Pages "Section" "research") "Kind" "page" -}}
+  {{- $pages = sort $pages "Weight" "asc" -}}
+{{- end -}}
+{{- $areaLabel := i18n "lab_research_col_area" -}}
+{{- $detailLabel := i18n "lab_research_col_detail" -}}
+<div class="lab-research-table-wrap">
+  <table class="lab-research-table">
+    <colgroup>
+      <col class="lab-research-col--area">
+      <col class="lab-research-col--detail">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">{{ $areaLabel }}</th>
+        <th scope="col">{{ $detailLabel }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $i, $p := $pages }}
+      <tr>
+        <th scope="row" class="lab-research-cell--area">
+          <span class="lab-research-num">{{ printf "%02d" (add $i 1) }}</span>
+          <a class="lab-research-name" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+        </th>
+        <td class="lab-research-cell--detail">{{ $p.Params.summary | default $p.Summary | plainify }}</td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

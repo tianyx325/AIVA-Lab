@@ -1,0 +1,69 @@
+{{- /*
+  Projects table — compact academic table layout.
+  Each <tr> carries .lab-list-item so the shared filter engine still owns
+  search, status/year filtering and client pagination.
+  Usage: {{ partial "listing/projects-table.html" (dict "items" $pages) }}
+*/ -}}
+{{- $items := .items -}}
+<div class="lab-project-table-card" data-lab-filter-root data-page-size="{{ site.Params.lab.page_size }}">
+  <table class="lab-project-table">
+    <colgroup>
+      <col class="lab-project-col lab-project-col--name">
+      <col class="lab-project-col lab-project-col--pi">
+      <col class="lab-project-col lab-project-col--scope">
+      <col class="lab-project-col lab-project-col--year">
+      <col class="lab-project-col lab-project-col--status">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">{{ i18n "lab_projects_col_name" }}</th>
+        <th scope="col">{{ i18n "lab_projects_col_pi" }}</th>
+        <th scope="col">{{ i18n "lab_projects_col_scope" }}</th>
+        <th scope="col" class="lab-project-cell--year">{{ i18n "lab_projects_col_year" }}</th>
+        <th scope="col" class="lab-project-cell--status">{{ i18n "lab_projects_col_status" }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{- range $items }}
+      {{- $link := .RelPermalink -}}
+      {{- $target := "" -}}
+      {{- with .Params.url_external -}}
+        {{- $link = . -}}
+        {{- $target = "target=\"_blank\" rel=\"noopener\"" -}}
+      {{- end -}}
+      {{- $summary := "" -}}
+      {{- with .Params.summary -}}
+        {{- $summary = . | plainify -}}
+      {{- else -}}
+        {{- with .Params.abstract -}}{{- $summary = . | plainify | truncate 160 -}}{{- end -}}
+      {{- end -}}
+      {{- $status := .Params.project_status | default "" -}}
+      <tr class="lab-list-item {{ partial "listing/item-classes.html" (dict "section" "projects" "item" .) }}">
+        <td class="lab-project-cell lab-project-cell--name" data-label="{{ i18n "lab_projects_col_name" }}">
+          <a class="lab-project-name" href="{{ $link }}" {{ $target | safeHTMLAttr }}>{{ .Title }}</a>
+        </td>
+        <td class="lab-project-cell lab-project-cell--pi" data-label="{{ i18n "lab_projects_col_pi" }}">
+          {{- range $i, $id := .Params.authors -}}
+            {{- if $i }}<span class="lab-project-sep" aria-hidden="true"> · </span>{{ end -}}
+            {{- $author := partial "components/resolve-author.html" (dict "id" $id) -}}
+            {{- if $author.href -}}
+              <a class="lab-project-pi" href="{{ $author.href }}">{{ $author.name }}</a>
+            {{- else -}}
+              <span class="lab-project-pi">{{ $author.name }}</span>
+            {{- end -}}
+          {{- end -}}
+        </td>
+        <td class="lab-project-cell lab-project-cell--scope" data-label="{{ i18n "lab_projects_col_scope" }}">{{ $summary }}</td>
+        <td class="lab-project-cell lab-project-cell--year" data-label="{{ i18n "lab_projects_col_year" }}">
+          <time datetime="{{ .Date.Format "2006" }}">{{ .Date.Format "2006" }}</time>
+        </td>
+        <td class="lab-project-cell lab-project-cell--status" data-label="{{ i18n "lab_projects_col_status" }}">
+          {{- with $status -}}
+          <span class="lab-project-status lab-project-status--{{ . }}">{{ i18n (printf "lab_status_%s" .) | default . }}</span>
+          {{- end -}}
+        </td>
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+</div>

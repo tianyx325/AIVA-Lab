@@ -19,5 +19,5 @@ email: "liwengai@foxmail.com"
 
 **Publications**
 
-- Li Wengai, Gui Ke, Xiao Zhaolin, et al. Conditional diffusion model for low-light image enhancement with frequency-domain feature optimization and truncated sampling. *Journal of Image and Graphics*, 2026, 31(9): 3352-3367. (in Chinese)
-- Li W, Xiao Z, Su H, et al. FEDD-Net: A Frequency Diagonal Feature Enhanced Dual-Branch Diffusion Network for Low-Light Image Enhancement[C]//*ICASSP 2026*. IEEE, 2026: 8757-8761.
+- Wengai Li, Ke Gui, Zhaolin Xiao, et al. Conditional diffusion model for low-light image enhancement with frequency-domain feature optimization and truncated sampling. *Journal of Image and Graphics*, 2026, 31(9): 3352–3367. (in Chinese)
+- W. Li, Z. Xiao, H. Su, et al. FEDD-Net: A Frequency Diagonal Feature Enhanced Dual-Branch Diffusion Network for Low-Light Image Enhancement. In *ICASSP 2026*. IEEE, 2026: 8757–8761.

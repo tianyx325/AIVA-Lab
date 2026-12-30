@@ -66,8 +66,9 @@
 
 /* Navigation link — the ONE affordance for "go to" semantics (hero CTAs,
    查看更多, 全部, 进入方向). Brand ink + trailing arrow; hover slides the
-   arrow. Buttons (actions) and chips (tags) use their own components —
-   links never wear borders or padding. */
+   arrow. Text jump-links never wear borders or padding — the boxed
+   "查看更多" action uses %lab-more-pill below. Buttons (actions) and chips
+   (tags) use their own components. */
 %lab-more-link {
   display: inline-flex;
   align-items: center;
@@ -102,6 +103,70 @@
 %lab-more-link-hover::after {
   /* Keep the optical nudge on the Y axis while sliding right on hover */
   transform: translate($lab-space-0-75, $lab-align-arrow-nudge);
+}
+
+/* ── Boxed jump-link ("查看更多") — capsule action ──
+   Hairline border + micro elevation at rest; hover lifts 2px, accents the
+   border and slides the arrow 4px; press scales 0.98. The trailing arrow is
+   a 16px masked SVG stroke, so it inherits currentColor in light/dark and
+   needs no glyph baseline nudge. Shares the jump-link vocabulary above but
+   is the ONLY sanctioned link form that wears a border and padding. */
+%lab-more-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $lab-space-1-5; /* 6px text→arrow */
+  width: fit-content;
+  margin: 0 auto;
+  padding: $lab-more-pill-pad-y $lab-more-pill-pad-x;
+  font-size: $lab-text-xs;
+  font-weight: $lab-weight-medium;
+  letter-spacing: $lab-tracking-ui;
+  line-height: $lab-leading-none;
+  color: var(--lab-color-brand);
+  background: var(--lab-color-bg-raised);
+  border: $lab-hairline solid var(--lab-color-border);
+  border-radius: $lab-radius-pill;
+  box-shadow: var(--lab-color-elevate);
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  transition:
+    color $lab-transition,
+    border-color $lab-transition,
+    box-shadow $lab-transition,
+    transform $lab-transition;
+}
+
+%lab-more-pill::after {
+  content: "";
+  flex: 0 0 $lab-icon-arrow;
+  width: $lab-icon-arrow;
+  height: $lab-icon-arrow;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9.25 4.25 13 8l-3.75 3.75'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9.25 4.25 13 8l-3.75 3.75'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform $lab-transition;
+}
+
+%lab-more-pill-hover {
+  border-color: var(--lab-color-border-brand);
+  box-shadow: var(--lab-color-elevate-hover);
+  transform: translateY($lab-more-pill-lift);
+}
+
+%lab-more-pill-hover::after {
+  transform: translateX($lab-space-1); /* 4px right */
+}
+
+%lab-more-pill-active {
+  transform: translateY($lab-more-pill-lift) scale($lab-more-pill-press);
+  box-shadow: var(--lab-color-elevate);
+}
+
+%lab-more-pill-focus {
+  outline: none;
+  box-shadow: 0 0 0 $lab-focus-width var(--lab-color-brand);
 }
 
 /* ── External-link marker — the ONE site-wide 站内/站外 distinction ──

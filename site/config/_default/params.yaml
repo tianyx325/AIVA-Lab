@@ -10,21 +10,24 @@
 # Theme primary: keep data/themes/minimal.toml primary == assets/scss/lab/_tokens.scss $lab-blue
 # ---------------------------------------------------------------------------
 lab:
-  name: 智能感知与决策实验室
-  name_en: IPD Lab
+  name: 人工智能视觉与应用实验室
+  name_en: AIVA Lab
   org_name: 西安理工大学计算机科学与技术学院
   org_name_en: School of Computer Science and Technology, Xi'an University of Technology
   org_url: https://jsj.xaut.edu.cn/
   email: zhaolin.xiao@xaut.edu.cn
   address: 西安理工大学金花校区教3楼417室
   address_en: Room 417, Teaching Building 3, Jinhua Campus, Xi'an University of Technology
-  latitude: '34.2560'
-  longitude: '108.9880'
+  # GCJ-02 (Amap) coordinates for the Jinhua campus POI, 金花南路5号.
+  latitude: '34.253745'
+  longitude: '108.992947'
   tagline: ''
+  # Hero proof bar: paper / patent / award / member counts (build-time aggregated).
+  show_hero_stats: true
   lead: 聚焦大模型与智能体、弱光视觉、深度估计，做能落地的感知与决策研究
   lead_en: Research on large models and agents, low-light vision, and depth estimation — building perception and decision systems that work in the real world.
   seo_description: 本实验室面向大模型和智能体应用、弱光视觉增强、深度估计与人体动作识别，开展感知前端与自主决策相关研究。
-  admit_lead: 欢迎有志于智能感知与决策研究的同学加入实验室
+  admit_lead: 欢迎有志于人工智能视觉与应用研究的同学加入实验室
   research_home_count: 3
   # Client-side list page size; keep in sync with hugo.yaml pagination.pagerSize.
   page_size: 12
@@ -117,7 +120,7 @@ marketing:
     site_type: Organization
     local_business_type: ''
     # Keep in sync with lab.* (no sync script — edit both places).
-    org_name: '智能感知与决策实验室'
+    org_name: '人工智能视觉与应用实验室'
     description: '本实验室面向大模型和智能体应用、弱光视觉增强、深度估计与人体动作识别，开展感知前端与自主决策相关研究。'
     twitter: ''
 
@@ -159,7 +162,7 @@ footer:
   block: lab-footer
   copyright:
     # Keep in sync with lab.* (no sync script — edit both places).
-    notice: '智能感知与决策实验室'
+    notice: '人工智能视觉与应用实验室'
     license:
       enable: false
       allow_derivatives: false
@@ -210,7 +213,7 @@ features:
     # （主题仅对 mapnik/mapbox 拉 CDN；短代码内 script 会被 markdown 丢掉）
     provider: 'amap'
     api_key: ''
-    zoom: 15
+    zoom: 16
 
 # Extensions
 

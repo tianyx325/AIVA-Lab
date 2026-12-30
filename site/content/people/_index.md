@@ -5,6 +5,6 @@ summary: ''
 user_groups:
   - 导师
   - 在读学生
-  - 毕业生
+  - 已毕业
 sort_ascending: true
 ---

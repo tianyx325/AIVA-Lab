@@ -1,158 +1,572 @@
-﻿/* Homepage hero — quiet academic ground */
+﻿/* Homepage — campus masthead + research areas (homepage only, class-scoped).
+
+   Background root cause fixed here:
+   - body used the global --lab-body-bg gradient (ice → blue, 40rem) + a blue
+     radial, while the hero painted its own opaque gradient ending in a violet
+     tint and a 12% violet glow behind the research cards → hard colour seam.
+   - Now body.lab-page--home uses ONE flat light blue-white ground (the
+     $lab-home-bg token) for the whole page; the hero is transparent and only
+     carries two
+     very faint blue-violet radials positioned well inside its bounds (both
+     fade to transparent, so no horizontal band or section boundary shows).
+   - All homepage-only colours come from the $lab-home-* tokens; dark mode
+     keeps the existing night tokens untouched. */
+
+body.lab-page--home:not(.dark) {
+  --lab-color-bg: #{$lab-home-bg};
+  --lab-color-bg-raised: #{$lab-home-card};
+  --lab-color-fg: #{$lab-home-ink};
+  --lab-color-fg-muted: #{$lab-home-muted};
+  --lab-color-border: #{$lab-home-border};
+  --lab-color-brand: #{$lab-home-primary};
+  background-color: var(--lab-color-bg);
+  /* Barely-there blue-white → pale purple-white wash across the whole page
+     (single continuous layer on the page ground, so no section seam). */
+  background-image: linear-gradient(
+    180deg,
+    $lab-home-bg 0%,
+    color-mix(in srgb, $lab-home-primary 2%, $lab-home-bg) 48%,
+    color-mix(in srgb, $lab-home-secondary 5%, $lab-home-bg) 100%
+  );
+}
+
+/* Homepage navbar: keep the white translucent capsule, just lighten its
+   shadow and soften the border so it floats without feeling heavy. */
+body.lab-page--home .page-header,
+body.lab-page--home .page-header.scrolled {
+  background: color-mix(in srgb, var(--lab-color-bg-raised) 82%, transparent);
+  border-color: color-mix(in srgb, $lab-home-primary 10%, transparent);
+  box-shadow:
+    inset 0 $lab-hairline 0 var(--lab-color-sheen),
+    0 $lab-hairline 2px color-mix(in srgb, $lab-home-ink 4%, transparent),
+    0 4px 14px color-mix(in srgb, $lab-home-primary 6%, transparent);
+}
+
+/* Desktop: widen the capsule by its inner 7px gutters so the content inside
+   the navbar lines up with the 1200px homepage column edge-to-edge. */
+@include lab-bp-up(lg) {
+  body.lab-page--home .page-header {
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    transform: none;
+    width: min(100% - #{$lab-space-5}, calc(var(--lab-navbar-width) + 2 * var(--lab-navbar-gutter)));
+    max-width: calc(var(--lab-navbar-width) + 2 * var(--lab-navbar-gutter));
+  }
+}
+
 .home-section.lab-hero-section > .home-section-bg {
   display: none;
 }
 
 .home-section.lab-hero-section {
   position: relative;
-  min-height: 0;
-  display: flex;
-  align-items: flex-start;
-  padding-top: var(--lab-space-section);
   isolation: isolate;
-  padding-bottom: 0;
-  margin-bottom: 0;
-  background: var(--lab-color-bg);
+  overflow: clip;
+  display: block;
+  margin: 0;
+  padding-top: clamp(2.75rem, 5vw, 4rem);
+  padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  /* No section-level colour: the page ground shows through hero + areas. */
+  background: transparent;
 }
 
-/* One wash, from the accent token, so light and dark stay the same shape. */
+/* Two soft glows + nothing else. Both fade to transparent inside the section
+   so they can never form a visible colour block or boundary line. */
 .home-section.lab-hero-section::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: $lab-z-base;
   pointer-events: none;
-  /* Gradient mesh — three soft blobs (blue / teal / accent wash), masked fade.
-     The only mesh on the site; see SCHEMA "视觉风格边界". */
   background:
-    radial-gradient($lab-hero-mesh-width $lab-measure-md at 16% 8%, var(--lab-mesh-a), transparent 70%),
-    radial-gradient($lab-measure-xl $lab-measure-sm at 84% 16%, var(--lab-mesh-b), transparent 72%),
-    radial-gradient($lab-read-width-detail $lab-measure-base at 50% 0%, var(--lab-color-bg-brand-soft), transparent 72%);
-  -webkit-mask-image: linear-gradient(180deg, #{$lab-black} 62%, transparent);
-  mask-image: linear-gradient(180deg, #{$lab-black} 62%, transparent);
+    radial-gradient(
+      34rem 26rem at 84% 22%,
+      color-mix(in srgb, $lab-home-secondary 10%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      46rem 26rem at 94% 2%,
+      color-mix(in srgb, $lab-home-primary 6%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      36rem 24rem at 4% 30%,
+      color-mix(in srgb, $lab-home-primary 5%, transparent),
+      transparent 66%
+    );
 }
 
-.home-section.lab-hero-section::after {
-  display: none;
-}
-
-.home-section.lab-hero-section > .container {
+/* Hero copy keeps the 1200px column left edge (same as the research cards
+   below); the campus photo now breaks out to the right viewport edge, like
+   the reference mock — large, edge-to-edge and feather-faded into the page. */
+.page-body .home-section.lab-hero-section > .container {
   position: relative;
   z-index: $lab-z-raised;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+/* The Blox markdown block ships an inline `padding: 0` on the section, so the
+   breathing room under the navbar lives on the stage (desktop ≈52px total). */
+.lab-hero-stage {
+  width: 100%;
+  /* Trimmed so the whole "研究领域" block fits inside the first desktop screen. */
+  padding-top: clamp(0.5rem, 1vw, 0.75rem);
 }
 
 .lab-hero {
-  max-width: $lab-measure-3xl;
-  margin: 0 auto;
-  text-align: center;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  /* copy block aligns to the 1200px site column; photo runs to the right edge */
+  padding-left: max(var(--lab-page-gutter), calc((100% - 1200px) / 2));
+  padding-right: 0;
+  box-sizing: border-box;
+  text-align: left;
   color: var(--lab-color-fg);
 }
 
-.lab-hero-brand {
-  @include lab-display-title;
-  margin: 0 0 var(--lab-space-6);
+.lab-hero-copy {
+  position: relative;
+  z-index: $lab-z-overlay;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
   padding: 0;
-  color: var(--lab-color-fg);
-  text-align: center;
 }
 
-.lab-hero-title {
-  @include lab-type-lead;
-  margin: 0 0 var(--lab-space-4);
-  color: var(--lab-color-fg-muted);
+/* ── Wordmark ── */
+.lab-hero-brand {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(2.3rem, 3.85vw, 3.35rem);
+  font-weight: $lab-weight-semibold;
+  letter-spacing: -0.005em;
+  line-height: 1.18;
+  color: var(--lab-color-fg);
+  text-align: left;
+}
+
+.lab-hero-brand-line {
+  display: block;
+}
+
+.lab-hero-brand-accent {
+  background-image: linear-gradient(120deg, $lab-home-primary 0%, $lab-home-secondary 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Research motto ── */
+.lab-hero-motto {
+  margin: clamp(1.25rem, 2vw, 1.65rem) 0 0;
+  font-size: clamp(1.08rem, 1.3vw, 1.25rem);
+  font-weight: $lab-weight-semibold;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--lab-color-fg);
+}
+
+.lab-hero-motto::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  border-radius: $lab-radius-pill;
+  background: linear-gradient(90deg, $lab-home-primary 0%, $lab-home-secondary 100%);
 }
 
 .lab-hero-lead {
-  margin: 0 auto;
-  max-width: $lab-measure-3xl;
-  font-size: $lab-text-lg;
+  margin: clamp(1rem, 1.7vw, 1.3rem) 0 0;
+  max-width: 34rem;
+  font-size: $lab-text-sm;
   font-weight: $lab-weight-body;
-  line-height: $lab-leading-body;
+  line-height: 1.75;
   color: var(--lab-color-fg-muted);
 }
 
-.lab-hero-intro {
-  @include lab-type-ui;
-  margin: var(--lab-space-4) auto 0;
-  max-width: $lab-measure-2xl;
-  font-weight: $lab-weight-body;
-  line-height: $lab-leading-body;
-  color: var(--lab-color-fg-muted);
-}
-
-/* Hero stats — proof bar, numbers aggregated at build time.
-   flex-wrap: 4 stats × 144px = 576px floor; on 576–634px viewports the row
-   wraps 2×2 instead of overflowing (page-body clips overflow-x silently). */
-.lab-hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: stretch;
-  row-gap: var(--lab-space-4);
-  margin: var(--lab-space-6) auto 0;
-  padding: 0;
-}
-
-.lab-hero-stat {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: $lab-hero-control-min;
-  padding: 0 var(--lab-space-5);
-}
-
-.lab-hero-stat + .lab-hero-stat::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 12%;
-  bottom: 12%;
-  width: $lab-hairline;
-  background: var(--lab-color-border);
-}
-
-.lab-hero-stat-num {
-  @include lab-font-serif;
-  margin: 0;
-  font-size: $lab-text-xl;
-  font-weight: $lab-weight-semibold;
-  line-height: $lab-leading-display;
-  color: var(--lab-color-fg);
-  font-variant-numeric: tabular-nums;
-}
-
-.lab-hero-stat-label {
-  margin: var(--lab-space-1) 0 0;
-  font-size: $lab-text-xs;
-  letter-spacing: $lab-tracking-wide;
-  color: var(--lab-color-fg-muted);
-}
-
-/* Below md the stats fold to a 2-col grid; vertical separators would land
-   on a wrapped row's left edge, so they go from md down (not just sm). */
-@include lab-bp-down(md) {
-  .lab-hero-stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--lab-space-4) 0;
-    max-width: $lab-measure-sm;
-  }
-
-  .lab-hero-stat + .lab-hero-stat::before {
-    display: none;
-  }
-}
-
-/* Hero CTAs — one row: 研究方向 + 加入我们 (wraps defensively on very
-   narrow viewports / large-font user settings) */
+/* ── CTAs ── */
 .lab-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  gap: var(--lab-space-inline);
-  margin: var(--lab-space-6) auto 0;
+  gap: var(--lab-space-3);
+  margin: clamp(1.5rem, 2.4vw, 2rem) 0 0;
+}
+
+.lab-hero .lab-btn--wash,
+.lab-hero .lab-btn--outline {
+  box-sizing: border-box;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border-radius: $lab-radius-pill;
+  font-size: $lab-text-sm;
+  font-weight: $lab-weight-semibold;
+  line-height: 1;
+  letter-spacing: $lab-tracking-ui;
+  text-decoration: none;
+  transition:
+    transform $lab-transition,
+    box-shadow $lab-transition,
+    background-color $lab-transition,
+    border-color $lab-transition,
+    color $lab-transition;
+}
+
+.lab-hero .lab-btn--wash {
+  border: 1px solid transparent;
+  background: linear-gradient(120deg, $lab-home-primary 0%, $lab-home-secondary 100%);
+  color: $lab-white;
+  box-shadow:
+    0 $lab-space-1 $lab-space-3 color-mix(in srgb, $lab-home-primary 22%, transparent),
+    inset 0 $lab-hairline 0 rgba($lab-white, 0.22);
+}
+
+.lab-hero .lab-btn--outline {
+  border: 1px solid color-mix(in srgb, $lab-home-secondary 52%, $lab-home-primary);
+  background: var(--lab-color-bg-raised);
+  color: color-mix(in srgb, $lab-home-primary 82%, var(--lab-color-fg));
+}
+
+.lab-hero .lab-btn--wash:hover {
+  transform: translateY(-2px);
+  color: $lab-white;
+  box-shadow:
+    0 $lab-space-2 $lab-space-5 color-mix(in srgb, $lab-home-primary 28%, transparent),
+    inset 0 $lab-hairline 0 rgba($lab-white, 0.26);
+}
+
+.lab-hero .lab-btn--outline:hover {
+  border-color: $lab-home-secondary;
+  background: color-mix(in srgb, $lab-home-secondary 9%, var(--lab-color-bg-raised));
+  color: color-mix(in srgb, $lab-home-secondary 45%, $lab-home-primary);
+}
+
+.lab-hero .lab-btn--wash:active,
+.lab-hero .lab-btn--outline:active {
+  transform: translateY(0);
+}
+
+.lab-hero .lab-btn--wash:focus-visible,
+.lab-hero .lab-btn--outline:focus-visible {
+  outline: $lab-focus-width solid $lab-home-primary;
+  outline-offset: 3px;
+}
+
+.lab-hero-cta-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: rgba($lab-white, 0.2);
+  color: $lab-white;
+  transition: transform $lab-transition;
+}
+
+.lab-hero-cta-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.lab-hero .lab-btn--wash:hover .lab-hero-cta-icon {
+  transform: translateX(2px);
+}
+
+.lab-hero-cta-users {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: currentColor;
+}
+
+.lab-hero-cta-users svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+/* ── Campus photo ─────────────────────────────────────────────────────
+   Original upload (2612×1636) sits in a matching 2612/1636 box with
+   object-fit: cover → zero stretching and zero cropping. Feathering is done
+   with an alpha mask on the <img> (left edge fades in from transparent,
+   top/bottom get a slight fade, right stays fully sharp); the source file
+   is untouched and the photo itself is never blurred. */
+.lab-hero-photo {
+  position: relative;
+  z-index: $lab-z-base;
+  width: 100%;
+  max-width: 780px;
+  justify-self: end;
+  aspect-ratio: 2612 / 1636;
+  margin: 0;
+  border-radius: 0; /* bleeds to the right viewport edge on desktop */
+  background: transparent;
+}
+
+/* Soft blue-violet bloom *behind* the photo — blurred pseudo-element only,
+   the image above stays crisp. Stops fade gradually so no round edge shows. */
+.lab-hero-photo::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 6% -4% -10% 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, $lab-home-secondary 18%, transparent) 0%,
+    color-mix(in srgb, $lab-home-primary 10%, transparent) 42%,
+    transparent 74%
+  );
+  filter: blur(64px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.lab-hero-photo img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  /* Slightly muted saturation so the blossoms don't overpower the page. */
+  filter: saturate(0.72) contrast(1.02) brightness(1.03);
+  /* Edge feathering: smooth left reveal across ~41% of the width, light top
+     fade and a 20% bottom fade into the page — right edge stays fully sharp. */
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba($lab-black, 0.08) 8%,
+      rgba($lab-black, 0.28) 17%,
+      rgba($lab-black, 0.58) 26%,
+      rgba($lab-black, 0.85) 34%,
+      rgba($lab-black, 1) 41%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba($lab-black, 1) 4%,
+      rgba($lab-black, 1) 80%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba($lab-black, 0.08) 8%,
+      rgba($lab-black, 0.28) 17%,
+      rgba($lab-black, 0.58) 26%,
+      rgba($lab-black, 0.85) 34%,
+      rgba($lab-black, 1) 41%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba($lab-black, 1) 4%,
+      rgba($lab-black, 1) 80%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+}
+
+/* ── Research areas — same page ground as the hero (no separate tint) ── */
+.lab-hero-areas {
+  position: relative;
+  z-index: $lab-z-overlay;
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--lab-page-gutter));
+  margin: clamp(0.5rem, 0.9vw, 0.75rem) auto 0;
+  padding-left: var(--lab-page-gutter);
+  padding-right: var(--lab-page-gutter);
+  box-sizing: border-box;
+}
+
+.lab-hero-areas-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 clamp(1.2rem, 1.6vw, 1.5rem);
+  text-align: center;
+}
+
+.lab-hero-areas-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  font-size: clamp(1.65rem, 2.2vw, 2rem);
+  font-weight: $lab-weight-semibold;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: var(--lab-color-fg);
+}
+
+.lab-hero-areas-title::before,
+.lab-hero-areas-title::after {
+  content: "";
+  width: clamp(2rem, 5vw, 4.25rem);
+  height: $lab-hairline;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, $lab-home-secondary 42%, $lab-home-primary)
+  );
+}
+
+.lab-hero-areas-title::after {
+  transform: scaleX(-1);
+}
+
+.lab-hero-area-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-hero-area-item {
+  display: flex;
+  min-width: 0;
+}
+
+.lab-hero-area-card {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 130px;
+  padding: 1rem;
+  border: $lab-hairline solid color-mix(in srgb, $lab-home-secondary 16%, var(--lab-color-border));
+  border-radius: 18px;
+  background: var(--lab-color-bg-raised);
+  color: var(--lab-color-fg);
+  text-decoration: none;
+  box-shadow:
+    0 $lab-hairline 2px color-mix(in srgb, $lab-home-primary 4%, transparent),
+    0 6px 14px color-mix(in srgb, $lab-home-primary 5%, transparent);
+  transition:
+    transform $lab-transition,
+    box-shadow $lab-transition,
+    border-color $lab-transition;
+}
+
+.lab-hero-area-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, $lab-home-secondary 46%, var(--lab-color-border));
+  box-shadow:
+    0 2px 6px color-mix(in srgb, $lab-home-primary 6%, transparent),
+    0 12px 24px color-mix(in srgb, $lab-home-primary 9%, transparent);
+  text-decoration: none;
+}
+
+.lab-hero-area-card:focus-visible {
+  outline: $lab-focus-width solid $lab-home-primary;
+  outline-offset: 3px;
+}
+
+.lab-hero-area-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, $lab-home-secondary 12%, var(--lab-color-bg-raised));
+  color: color-mix(in srgb, $lab-home-secondary 68%, $lab-home-primary);
+  transition:
+    background-color $lab-transition,
+    color $lab-transition,
+    transform $lab-transition;
+}
+
+.lab-hero-area-card:hover .lab-hero-area-icon {
+  transform: scale(1.06);
+  background: color-mix(in srgb, $lab-home-secondary 17%, var(--lab-color-bg-raised));
+  color: $lab-home-primary;
+}
+
+.lab-hero-area-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.lab-hero-area-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.lab-hero-area-name {
+  font-size: 0.95rem;
+  font-weight: $lab-weight-semibold;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--lab-color-fg);
+}
+
+.lab-hero-area-desc {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  /* reserve two lines so every card's text block lines up identically */
+  min-height: 3.1em;
+  color: var(--lab-color-fg-muted);
+}
+
+.lab-hero-area-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-left: auto;
+  border-radius: 50%;
+  background: color-mix(in srgb, $lab-home-primary 8%, var(--lab-color-bg-raised));
+  color: $lab-home-primary;
+  transition:
+    background-color $lab-transition,
+    color $lab-transition,
+    transform $lab-transition;
+}
+
+.lab-hero-area-arrow svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.lab-hero-area-card:hover .lab-hero-area-arrow {
+  background: $lab-home-primary;
+  color: $lab-white;
+  transform: translateX(3px);
 }
 
 /* Research direction cards — three per row, title + summary. */
@@ -176,32 +590,119 @@
   height: auto;
 }
 
-/* Card-grid down-steps (2-col / 1-col) now live in the lab-card-grid mixin
-   (lab/_grid.scss) — only non-grid breakpoints are declared here. */
+/* ── Responsive ──────────────────────────────────────────────────────── */
+/* Below full desktop width, four columns get too narrow for the larger
+   icons + two-line blurbs; drop to a 2×2 wall so titles stay on one line. */
+@media (max-width: 1359.98px) {
+  .lab-hero-area-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
-@include lab-bp-down(md) {
-  .home-section.lab-hero-section {
-    min-height: 0;
-    padding-top: var(--lab-space-section-sm);
+@include lab-bp-down(lg) {
+  /* Tablet: restore side gutters + rounded photo corners, adjust the ratio. */
+  .page-body .home-section.lab-hero-section > .container {
+    padding-left: var(--lab-page-gutter);
+    padding-right: var(--lab-page-gutter);
   }
 
   .lab-hero {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+    gap: var(--lab-space-4);
     max-width: 100%;
-    padding: 0 var(--lab-space-1);
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .lab-hero-photo {
+    border-radius: 1.25rem;
+  }
+
+  /* Tablet: photo stays inside the page gutters with its own rounded box,
+     so the feathering eases back to a gentler left fade + top/bottom fade. */
+  .lab-hero-photo img {
+    border-radius: 1.25rem;
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.12) 8%, rgba($lab-black, 0.45) 18%, rgba($lab-black, 0.8) 27%, rgba($lab-black, 1) 36%),
+      linear-gradient(180deg, transparent 0%, rgba($lab-black, 1) 4%, rgba($lab-black, 1) 83%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.12) 8%, rgba($lab-black, 0.45) 18%, rgba($lab-black, 0.8) 27%, rgba($lab-black, 1) 36%),
+      linear-gradient(180deg, transparent 0%, rgba($lab-black, 1) 4%, rgba($lab-black, 1) 83%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .lab-hero-areas {
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .lab-hero-area-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include lab-bp-down(md) {
+  .home-section.lab-hero-section {
+    padding-top: 2.25rem;
+  }
+
+  /* Keep the airier breathing room under the navbar on phones. */
+  .lab-hero-stage {
+    padding-top: 1rem;
+  }
+
+  /* Phone: copy first, campus photo below, full column width. */
+  .lab-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--lab-space-4);
+  }
+
+  .lab-hero-copy {
+    order: 1;
+  }
+
+  .lab-hero-photo {
+    order: 2;
+    border-radius: 1.15rem;
+  }
+
+  .lab-hero-photo img {
+    border-radius: 1.15rem;
+    /* Narrow screens: soften only the far-left edge so the gate, building
+       and blossoms stay fully readable. */
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.16) 6%, rgba($lab-black, 0.52) 13%, rgba($lab-black, 1) 23%),
+      linear-gradient(180deg, transparent 0%, rgba($lab-black, 1) 4%, rgba($lab-black, 1) 87%, transparent 100%);
+    mask-image:
+      linear-gradient(90deg, transparent 0%, rgba($lab-black, 0.16) 6%, rgba($lab-black, 0.52) 13%, rgba($lab-black, 1) 23%),
+      linear-gradient(180deg, transparent 0%, rgba($lab-black, 1) 4%, rgba($lab-black, 1) 87%, transparent 100%);
   }
 
   .lab-hero-brand {
-    margin-bottom: var(--lab-space-4);
+    font-size: clamp(2.05rem, 8.4vw, 2.75rem);
   }
 
   .lab-hero-lead {
     max-width: 100%;
   }
 
+  .lab-hero-actions {
+    gap: var(--lab-space-2);
+  }
+
+  .lab-hero .lab-btn--wash,
+  .lab-hero .lab-btn--outline {
+    padding: 0 1rem;
+  }
+
   .lab-people-grid {
     gap: var(--lab-space-inline);
   }
-
 
   .section-head {
     padding: 0 $lab-space-2;
@@ -237,24 +738,33 @@
   }
 }
 
+@include lab-bp-down(sm) {
+  .lab-hero-area-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-/* Text mask: the hero wordmark carries a faint paper-fibre grain.
-   Pure CSS, static, clipped to the glyphs; forced-colors falls back to ink. */
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .lab-hero-brand {
-    background-color: var(--lab-color-fg);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.08'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: $lab-grid-pattern-size $lab-grid-pattern-size;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .lab-hero-area-card {
+    min-height: 0;
+    padding: 1rem 1.05rem;
+  }
+
+  .lab-hero-area-name {
+    font-size: 1rem;
+  }
+
+  .lab-hero-area-desc {
+    min-height: 0;
+    font-size: 0.9rem;
   }
 }
 
-@media (forced-colors: active) {
-  .lab-hero-brand {
-    background: none;
-    color: CanvasText;
+@media (prefers-reduced-motion: reduce) {
+  .lab-hero .lab-btn--wash:hover,
+  .lab-hero .lab-btn--outline:hover,
+  .lab-hero-area-card:hover,
+  .lab-hero-area-card:hover .lab-hero-area-icon,
+  .lab-hero-area-card:hover .lab-hero-area-arrow,
+  .lab-hero .lab-btn--wash:hover .lab-hero-cta-icon {
+    transform: none;
   }
 }

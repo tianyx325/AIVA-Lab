@@ -17,4 +17,4 @@ enroll_year: 2026
 ---
 **Yunxiang Tian** is an **M.S. student** in the School of Computer Science and Technology, Xi'an University of Technology, advised by Prof. Zhaolin Xiao.
 
-**Research:** Agents.
+**Research:** LLM agents.

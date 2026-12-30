@@ -1,7 +1,7 @@
 ---
 title: Light Field Depth Estimation and Optimization Methods
 summary: Research on light field depth estimation and optimization methods to improve
-  depth reconstruction accuracy in complex scenes, serving 3D perception and computational
+  depth reconstruction accuracy in complex scenes, supporting 3D perception and computational
   imaging applications.
 date: 2016-01-01
 date_end: 2017-12-01

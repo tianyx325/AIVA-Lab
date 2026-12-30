@@ -17,7 +17,7 @@ email: "juliochinaone@gmail.com"
 
 **Research:** Monocular depth estimation in low-light environments.
 
-**Study & Research**
+**Study and Research**
 
 - Holds an M.S. degree in Computer Science.
 - Background in artificial intelligence and deep learning.

@@ -15,9 +15,9 @@ social:
 enroll_year: 2026
 ---
 
-**Pengqin Li** is an **M.S. student** at the School of Computer Science and Engineering, Xi'an University of Technology, supervised by Professor Zhaolin Xiao.
+**Pengqin Li** is an **M.S. student** in the School of Computer Science and Technology, Xi'an University of Technology, advised by Prof. Zhaolin Xiao.
 
-**Research Focus:** Depth estimation
+**Research:** Depth estimation
 
 **Study and Research**
 

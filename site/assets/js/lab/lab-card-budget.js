@@ -12,7 +12,9 @@
     if (!lh || isNaN(lh)) lh = parseFloat(cs.fontSize) * 1.4;
     /* scrollHeight reports the unclamped text height (clamp caps clientHeight) */
     var lines = Math.max(1, Math.round(title.scrollHeight / lh));
-    var clamp = lines > 1 ? '2' : '3';
+    /* News cards have a taller text zone — keep all 3 summary lines. */
+    var isNews = !!card.closest('.lab-list-page--blog');
+    var clamp = isNews ? '3' : (lines > 1 ? '2' : '3');
     summary.style.webkitLineClamp = clamp;
     summary.style.lineClamp = clamp;
   }

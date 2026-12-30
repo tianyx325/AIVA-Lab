@@ -10,3 +10,22 @@ Thumbs.db
 __pycache__/
 *.pyc
 site/.tavily/
+# IDE and local configuration
+.idea/
+.codeartsdoer/
+.trae/
+.security/
+
+# Local screenshots and temporary files
+.screenshots/
+*.bak
+*.bak-*
+_awards-table.scss
+
+# Sensitive local files
+codearts-openapi.txt
+
+# Dependencies and generated files
+site/node_modules/
+site/resources/
+site/.hugo_build.lock

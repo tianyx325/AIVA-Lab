@@ -31,6 +31,18 @@
   color: var(--lab-color-fg-muted);
 }
 
+/* Facts group — year · venue stay one unit so action pills can stack below
+   them as separate flex items (media-row side rail). */
+.lab-card-meta-facts {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--lab-space-1);
+  min-width: 0;
+  max-width: 100%;
+}
+
 .lab-card-meta-sep {
   opacity: 0.45;
 }

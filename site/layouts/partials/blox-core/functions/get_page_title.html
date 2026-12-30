@@ -18,7 +18,7 @@
   {{ $taxonomy := cond (eq .Type "tags") (i18n "lab_tag_page" | default "Tag") (i18n "lab_category_page" | default "Category") }}
   {{ $title = printf "%s · %s" $title $taxonomy }}
 {{ end }}
-{{ if .IsBranch }}
+{{ if and .IsBranch (gt (len .Pages) 0) }}
   {{/* .Paginator is only touched inside this guard: Hugo supports it on
      node pages (home/section/taxonomy) and errors on regular pages. */}}
   {{ $paginator := .Paginator }}

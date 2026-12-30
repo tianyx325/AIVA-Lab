@@ -22,24 +22,33 @@
   color: var(--lab-color-fg-muted);
 }
 
-/* Paper action links (Paper / PDF / Code / DOI) inside card metadata */
+/* Paper action links (Paper / PDF / Code / DOI) inside card metadata.
+   Text + ↗ arrow are both flex items, so the gap (not margins) owns their
+   spacing and the pair sits dead-centre inside the pill. */
 .lab-card-link-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 0.375rem; /* 6px between label and arrow */
   width: fit-content;
   /* Card metadata disables pointer events so the cover link owns the card;
      action pills must stay clickable. */
   pointer-events: auto;
-  padding: 0.0625rem 0.5rem;
+  padding: 0.375rem 0.875rem; /* 6px 14px — symmetric, optical centre */
   border-radius: 999px;
   background: var(--lab-color-bg-brand-soft);
   color: var(--lab-color-brand);
   font-size: $lab-text-2xs;
-  line-height: $lab-leading-ui;
+  line-height: 1;
   letter-spacing: $lab-tracking-caps;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
+}
+
+/* Gap owns the arrow offset inside pills — drop the text-link margin */
+.lab-card-link-pill.lab-ext::after {
+  margin-left: 0;
 }
 
 .lab-card-link-pill:hover {

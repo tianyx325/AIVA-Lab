@@ -21,6 +21,10 @@
 
 .lab-list-header.is-stuck {
   padding-bottom: var(--lab-space-4);
+  background: color-mix(in srgb, var(--lab-color-bg) 90%, transparent);
+  backdrop-filter: blur($lab-blur-md) saturate(140%);
+  -webkit-backdrop-filter: blur($lab-blur-md) saturate(140%);
+  box-shadow: 0 $lab-hairline 0 var(--lab-color-border);
 }
 
 .lab-list-lead {
@@ -72,9 +76,25 @@
 
 .lab-list-title {
   @include lab-section-title;
+  position: relative;
   margin: 0;
+  padding-bottom: $lab-space-3;
   color: var(--lab-color-fg);
   text-align: center;
+}
+
+/* Short brand-gradient rule under every list-page title — the same accent
+   used by the homepage section heads. */
+.lab-list-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: $lab-space-6;
+  height: $lab-focus-width;
+  border-radius: $lab-radius-pill;
+  background: var(--lab-gradient-brand);
 }
 
 

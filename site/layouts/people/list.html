@@ -1,14 +1,10 @@
 {{- define "main" -}}
 
-{{/* People list page — standard lab-list-page shell, same as publication/post/project */}}
+{{/* People list page — team directory: 导师 / 博士生 / 研究生 / 已毕业 */}}
 <div class="lab-list-page lab-list-page--people">
   {{ partial "listing/header.html" (dict
     "title" .Title
     "lead" (partial "components/section-lead.html" (dict "page" . "key" "people"))
-    "aside" (dict
-      "label" (i18n "lab_people_filter_group")
-      "all" (i18n "lab_people_filter_all")
-    )
     "sticky" true
   ) }}
 

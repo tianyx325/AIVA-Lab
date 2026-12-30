@@ -45,6 +45,27 @@
 - id: lab_filter_status
   translation: 状态
 
+- id: lab_projects_col_name
+  translation: 项目名称
+
+- id: lab_projects_col_pi
+  translation: 负责人
+
+- id: lab_projects_col_scope
+  translation: 研究内容
+
+- id: lab_projects_col_year
+  translation: 年份
+
+- id: lab_projects_col_status
+  translation: 状态
+
+- id: lab_research_col_area
+  translation: 研究方向
+
+- id: lab_research_col_detail
+  translation: 研究内容
+
 - id: lab_measure_item
   translation: 条
 
@@ -89,6 +110,18 @@
 
 - id: lab_patent_invention
   translation: 发明专利
+
+- id: lab_patent_number
+  translation: 专利号
+
+- id: lab_patent_filed_year
+  translation: 申请年份
+
+- id: lab_patents_col_title
+  translation: 专利名称
+
+- id: lab_patents_col_fulltext
+  translation: 全文链接
 
 - id: lab_label_authors
   translation: 作者
@@ -216,6 +249,9 @@
 - id: lab_back_to_people
   translation: 返回成员列表
 
+- id: lab_label_back
+  translation: 返回
+
 - id: lab_social_links
   translation: 社交链接
 
@@ -328,3 +364,72 @@
 
 - id: lab_lang_en_full
   translation: English
+
+- id: lab_awards_col_name
+  translation: 获奖名称
+
+- id: lab_awards_col_project
+  translation: 获奖项目名称
+
+- id: lab_awards_col_team
+  translation: 参赛成员
+
+- id: lab_awards_col_advisor
+  translation: 指导老师
+
+- id: lab_awards_col_year
+  translation: 年份
+
+- id: lab_awards_col_photo
+  translation: 获奖图片
+
+- id: lab_awards_photo_btn
+  translation: 获奖图片
+
+- id: lab_award_cert_title
+  translation: 获奖证书
+
+- id: lab_award_cert_close
+  translation: 关闭
+
+- id: lab_award_cert_prev
+  translation: 上一张
+
+- id: lab_award_cert_next
+  translation: 下一张
+
+- id: lab_award_cert_missing
+  translation: 暂无获奖图片
+
+- id: lab_award_photo_page_title
+  translation: 获奖图片
+
+- id: lab_award_crumb_outcomes
+  translation: 成果
+
+- id: lab_award_crumb_awards
+  translation: 奖项
+
+- id: lab_award_crumb_photo
+  translation: 获奖图片
+
+- id: lab_award_info_name
+  translation: 获奖名称
+
+- id: lab_award_info_project
+  translation: 获奖项目名称
+
+- id: lab_award_info_year
+  translation: 获奖年份
+
+- id: lab_award_no_photo
+  translation: 暂无获奖图片
+
+- id: lab_award_back
+  translation: 返回奖项
+
+- id: lab_award_thumb_label
+  translation: 第 {n} 张图片
+
+- id: lab_award_lightbox_close
+  translation: 关闭大图

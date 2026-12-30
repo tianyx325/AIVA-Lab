@@ -16,7 +16,7 @@ enroll_year: 2025
 ---
 **Guanzheng Zhao** is an **M.S. student** in the School of Computer Science and Technology, Xi'an University of Technology, advised by Prof. Zhaolin Xiao.
 
-**Research:** Large models and agents.
+**Research:** Large models and LLM agents.
 
 **Personal**
 

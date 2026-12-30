@@ -1,53 +1,83 @@
 ﻿/* Interaction roles — label (read-only) ≠ text-link ≠ button: @extend the shared placeholders in _abstracts.scss */
 
+/* Identity + research tags are quiet soft-blue pills — never underlined */
 .lab-member-identity-role {
   @extend %lab-label;
+  display: inline-flex;
+  align-items: center;
   margin: 0;
+  padding: 0.125rem $lab-space-2;
+  border-radius: $lab-radius-pill;
+  background: var(--lab-color-bg-brand-soft);
+  color: var(--lab-color-brand);
+  white-space: nowrap;
 }
 
 .lab-member-identity-email {
   @extend %lab-text-link;
+  display: inline-flex;
+  align-items: center;
+  gap: $lab-space-1;
+  max-width: 100%;
+  border-bottom: 0;
   word-break: break-all;
-}
-
-.lab-member-identity-email::before {
-  content: "邮箱：";
-  border-bottom: none;
-  color: var(--lab-color-fg-muted);
-  font-weight: $lab-weight-medium;
 }
 
 .lab-member-identity-email:hover {
   @extend %lab-text-link-hover;
+  border-bottom: 0;
+}
+
+.lab-member-identity-email-icon {
+  flex: 0 0 auto;
+  width: 0.95em;
+  height: 0.95em;
+  /* Vendor `svg { fill: currentColor }` would flood the outline shape */
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.75;
 }
 
 .lab-member-focus-topics {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: $lab-space-1 $lab-space-3;
+  align-items: center;
+  gap: $lab-space-2;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .lab-member-focus-topic {
-  display: inline;
+  display: inline-flex;
   margin: 0;
   padding: 0;
   max-width: 100%;
 }
 
+a.lab-member-focus-tag,
 span.lab-member-focus-tag {
-  @extend %lab-label;
-}
-
-a.lab-member-focus-tag {
-  @extend %lab-text-link;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.125rem $lab-space-2;
+  border-radius: $lab-radius-pill;
+  background: var(--lab-color-bg-brand-soft);
+  color: var(--lab-color-brand);
+  font-size: $lab-text-xs;
+  font-weight: $lab-weight-medium;
+  letter-spacing: $lab-tracking-ui;
+  line-height: $lab-leading-snug;
+  text-decoration: none;
+  border: 0;
+  white-space: nowrap;
 }
 
 a.lab-member-focus-tag:hover {
-  @extend %lab-text-link-hover;
+  /* Deepen the wash only — text stays brand (global link ink wins anyway) */
+  background: color-mix(in srgb, var(--lab-color-brand) 18%, var(--lab-color-bg-brand-soft));
+  text-decoration: none;
+  border: 0;
 }
 
 .lab-member-identity-orgs {
@@ -182,16 +212,35 @@ a.lab-member-focus-tag:hover {
 }
 
 .lab-member-section {
-  margin-top: $lab-space-6;
+  margin-top: $lab-space-5;
 }
 
 .lab-member-section-title {
+  display: flex;
+  align-items: center;
+  gap: $lab-space-2;
   margin: 0 0 $lab-space-3;
   font-size: $lab-text-sm;
   font-weight: $lab-weight-semibold;
   letter-spacing: $lab-tracking-xl;
   color: color-mix(in srgb, var(--lab-color-brand) 80%, white);
   line-height: $lab-leading-ui;
+}
+
+/* One shared section-heading mark: blue bar on the left */
+.lab-member-section-title::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.1875rem;
+  height: 1.05em;
+  border-radius: $lab-radius-pill;
+  background: var(--lab-color-brand);
+}
+
+/* Back control: shared .lab-back-pill (see _controls.scss) — keep the
+   identity band's top gap when it sits inside the profile panel. */
+.lab-member-panel > .lab-back-pill {
+  margin-bottom: $lab-space-4;
 }
 
 .lab-member-works {
@@ -264,9 +313,6 @@ a.lab-member-focus-tag:hover {
 }
 
 @include lab-bp-up(sm) {
-  .lab-member-identity-band {
-    padding: $lab-space-6 0 $lab-space-6;
-  }
   .lab-member-identity {
     gap: $lab-space-5;
   }

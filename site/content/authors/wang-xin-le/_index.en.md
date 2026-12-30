@@ -16,4 +16,4 @@ enroll_year: 2025
 ---
 **Xinle Wang** is an **M.S. student** in the School of Computer Science and Technology, Xi'an University of Technology, advised by Prof. Zhaolin Xiao.
 
-**Research:** Large-model applications.
+**Research:** LLM applications.

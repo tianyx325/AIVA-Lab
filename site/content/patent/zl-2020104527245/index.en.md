@@ -1,15 +1,13 @@
 ---
-title: Automatic Defect Detection Algorithm for Insulator Damage in Power Inspection
-  Videos
-summary: An automatic detection algorithm for insulator damage in power line inspection
-  videos, localizing typical defects and improving inspection efficiency and consistency.
+title: Automatic Defect Detection Algorithm for Insulator Damage in Power Inspection Videos
+summary: An automatic detection algorithm for insulator damage in power line inspection videos, localizing typical defects and improving inspection efficiency and consistency.
 date: 2024-02-06
 application_date: 2020-05-26
 authors:
 - admin
-- 杨志林
-- 金海燕
-- 杨秀红
+- yang-zhi-lin
+- Haiyan Jin
+- Xiuhong Yang
 patent_number: ZL202010452724.5
 patent_status: granted
 url_patent: https://patents.google.com/patent/CN111784633B/zh

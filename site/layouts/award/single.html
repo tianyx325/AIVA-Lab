@@ -1,3 +1,113 @@
+{{- /* 获奖图片二级页面 — 面包屑 → 标题 → 获奖信息 → 证书展示 → 返回奖项.
+   证书路径来自 front matter 的 certificates（static/ 下相对路径，可多张）。 */ -}}
 {{- define "main" -}}
-{{ partial "article/detail.html" . }}
+{{- $item := . -}}
+{{- $certs := slice -}}
+{{- range ($item.Params.certificates | default slice) -}}
+  {{- $certs = $certs | append (relURL .) -}}
+{{- end -}}
+{{- $awardsURL := relLangURL "publications/awards/" -}}
+{{- $sep := cond (eq site.Language.Lang "en") ", " "、" -}}
+{{- $people := partial "components/award-people.html" (dict "page" $item) -}}
+{{- $n := 0 -}}
+<div class="lab-award-photo-page">
+  <div class="container">
+    <div class="lab-award-back">
+      {{ partial "components/back-link.html" (dict "href" $awardsURL "label" (i18n "lab_award_back")) }}
+    </div>
+
+    <nav class="lab-award-crumbs" aria-label="{{ i18n "lab_award_crumb_photo" }}">
+      <ol class="lab-award-crumb-list">
+        <li class="lab-award-crumb-item">
+          <a class="lab-award-crumb-link" href="{{ relLangURL "publications/" }}">{{ i18n "lab_award_crumb_outcomes" }}</a>
+        </li>
+        <li class="lab-award-crumb-item">
+          <span class="lab-award-crumb-sep" aria-hidden="true">/</span>
+          <a class="lab-award-crumb-link" href="{{ $awardsURL }}">{{ i18n "lab_award_crumb_awards" }}</a>
+        </li>
+        <li class="lab-award-crumb-item">
+          <span class="lab-award-crumb-sep" aria-hidden="true">/</span>
+          <span class="lab-award-crumb-current" aria-current="page">{{ i18n "lab_award_crumb_photo" }}</span>
+        </li>
+      </ol>
+    </nav>
+
+    <header class="lab-award-photo-head">
+      <h1 class="lab-award-photo-title">{{ i18n "lab_award_photo_page_title" }}</h1>
+    </header>
+
+    <section class="lab-award-info-card">
+      <dl class="lab-award-info-list">
+        <div class="lab-award-info-item">
+          <dt class="lab-award-info-label">{{ i18n "lab_award_info_name" }}</dt>
+          <dd class="lab-award-info-value lab-award-info-value--name">{{ $item.Title }}</dd>
+        </div>
+        <div class="lab-award-info-item">
+          <dt class="lab-award-info-label">{{ i18n "lab_award_info_project" }}</dt>
+          <dd class="lab-award-info-value">{{ with $item.Params.project }}{{ . }}{{ else }}—{{ end }}</dd>
+        </div>
+        <div class="lab-award-info-item">
+          <dt class="lab-award-info-label">{{ i18n "lab_awards_col_team" }}</dt>
+          <dd class="lab-award-info-value">
+            {{- if $people.team -}}
+              {{- range $i, $p := $people.team -}}
+                {{- if $i }}<span class="lab-award-sep" aria-hidden="true">{{ $sep }}</span>{{ end -}}
+                {{- if $p.href -}}<a class="lab-award-person" href="{{ $p.href }}">{{ $p.name }}</a>
+                {{- else -}}<span class="lab-award-person">{{ $p.name }}</span>{{ end -}}
+              {{- end -}}
+            {{- else -}}—{{ end -}}
+          </dd>
+        </div>
+        <div class="lab-award-info-item">
+          <dt class="lab-award-info-label">{{ i18n "lab_awards_col_advisor" }}</dt>
+          <dd class="lab-award-info-value">
+            {{- if $people.advisors -}}
+              {{- range $i, $p := $people.advisors -}}
+                {{- if $i }}<span class="lab-award-sep" aria-hidden="true">{{ $sep }}</span>{{ end -}}
+                {{- if $p.href -}}<a class="lab-award-person" href="{{ $p.href }}">{{ $p.name }}</a>
+                {{- else -}}<span class="lab-award-person">{{ $p.name }}</span>{{ end -}}
+              {{- end -}}
+            {{- else -}}—{{ end -}}
+          </dd>
+        </div>
+        <div class="lab-award-info-item">
+          <dt class="lab-award-info-label">{{ i18n "lab_award_info_year" }}</dt>
+          <dd class="lab-award-info-value lab-award-info-value--year"><time datetime="{{ $item.Date.Format "2006" }}">{{ $item.Date.Format "2006" }}</time></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="lab-award-gallery-card"
+             data-lab-award-gallery
+             data-lb-close="{{ i18n "lab_award_lightbox_close" }}"
+             data-lb-award="{{ $item.Title }}">
+      {{- if $certs -}}
+      <div class="lab-award-stage">
+        <button type="button" class="lab-award-stage-btn" data-award-photo-main aria-label="{{ i18n "lab_awards_photo_btn" }}">
+          <img class="lab-award-photo" src="{{ index $certs 0 }}" alt="{{ $item.Title }}">
+        </button>
+      </div>
+      {{- if gt (len $certs) 1 -}}
+      <ul class="lab-award-thumbs">
+        {{- range $i, $src := $certs -}}
+        {{- $n = add $i 1 -}}
+        <li class="lab-award-thumb-item">
+          <button type="button"
+                  class="lab-award-thumb{{ if eq $i 0 }} is-active{{ end }}"
+                  data-award-thumb
+                  data-src="{{ $src }}"
+                  aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+                  aria-label="{{ i18n "lab_award_thumb_label" | replace "{n}" (printf "%d" $n) }}">
+            <img src="{{ $src }}" alt="" loading="lazy">
+          </button>
+        </li>
+        {{- end -}}
+      </ul>
+      {{- end -}}
+      {{- else -}}
+      <p class="lab-award-nophoto">{{ i18n "lab_award_no_photo" }}</p>
+      {{- end -}}
+    </section>
+  </div>
+</div>
 {{- end -}}

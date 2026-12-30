@@ -131,10 +131,10 @@ body {
   line-height: $lab-leading-prose;
   letter-spacing: $lab-tracking-body;
   color: var(--lab-color-fg);
-  /* Paper fill + faint grain (no stacking-context tricks) */
+  /* Soft AI-lab gradient: cool sky wash at the fold → page ground. */
   background-color: var(--lab-color-bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  background-repeat: repeat;
+  background-image: var(--lab-body-bg);
+  background-repeat: no-repeat;
   padding-top: calc(var(--lab-navbar-height) + #{$lab-space-3} + #{$lab-space-2});
 }
 
@@ -161,7 +161,7 @@ body {
 
 .article-style a,
 .portrait-title a,
-.page-body a:not(.btn):not(.lab-btn--wash):not(.lab-card-link-pill):not(.nav-link):not(.dropdown-item):not(.lab-card):not(.lab-member-card):not(.lab-meta-tag-link):not(.lab-hub-tab) {
+.page-body a:not(.btn):not(.lab-btn--wash):not(.lab-card-link-pill):not(.nav-link):not(.dropdown-item):not(.lab-card):not(.lab-member-card):not(.lab-meta-tag-link):not(.lab-hub-tab):not(.lab-patent-title-link):not(.lab-award-photo-btn):not(.lab-award-crumb-link):not(.lab-award-person):not(.lab-hero-area-card):not(.lab-home-footer-link):not(.lab-award-name):not(.lab-patent-action) {
   color: var(--lab-color-brand);
 }
 
@@ -238,16 +238,17 @@ a.lab-member-card:focus-visible {
   margin: 0;
   overflow: visible;
   box-sizing: border-box;
-  background: var(--lab-color-bg-raised);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: $lab-hairline solid var(--lab-color-border);
+  /* Frosted glass pill — reads as a floating AI console bar. */
+  background: color-mix(in srgb, var(--lab-color-bg-raised) 84%, transparent);
+  backdrop-filter: blur($lab-blur-md) saturate(150%);
+  -webkit-backdrop-filter: blur($lab-blur-md) saturate(150%);
+  border: $lab-hairline solid color-mix(in srgb, var(--lab-color-brand) 16%, transparent);
   border-radius: $lab-navbar-radius;
   box-shadow:
     inset 0 $lab-hairline 0 var(--lab-color-sheen),
     0 $lab-hairline $lab-space-0-5 var(--lab-color-shadow),
-    0 $lab-space-1 $lab-space-5 var(--lab-color-shadow);
-  transition: box-shadow $lab-transition;
+    0 $lab-space-1 $lab-space-5 color-mix(in srgb, var(--lab-color-brand) 12%, transparent);
+  transition: box-shadow $lab-transition, background-color $lab-transition;
 }
 
 .navbar {
@@ -279,8 +280,9 @@ a.lab-member-card:focus-visible {
 /* Scroll: shadow only — width/height/top stay fixed */
 .page-header.scrolled {
   box-shadow:
+    inset 0 $lab-hairline 0 var(--lab-color-sheen),
     0 $lab-space-0-5 $lab-space-2 var(--lab-color-shadow),
-    0 $lab-space-2 $lab-space-6 var(--lab-color-shadow);
+    0 $lab-space-2 $lab-space-6 color-mix(in srgb, var(--lab-color-brand) 16%, transparent);
 }
 
 @include lab-bp-down(lg) {
@@ -316,7 +318,7 @@ a.lab-member-card:focus-visible {
   align-items: center;
   align-self: center;
   height: auto;
-  gap: $lab-space-2;
+  gap: 12px;
   color: var(--lab-color-fg);
   text-decoration: none;
   min-width: 0;
@@ -332,51 +334,38 @@ a.lab-member-card:focus-visible {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: $lab-text-sm;
+  font-size: 19px;
   font-weight: $lab-weight-semibold;
   color: var(--lab-color-fg);
   transform: none;
 }
 
-/* 隐藏原有 logo 图片 */
-.navbar-brand img {
-  display: none;
+/* Official lab logo (original AIVA_XUT SVG, 1:1, never redrawn/stretched).
+   High specificity overrides vendor `.navbar-brand img` sizing — including
+   its ≤991px max-height clamp — while keeping the source file untouched. */
+#navbar-main .navbar-brand img.lab-logo-img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 0;
 }
 
-/* CSS 图标 - 智能体 + 视觉感知 */
-.lab-logo {
-  width: $lab-icon-lg;
-  height: $lab-icon-lg;
-  position: relative;
-  flex-shrink: 0;
-  overflow: visible;
-}
+@include lab-bp-down(lg) {
+  #navbar-main .navbar-brand img.lab-logo-img {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
 
-/* 暗室显影 — 暗场方框中的一点光（assets/media/icon.svg 的主题感知孪生版） */
-.lab-logo::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: $lab-icon-lg;
-  height: $lab-icon-lg;
-  /* Beam along the BL→TR diagonal; light mode: white on ink, dark mode: near-black on raised light */
-  background:
-    linear-gradient(135deg, transparent 38%, var(--lab-color-bg-raised) 46%, var(--lab-color-bg-raised) 58%, transparent 66%),
-    var(--lab-color-fg);
-  border-radius: $lab-radius-sm;
-}
-
-/* 增强的光点 — 品牌蓝 */
-.lab-logo::after {
-  content: '';
-  position: absolute;
-  top: $lab-space-1;
-  right: $lab-space-1;
-  width: $lab-icon-dot;
-  height: $lab-icon-dot;
-  background: var(--lab-color-brand);
-  border-radius: 50%;
+  #navbar-main .lab-navbar-brand {
+    font-size: 18px;
+  }
 }
 
 .navbar .nav-link {
@@ -392,30 +381,56 @@ a.lab-member-card:focus-visible {
   color: var(--lab-color-fg);
   font-family: $lab-font-sans;
   font-weight: $lab-weight-medium;
-  font-size: $lab-text-sm;
+  font-size: 1.0625rem;
   letter-spacing: $lab-tracking-label;
   position: relative;
   transition: color $lab-transition;
 }
 
+/* Active marker — a short gradient bar centered under the label. */
 .navbar .nav-link::after {
   content: '';
   position: absolute;
-  bottom: -$lab-nav-underline-nudge;
-  left: var(--lab-space-3);
-  right: var(--lab-space-3);
-  height: $lab-hairline;
-  background: var(--lab-color-brand);
-  transform: scaleX(0);
+  bottom: $lab-space-0-5;
+  left: 50%;
+  right: auto;
+  width: $lab-space-5;
+  height: $lab-focus-width;
+  border-radius: $lab-radius-pill;
+  background: var(--lab-gradient-brand);
+  transform: translateX(-50%) scaleX(0);
   transition: transform $lab-transition;
 }
 
 .navbar .nav-link:hover {
-  color: color-mix(in srgb, var(--lab-color-brand) 86%, white);
+  color: color-mix(in srgb, var(--lab-color-fg) 58%, var(--lab-color-brand));
 }
 
-.navbar .nav-link:hover::after {
-  transform: scaleX(1);
+/* No underline on nav links — selection and hover are colour-only. */
+.navbar .nav-link::after,
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+  display: none;
+}
+
+/* Single-select nav: one blue + semibold item, every other item plain ink.
+   Hover is only a quiet colour hint and never imitates the selected state. */
+#navbar-main .lab-navbar-links > .nav-item > .nav-link {
+  font-weight: $lab-weight-body;
+}
+
+#navbar-main .lab-navbar-links > .nav-item > .nav-link.active {
+  color: var(--lab-color-brand);
+  font-weight: $lab-weight-semibold;
+}
+
+#navbar-main .lab-navbar-links > .nav-item > .nav-link.active:hover {
+  color: var(--lab-color-brand);
+}
+
+#navbar-main .lab-navbar-links > .nav-item > .nav-link:not(.active):hover,
+#navbar-main .lab-navbar-links > .nav-item > .nav-link:not(.active):focus-visible {
+  color: color-mix(in srgb, var(--lab-color-fg) 62%, var(--lab-color-brand));
 }
 
 /* Active section — color-only (no underline bar; selection is the blue ink) */
@@ -675,6 +690,186 @@ a.lab-footer-item:focus-visible {
     display: inline-flex;
     align-items: center;
     min-height: $lab-touch-target;
+  }
+}
+
+/* ---------- Homepage footer — brand / sitemap / contact ---------- */
+.lab-home-footer {
+  position: relative;
+  padding: clamp(2rem, 3.2vw, 2.75rem) 0 1.25rem;
+  border-top: $lab-hairline solid var(--lab-color-border);
+  background: color-mix(in srgb, var(--lab-color-bg-raised) 55%, transparent);
+  font-family: $lab-font-sans;
+  font-size: $lab-text-xs;
+  line-height: $lab-leading-body;
+  color: var(--lab-color-fg-muted);
+}
+
+.lab-home-footer-inner {
+  max-width: calc(1200px + 2 * var(--lab-page-gutter));
+  margin: 0 auto;
+  padding: 0 var(--lab-page-gutter);
+  box-sizing: border-box;
+}
+
+.lab-home-footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 1.05fr);
+  gap: clamp(1.25rem, 2.5vw, 2.75rem);
+  align-items: start;
+  padding-bottom: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.lab-home-footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--lab-color-fg);
+  text-decoration: none;
+}
+
+.lab-home-footer-logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  max-width: none;
+  max-height: none;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.lab-home-footer-name {
+  min-width: 0;
+  font-size: 1.0625rem;
+  font-weight: $lab-weight-semibold;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  color: var(--lab-color-fg);
+  transition: color $lab-duration-quick ease;
+}
+
+.lab-home-footer-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-home-footer-nav-list .lab-home-footer-link {
+  font-size: 0.9375rem;
+  font-weight: $lab-weight-medium;
+  color: color-mix(in srgb, var(--lab-color-fg) 78%, var(--lab-color-fg-muted));
+}
+
+.lab-home-footer-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.lab-home-footer-link {
+  color: var(--lab-color-fg-muted);
+  text-decoration: none;
+  transition: color $lab-duration-quick ease;
+}
+
+a.lab-home-footer-link:hover,
+a.lab-home-footer-link:focus-visible,
+a.lab-home-footer-brand-link:hover .lab-home-footer-name,
+a.lab-home-footer-brand-link:focus-visible .lab-home-footer-name {
+  color: var(--lab-color-brand);
+  text-decoration: none;
+}
+
+.lab-home-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lab-space-3);
+  padding-top: 1rem;
+  border-top: $lab-hairline solid var(--lab-color-border);
+  font-size: $lab-text-2xs;
+  color: var(--lab-color-fg-muted);
+}
+
+@include lab-bp-down(xl) {
+  .lab-home-footer-main {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .lab-home-footer-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lab-home-footer-info {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .lab-home-footer-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-top: 1.1rem;
+    border-top: $lab-hairline solid color-mix(in srgb, var(--lab-color-border) 75%, transparent);
+  }
+
+  .lab-home-footer-nav-list {
+    margin-top: 0;
+  }
+}
+
+@include lab-bp-down(md) {
+  .lab-home-footer {
+    padding: 1.75rem 0 1.1rem;
+  }
+
+  .lab-home-footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+  }
+
+  .lab-home-footer-brand,
+  .lab-home-footer-nav,
+  .lab-home-footer-info {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .lab-home-footer-info {
+    justify-self: start;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.3rem;
+  }
+
+  .lab-home-footer-nav {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .lab-home-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding-top: 0.9rem;
+  }
+
+  .lab-home-footer-nav-list .lab-home-footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
   }
 }
 

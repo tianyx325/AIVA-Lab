@@ -1,41 +1,41 @@
-# IPD Lab — LangChain-aligned ladders, brand #4176E6
+# AIVA Lab — purple brand palette derived from the lab logo (#6B35B8)
 hugoblox:
   meta:
     format: "hugoblox-theme@1"
-    name: "IPD Lab"
+    name: "AIVA Lab"
     vendor: "lab-xiao"
     version: "1.1.0"
     license: "MIT"
-    description: "Brand #4176E6 · CTA #BEB4FD · ink #000/#FFF · LC spacing"
+    description: "Brand #6B35B8 · accent #8A5CE6 · ink #1C1830 · white / light-grey"
 
   type: "dual"
 
   light:
     colors:
-      primary: "#4176E6"
-      secondary: "#000000"
-      neutral: "#666666"
+      primary: "#6B35B8"
+      secondary: "#1C1830"
+      neutral: "#66617A"
     surfaces:
-      background: "#F2FAFF"
-      foreground: "#000000"
+      background: "#F7F6FA"
+      foreground: "#1C1830"
       header:
         background: "#FFFFFF"
-        foreground: "#000000"
+        foreground: "#1C1830"
       footer:
-        background: "#F2FAFF"
-        foreground: "#666666"
+        background: "#F7F6FA"
+        foreground: "#66617A"
 
   dark:
     colors:
-      primary: "#6B94EC"
-      secondary: "#FFFFFF"
-      neutral: "#AAAAAA"
+      primary: "#946ECC"
+      secondary: "#F5F2FB"
+      neutral: "#B6AEC9"
     surfaces:
-      background: "#030710"
-      foreground: "#FFFFFF"
+      background: "#110E1A"
+      foreground: "#F5F2FB"
       header:
-        background: "#161F34"
-        foreground: "#FFFFFF"
+        background: "#1E192C"
+        foreground: "#F5F2FB"
       footer:
-        background: "#030710"
-        foreground: "#AAAAAA"
+        background: "#110E1A"
+        foreground: "#B6AEC9"

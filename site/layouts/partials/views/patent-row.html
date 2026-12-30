@@ -1,0 +1,59 @@
+{{- /*
+  Patent row — horizontal academic list entry.
+  Rendered inside .lab-list-item by publications/list.html and the hub
+  JSON so server HTML and client-filtered results stay identical.
+  Usage: {{ partial "views/patent-row.html" (dict "item" $item) }}
+*/ -}}
+{{- $item := .item -}}
+{{- $isEn := eq site.Language.Lang "en" -}}
+{{- $sep := cond $isEn ", " "、" -}}
+{{- $type := $item.Params.patent_type | default "" -}}
+{{- $typeLabel := "" -}}
+{{- with $type -}}{{- $typeLabel = i18n (printf "lab_patent_%s" .) | default . -}}{{- end -}}
+{{- $status := $item.Params.patent_status | default "" -}}
+{{- $statusLabel := "" -}}
+{{- with $status -}}{{- $statusLabel = i18n (printf "lab_status_%s" .) | default . -}}{{- end -}}
+{{- $year := $item.Date.Format "2006" -}}
+{{- with $item.Params.application_date -}}{{- $year = . | time.Format "2006" -}}{{- end -}}
+
+<article class="lab-patent-card">
+  <div class="lab-patent-main">
+    <h3 class="lab-patent-title">
+      <a class="lab-patent-title-link" href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+    </h3>
+    {{- with $item.Params.authors }}
+    <p class="lab-patent-inventors">
+      <span class="lab-patent-label">{{ i18n "lab_label_inventors" }}</span>
+      {{- range $i, $id := . -}}
+        {{- if $i }}<span class="lab-patent-sep">{{ $sep }}</span>{{ end -}}
+        {{- $author := partial "components/resolve-author.html" (dict "id" $id) -}}
+        <span class="lab-patent-inventor">{{ $author.name }}</span>
+      {{- end -}}
+    </p>
+    {{- end }}
+    <div class="lab-patent-facts">
+      {{- with $typeLabel }}
+      <span class="lab-patent-type">{{ . }}</span>
+      {{- end }}
+      {{- with $item.Params.patent_number }}
+      <span class="lab-patent-number"><span class="lab-patent-label">{{ i18n "lab_patent_number" }}</span>{{ . }}</span>
+      {{- end }}
+    </div>
+  </div>
+  <div class="lab-patent-side">
+    {{- with $statusLabel }}
+    <span class="lab-patent-status lab-patent-status--{{ $status }}">{{ . }}</span>
+    {{- end }}
+    <span class="lab-patent-year"><span class="lab-patent-label">{{ i18n "lab_patent_filed_year" }}</span>{{ $year }}</span>
+    {{- if or $item.Params.url_patent $item.Params.url_pdf }}
+    <div class="lab-patent-actions">
+      {{- with $item.Params.url_patent }}
+      <a class="lab-patent-action" href="{{ . }}" target="_blank" rel="noopener">{{ i18n "lab_label_fulltext" }}</a>
+      {{- end }}
+      {{- with $item.Params.url_pdf }}
+      <a class="lab-patent-action" href="{{ . }}" target="_blank" rel="noopener">PDF</a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</article>

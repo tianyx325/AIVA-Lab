@@ -21,6 +21,12 @@
 {{- $map_zoom := site.Params.features.map.zoom | default "15" -}}
 {{- $map_api_key := site.Params.features.map.api_key | default "" -}}
 {{- $sections := $admit.sections | default slice -}}
+{{- /* Inline icons: degree cap · people · envelope (no icon font is loaded) */ -}}
+{{- $admitIcons := slice
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>`
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`
+-}}
 
 {{/* Leaflet assets: loaded in hooks/head-end/lab-head.html for provider=amap */}}
 
@@ -35,12 +41,19 @@
     <section class="lab-contact-section" aria-labelledby="lab-contact-admit-title">
       <h2 id="lab-contact-admit-title" class="lab-contact-section-title">{{ $admitKind }}</h2>
       <div class="lab-contact-admit-grid">
-        {{- range $sections }}
+        {{- range $i, $section := $sections }}
+        {{- $icon := "" }}
+        {{- if lt $i (len $admitIcons) }}{{ $icon = index $admitIcons $i }}{{ end }}
         <article class="lab-contact-admit-col">
-          <h3 class="lab-contact-admit-title">{{ .title }}</h3>
-          <p class="lab-contact-admit-lead">{{ .lead | default "" }}</p>
+          <div class="lab-contact-admit-head">
+            {{- with $icon }}
+            <span class="lab-contact-admit-icon">{{ . | safeHTML }}</span>
+            {{- end }}
+            <h3 class="lab-contact-admit-title">{{ $section.title }}</h3>
+          </div>
+          <p class="lab-contact-admit-lead">{{ $section.lead | default "" }}</p>
           <ul class="lab-contact-admit-list">
-            {{- range (.bullets | default slice) }}
+            {{- range ($section.bullets | default slice) }}
             <li>{{ . }}</li>
             {{- end }}
           </ul>

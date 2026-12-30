@@ -13,7 +13,7 @@ sections:
     design:
       columns: '1'
       spacing:
-        padding: ['3rem', '1.5rem', '2.5rem', '1.5rem']
+        padding: ['0', '0', '0', '0']
       css_class: lab-hero-section
 
   - block: markdown
@@ -23,7 +23,7 @@ sections:
       text: '{{< lab-section-head title="导师团队" >}}'
     design:
       columns: '1'
-      css_class: lab-block-head
+      css_class: lab-block-head lab-people-head
 
   - block: lab-people
     content:

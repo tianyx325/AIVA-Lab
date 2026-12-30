@@ -15,9 +15,9 @@ social:
 enroll_year: 2024
 ---
 
-**Yi Wang** is an **M.S. student** at the School of Computer Science and Engineering, Xi'an University of Technology, supervised by Professor Zhaolin Xiao.
+**Yi Wang** is an **M.S. student** in the School of Computer Science and Technology, Xi'an University of Technology, advised by Prof. Zhaolin Xiao.
 
-**Research Focus:** Low-light image enhancement
+**Research:** Low-light image enhancement
 
 **Study and Research**
 

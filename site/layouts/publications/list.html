@@ -11,13 +11,21 @@
 {{ $style := $skin.card_style }}
 {{ $gridClass := partial "listing/grid-class.html" (dict "view" $view "cardStyle" $style) }}
 {{ $pageSize := site.Params.lab.page_size | default 12 }}
-{{ $paginator := .Paginate $pages $pageSize }}
-{{ $cardPages := $paginator.Pages }}
-{{ if and (not $cardPages) $pages }}
-  {{ $cardPages = first $pageSize $pages }}
+{{ $isPatents := eq $sectionKey "patent" }}
+{{/* Awards and patents render as tables with client-side paging (10/row) —
+   skip the server paginator so /page/N/ never duplicates rows. */}}
+{{ $isAwards := eq $sectionKey "award" }}
+{{ $isTable := or $isAwards $isPatents }}
+{{ $cardPages := $pages }}
+{{ if not $isTable }}
+  {{ $paginator := .Paginate $pages $pageSize }}
+  {{ $cardPages = $paginator.Pages }}
+  {{ if and (not $cardPages) $pages }}
+    {{ $cardPages = first $pageSize $pages }}
+  {{ end }}
 {{ end }}
 
-<div class="lab-list-page lab-list-page--overview">
+<div class="lab-list-page lab-list-page--overview{{ if eq $sectionKey "publications" }} lab-list-page--publications{{ end }}{{ if $isPatents }} lab-list-page--patents{{ end }}{{ if $isAwards }} lab-list-page--awards{{ end }}">
   {{ partial "listing/hub-header.html" (dict
     "title" .Title
     "lead" $hubLead
@@ -30,6 +38,15 @@
     <div class="article-style lab-list-intro">{{ . }}</div>
     {{ end }}
 
+    {{ if $isTable }}
+    {{/* 奖项 / 专利：表格 + 前端分页（10 条/页），搜索/年份由 DOM 过滤引擎处理 */}}
+    {{ partial "listing/filter-script.html" . }}
+    {{ if $isAwards }}
+    {{ partial "listing/awards-table.html" (dict "pages" $cardPages) }}
+    {{ else }}
+    {{ partial "listing/patents-table.html" (dict "pages" $cardPages) }}
+    {{ end }}
+    {{ else }}
     <div class="lab-list-scope" data-lab-list-scope>
       <div
         class="{{ $gridClass }}"
@@ -52,8 +69,11 @@
         {{ end }}
       </div>
     </div>
+    {{ end }}
 
+    {{ if not $isTable }}
     {{ partial "pagination.html" . }}
+    {{ end }}
   </div>
 </div>
 {{- end -}}

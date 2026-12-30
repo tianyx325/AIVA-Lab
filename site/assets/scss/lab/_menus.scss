@@ -37,7 +37,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  column-gap: var(--lab-space-3);
+  column-gap: clamp(0.75rem, 1.8vw, 1.5rem);
   width: 100%;
   max-width: none;
   min-width: 0;
@@ -45,6 +45,14 @@
   padding-left: var(--lab-navbar-gutter);
   padding-right: var(--lab-navbar-gutter);
   box-sizing: border-box;
+}
+
+/* Header element is the flex child of the fixed capsule — let it fill the
+   full capsule width so the brand pins left and the menu cluster pins right. */
+.page-header > header {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
 }
 
 #navbar-main .lab-navbar-brand-link {
@@ -141,11 +149,69 @@
   }
 }
 
+/* Laptop band — tighten link/control gutters so long English labels
+   (Publications / Language) never collide with the brand. */
+@include lab-bp-down(xl) {
+  #navbar-main .navbar .nav-link {
+    padding-left: $lab-space-1;
+    padding-right: $lab-space-1;
+  }
+
+  #navbar-main .lab-nav-text-btn {
+    padding-left: $lab-space-1;
+    padding-right: $lab-space-1;
+  }
+
+  #navbar-main ul.nav-icons {
+    margin-left: var(--lab-space-3);
+    padding-left: var(--lab-space-3);
+  }
+
+  #navbar-main .lab-navbar-brand-link {
+    gap: 11px;
+  }
+}
+
+/* Desktop laptop band: below ~1166px tighten link gutters for every language
+   (the Chinese brand is wide, the English labels are long), and give the
+   English row a slightly smaller type size so the full menu fits beside the
+   brand. From 1166px up both languages keep the standard desktop sizing. */
+@include lab-bp-up(lg) {
+  @media (max-width: 1165px) {
+    #navbar-main .lab-navbar-links .nav-link {
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+
+    html[lang^="en"] #navbar-main .lab-navbar-links .nav-link {
+      font-size: 0.875rem;
+    }
+
+    html[lang^="en"] #navbar-main .lab-nav-text-btn {
+      padding-left: 4px;
+      padding-right: 4px;
+      font-size: 0.875rem;
+    }
+
+    html[lang^="en"] #navbar-main .lab-navbar-end {
+      gap: var(--lab-space-1);
+    }
+
+    html[lang^="en"] #navbar-main ul.nav-icons {
+      margin-left: var(--lab-space-2);
+      padding-left: var(--lab-space-2);
+    }
+  }
+}
+
 @include lab-bp-down(lg) {
   #navbar-main .lab-navbar-brand-link {
+    gap: 10px;
     flex: 1 1 auto;
     min-width: 0;
-    max-width: calc(100% - #{$lab-nav-mobile-reserve}); /* hamburger only */
+    /* Hamburger already owns its own grid column on the left, so the brand
+       can use the full remaining width (keeps the full lab name on phones). */
+    max-width: none;
     order: 1;
   }
 
@@ -166,13 +232,31 @@
   background: transparent;
   color: var(--lab-color-fg-muted);
   font-family: $lab-font-sans;
-  font-size: $lab-text-sm;
+  font-size: 1.0625rem;
   font-weight: $lab-weight-medium;
   letter-spacing: $lab-tracking-label;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
   transition: color $lab-transition, background-color $lab-transition;
+}
+
+/* Caret on 主题 / 语言 triggers — quiet chevron, rotates when open */
+#navbar-main .lab-nav-caret {
+  display: inline-block;
+  width: $lab-space-1-5;
+  height: $lab-space-1-5;
+  margin-left: $lab-space-1;
+  border-right: $lab-hairline solid currentColor;
+  border-bottom: $lab-hairline solid currentColor;
+  transform: translateY(-$lab-optical-nudge) rotate(45deg);
+  opacity: 0.55;
+  transition: transform $lab-transition, opacity $lab-transition;
+}
+
+#navbar-main .lab-nav-text-btn[aria-expanded="true"] .lab-nav-caret {
+  transform: translateY($lab-optical-nudge) rotate(225deg);
+  opacity: 0.9;
 }
 
 /* Last control sits flush to the 7px gutter — no extra right pad */
@@ -332,6 +416,23 @@
     top: $lab-space-2;
     left: $lab-space-2;
     right: $lab-space-2;
+    /* Desktop centers via translateX(-50%); the mobile rail uses inset edges */
+    transform: none;
+    width: auto;
+    max-width: none;
+  }
+
+  /* The <header> is the flex item inside .page-header — let it fill the pill. */
+  .page-header > header {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Desktop theme/lang cluster never participates in the mobile grid
+     (the drawer carries them). */
+  #navbar-main ul.nav-icons {
+    display: none;
   }
 
   #navbar-main .lab-navbar-inner {
@@ -417,12 +518,14 @@
 
   #navbar-main .navbar-collapse.main-menu-item .navbar-nav {
     width: 100%;
+    height: auto; /* drawer rows size to content, not the scroll viewport */
     flex-direction: column;
     align-items: stretch;
   }
 
   #navbar-main .navbar-collapse.main-menu-item .nav-item {
     width: 100%;
+    height: auto;
     margin: 0;
     padding: $lab-space-1 $lab-space-4;
   }
@@ -431,6 +534,12 @@
     display: block;
     width: 100%;
     padding: $lab-space-3 $lab-space-1;
+  }
+
+  /* Drawer selection is blue ink only — the desktop underline would center
+     under the full-width row, not under the label. */
+  #navbar-main .navbar-collapse.main-menu-item .nav-link::after {
+    display: none;
   }
 
   #navbar-main .navbar-collapse.main-menu-item .dropdown-menu {

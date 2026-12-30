@@ -20,4 +20,4 @@ enroll_year: 2025
 
 **Personal**
 
-- Motto: Stay calm through praise and disgrace and watch the flowers bloom and fall in the courtyard; let go of comings and goings and follow the clouds drift across the sky.
+- Motto: Stay unperturbed by praise or disgrace, like flowers blooming and falling in the courtyard; remain detached from coming and going, like clouds drifting across the sky.

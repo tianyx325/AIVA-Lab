@@ -25,6 +25,9 @@
 {{- $yearGrouped := $cfg.yearGrouped -}}
 
 <div class="lab-list-scope" data-lab-list-scope>
+  {{ if and $filterable (eq $section "projects") }}
+    {{ partial "listing/projects-table.html" (dict "items" $pages) }}
+  {{ else }}
   <div{{ with $gridID }} id="{{ . }}"{{ end }} class="{{ $gridClass }}"{{ if $filterable }} data-lab-filter-root data-page-size="{{ site.Params.lab.page_size }}"{{ end }}>
     {{ if $filterable }}
       {{ $lastYear := "" }}
@@ -52,4 +55,5 @@
       {{ end }}
     {{ end }}
   </div>
+  {{ end }}
 </div>

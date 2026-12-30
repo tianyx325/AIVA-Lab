@@ -1,6 +1,6 @@
 zh:
   locale: zh-Hans
-  title: 智能感知与决策实验室
+  title: 人工智能视觉与应用实验室
   params:
     description: 本实验室面向大模型和智能体应用、弱光视觉增强、深度估计与人体动作识别，开展感知前端与自主决策相关研究。
   menu:
@@ -29,7 +29,7 @@ zh:
 
 en:
   locale: en-US
-  title: IPD Lab
+  title: AIVA Lab
   params:
     description: Research on large models and agents, low-light vision, depth estimation, and human action recognition.
   menu:
@@ -40,7 +40,7 @@ en:
       - name: Research
         url: /research/
         weight: 10
-      - name: Papers
+      - name: Publications
         url: /publications/
         weight: 20
       - name: Projects

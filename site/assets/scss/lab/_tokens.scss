@@ -6,30 +6,60 @@
    Do NOT dump a second copy via assets/css/custom.css. */
 
 /* ═══ PRIMITIVE · COLOR SEEDS ═══ */
-$lab-blue: #4176E6 !default;
-$lab-page-bg: #F2FAFF !default; /* LC c-blue-light-300 */
+$lab-blue: #6B35B8 !default; /* 与实验室 Logo 一致的学术紫主色 */
+$lab-page-bg: #F7F6FA !default; /* 浅灰白页面底色 */
 $lab-white: #fff !default;
 $lab-black: #000 !default;
 
-/* ═══ LIGHT · LC c-blue-light ladder (brand stays #4176E6) ═══ */
-$lab-blue-wash: #E5F4FF !default; /* LC light-400 */
-$lab-surface-alt: #E5F4FF !default; /* subtle band = light-400 */
-$lab-card-bg: #FFFFFF !default; /* LC background-primary */
-$lab-placeholder-bg: #CCE9FF !default; /* LC light-500 */
+/* ═══ AI · TECH SURFACES (2026 refresh) ═══
+   Additive layer: a vivid brand ramp + ice/glass surfaces for the hero
+   illustration, navbar glass and advisor cards. Keeps $lab-blue intact so
+   theme sync (minimal.toml / lab.yaml) stays valid. */
+$lab-blue-vivid: #8A5CE6 !default;
+$lab-blue-deep: #4E249C !default;
+$lab-purple: #8A5CE6 !default; /* 明亮紫辅助色 */
+
+/* ═══ HOMEPAGE · light palette (scoped to body.lab-page--home, never global) ═══ */
+$lab-home-bg: #F7F6FA !default;        /* 浅灰白页面底色 */
+$lab-home-card: #FFFFFF !default;      /* 卡片纯白 */
+$lab-home-primary: #6B35B8 !default;   /* 主页主色 — 取自 Logo 深紫 */
+$lab-home-secondary: #8A5CE6 !default; /* 主页辅助紫 */
+$lab-home-ink: #1C1830 !default;       /* 标题墨色 */
+$lab-home-muted: #676178 !default;     /* 正文次级文字 */
+$lab-home-border: #E7E2F0 !default;    /* 浅紫灰细边框 */
+$lab-ice: #F2EEF9 !default;
+$lab-ice-soft: #FAF9FC !default;
+$lab-tech-line: rgba($lab-blue, 0.18) !default;
+$lab-tech-grid-line: rgba($lab-blue, 0.07) !default;
+$lab-glow-blue: rgba($lab-blue-vivid, 0.26) !default;
+$lab-glow-cyan: rgba(94, 168, 255, 0.22) !default;
+/* Hero backdrop tint — cool lavender that bridges blue and the artwork fog */
+$lab-hero-lavender: #D9CCEB !default;
+$lab-gradient-brand: linear-gradient(135deg, $lab-blue-vivid 0%, $lab-blue 58%, $lab-blue-deep 100%) !default;
+$lab-gradient-hero: linear-gradient(180deg, #FAF9FC 0%, $lab-home-bg 100%) !default;
+$lab-gradient-hero-dark: linear-gradient(180deg, #171322 0%, #110E1A 55%, #110E1A 100%) !default;
+$lab-gradient-glass: linear-gradient(150deg, rgba($lab-white, 0.94), rgba($lab-ice, 0.64)) !default;
+$lab-gradient-glass-dark: linear-gradient(150deg, rgba($lab-white, 0.10), rgba($lab-white, 0.03)) !default;
+
+/* ═══ LIGHT · 紫色品牌阶梯（与 Logo 一致，白/浅灰底） ═══ */
+$lab-blue-wash: #F1ECFA !default;
+$lab-surface-alt: #F1EEF8 !default;
+$lab-card-bg: #FFFFFF !default;
+$lab-placeholder-bg: #E4DAF4 !default;
 $lab-navbar-bg: $lab-card-bg !default;
 $lab-disabled-bg: $lab-surface-alt !default;
-/* Text: LC uses pure black/white for primary ink */
-$lab-ink: #000 !default;
-$lab-muted: #666 !default; /* LC neutral--neutral */
-$lab-stroke: #DAE1E6 !default; /* LC c-stroke-light */
+/* 正文墨色：深紫灰，避免纯黑 */
+$lab-ink: #1C1830 !default;
+$lab-muted: #66617A !default;
+$lab-stroke: #E5E0F0 !default;
 $lab-sheen: rgba($lab-white, 0.55) !default;
 $lab-ph-ink: rgba($lab-ink, 0.14) !default;
 $lab-ph-ink-soft: rgba($lab-ink, 0.09) !default;
 
-/* CTA violet (LC button fill) + on-accent (LC green-400 on violet) */
-$lab-accent: #BEB4FD !default; /* LC violet-400 */
-$lab-accent-soft: #F8F7FF !default; /* LC violet-100 */
-$lab-on-accent: #1D3D3C !default; /* LC green-400 — text on violet CTA */
+/* CTA accent — 同属紫色系 */
+$lab-accent: #8A5CE6 !default;
+$lab-accent-soft: #F2EDFA !default;
+$lab-on-accent: #2B1455 !default;
 $lab-accent-dark: mix($lab-white, $lab-accent, 12%) !default;
 
 /* System colors (LC) */
@@ -45,9 +75,9 @@ $lab-blue-dark: mix($lab-white, $lab-blue, 22%) !default; /* dark-theme brand */
 $lab-card-border: rgba($lab-blue, 0.14) !default;
 $lab-card-border-hover: rgba($lab-blue, 0.32) !default;
 $lab-card-border-hover-dark: rgba($lab-blue-dark, 0.45) !default;
-$lab-card-radius: 8px !default;
-$lab-card-shadow: 0 1px 2px rgba($lab-blue, 0.04), 0 2px 8px rgba($lab-blue, 0.05) !default;
-$lab-card-shadow-hover: 0 2px 4px rgba($lab-blue, 0.05), 0 8px 20px rgba($lab-blue, 0.09) !default;
+$lab-card-radius: 14px !default;
+$lab-card-shadow: 0 1px 2px rgba($lab-ink, 0.04), 0 2px 6px rgba($lab-ink, 0.035) !default;
+$lab-card-shadow-hover: 0 2px 4px rgba($lab-ink, 0.05), 0 8px 18px rgba($lab-blue, 0.10) !default;
 $lab-elevate-dark: 0 1px 3px rgba($lab-black, 0.45) !default;
 $lab-elevate-hover-dark: 0 8px 28px rgba($lab-black, 0.55) !default;
 
@@ -108,6 +138,26 @@ $lab-measure-lg: 28rem !default;
 $lab-measure-xl: 32rem !default;
 $lab-measure-2xl: 36rem !default;
 $lab-measure-3xl: 40rem !default;
+/* Homepage hero stage */
+$lab-hero-max: 90rem !default;
+$lab-hero-visual: 44rem !default;
+$lab-hero-visual-sm: 24rem !default;
+$lab-hero-chip: 3.6rem !default;
+$lab-hero-chip-sm: 2.9rem !default;
+$lab-hero-chip-icon: 55% !default;
+/* /research/ index — centered 2×2 wall of compact equal-height cards */
+$lab-research-wall-width: 56.25rem !default; /* 900px */
+/* Homepage news — centered two-column wall */
+$lab-news-wall-width: 48.75rem !default; /* 780px */
+/* /blog/ news wall — 3 centered cards: 3×380px + 2×28px gap = 1196px */
+$lab-blog-card-width: 380px !default;
+$lab-blog-card-height: 440px !default;
+$lab-blog-card-gap: 28px !default;
+$lab-blog-wall-width: $lab-blog-card-width * 3 + $lab-blog-card-gap * 2 !default;
+$lab-research-gap: 1.25rem !default; /* 20px */
+$lab-research-media-height: 9.6875rem !default; /* 155px */
+$lab-research-title-size: 1.0625rem !default; /* 17px */
+$lab-research-body-pad: 1.125rem 1.25rem !default; /* 18px 20px */
 $lab-hero-mesh-width: 38rem !default;
 $lab-list-media-row-width: $lab-content-width !default;
 $lab-row-label-width: 7rem !default;
@@ -118,6 +168,7 @@ $lab-hero-visual-height: 14rem !default;
 $lab-grid-pattern-size: 120px !default;
 $lab-contact-map-height: 17.5rem !default;
 $lab-member-photo: 5rem !default;
+$lab-member-photo-card: 8.5rem !default; /* 136px — /people/ card avatar */
 $lab-member-avatar-sm: 96px !default;
 $lab-member-avatar-lg: 168px !default;
 $lab-filter-control-min: 9rem !default;
@@ -191,7 +242,34 @@ $lab-border-emphasis: 3px !default;
 $lab-radius-hairline: $lab-hairline !default;
 $lab-radius-sm: 6px !default;
 $lab-radius-md: 12px !default;
+$lab-radius-lg: 20px !default;
+$lab-radius-xl: 28px !default;
 $lab-radius-pill: 999px !default;
+/* Academic table palette (项目 / 奖项 tables) — one source for the
+   low-saturation blue-grey scheme. */
+$lab-table-head-bg: #F4F1FA !default;
+$lab-table-surface: #FFFFFF !default;
+$lab-table-page-bg: #F7F6FA !default;
+$lab-table-line: #E8E4F1 !default;
+$lab-table-title: #221D35 !default;
+$lab-table-muted: #747085 !default;
+$lab-table-link: #6B35B8 !default;
+$lab-table-hover: #F6F3FB !default;
+$lab-table-green-bg: #EFF6EF !default;
+$lab-table-green-fg: #4C7A54 !default;
+/* /research/ 研究方向表 — 浅紫表头 + 深灰正文（页面专属配色） */
+$lab-research-head-bg: #F2EDFA !default;
+$lab-research-body-fg: #626273 !default;
+/* Awards / patents / projects — unified light lavender table palette */
+$lab-award-table-width: 1120px !default;
+$lab-award-head-bg: #F4F1FA !default; /* 表头淡紫灰底 */
+$lab-award-line: #EAE6F2 !default; /* 行间细分隔线 / 卡片描边 */
+$lab-award-row-hover: #FAF8FD !default; /* 行悬停浅紫底 */
+$lab-award-accent: #6B35B8 !default; /* 链接 / 按钮 / 分页主色 */
+$lab-award-accent-strong: #53279C !default; /* 悬停加深 */
+$lab-award-accent-border: #D8CCEC !default; /* 浅紫描边 */
+$lab-award-accent-soft: #F3EEFA !default; /* 悬停淡紫底 */
+
 $lab-focus-width: 2px !default;
 $lab-focus-offset: 2px !default;
 $lab-optical-nudge: $lab-hairline !default;
@@ -208,6 +286,12 @@ $lab-space-1-5: 0.375rem !default;
 $lab-space-2-5: 0.625rem !default;
 $lab-control-height: 2.25rem !default;
 $lab-control-height-sm: 1.75rem !default;
+/* Jump-link pill (查看更多) — capsule action under the quiet text links */
+$lab-more-pill-pad-y: $lab-space-2-5 !default; /* 10px */
+$lab-more-pill-pad-x: 1.375rem !default; /* 22px */
+$lab-more-pill-lift: -2px !default; /* hover float */
+$lab-more-pill-press: 0.98 !default; /* active scale */
+$lab-icon-arrow: 1rem !default; /* 16px masked SVG arrow */
 /* Footer label column (≈ 联系我们 / Contact width) */
 $lab-footer-label-width: 4.25rem !default;
 $lab-footer-label-width-md: 4.5rem !default;
@@ -228,9 +312,9 @@ $lab-read-width-detail: $lab-detail-width !default;
 /* SCSS fallback only; CSS var below adds gutters for border-box shells. */
 $lab-page-width-detail: $lab-detail-width !default;
 /* Navbar capsule — fixed size (not tied to content 900) */
-$lab-navbar-width: 1000px !default;
-$lab-navbar-height: 56px !default;
-$lab-navbar-height-sm: 48px !default; /* mobile only */
+$lab-navbar-width: 1200px !default;
+$lab-navbar-height: 64px !default;
+$lab-navbar-height-sm: 52px !default; /* mobile only */
 $lab-navbar-height-scrolled: $lab-navbar-height !default; /* no shrink */
 $lab-navbar-height-sm-scrolled: $lab-navbar-height-sm !default;
 $lab-navbar-radius: 76px !default;
@@ -254,25 +338,25 @@ $lab-bp-xl: 1200px !default;
 $lab-align-glyph-nudge: 0.03em !default; /* uppercase mono glyph sits high → nudge down */
 $lab-align-arrow-nudge: -0.03em !default; /* "→" glyph sits low → nudge up */
 
-/* Placeholder cover hues — reuse system / CTA seeds */
-$lab-ph-hue-violet: $lab-accent !default;
-$lab-ph-hue-green: $lab-on-accent !default;
-$lab-ph-hue-gold: $lab-warning !default;
+/* Placeholder cover hues — one violet family */
+$lab-ph-hue-violet: #8A5CE6 !default;
+$lab-ph-hue-green: #7C6BD9 !default;
+$lab-ph-hue-gold: #B9A6E8 !default;
 
-/* ═══ DARK · LC c-blue-dark ladder ═══ */
-$lab-night-page: #030710 !default; /* dark-900 */
-$lab-night-alt: #0D1322 !default; /* dark-800 */
-$lab-night-raised: #161F34 !default; /* dark-700 */
-$lab-night-line: #2F4B68 !default; /* dark-600 */
-$lab-night-edge: #40668D !default; /* dark-500 */
-$lab-night-ink: #FFFFFF !default; /* LC text-alternate = white */
-$lab-night-secondary: #AAAAAA !default; /* LC neutral-light */
-$lab-night-muted: #666666 !default; /* LC neutral */
-$lab-night-wash: #2F4B68 !default; /* dark-600 as brand-soft seat */
+/* ═══ DARK · 紫调夜间色阶（避免纯黑） ═══ */
+$lab-night-page: #110E1A !default;
+$lab-night-alt: #171322 !default;
+$lab-night-raised: #1E192C !default;
+$lab-night-line: #2D2540 !default;
+$lab-night-edge: #473A63 !default;
+$lab-night-ink: #F5F2FB !default;
+$lab-night-secondary: #B6AEC9 !default;
+$lab-night-muted: #8A829F !default;
+$lab-night-wash: #2A2140 !default;
 $lab-night-navbar: $lab-night-raised !default;
-$lab-night-glass: $lab-night-raised !default;
-$lab-night-placeholder: #0D1322 !default;
-$lab-night-sheen: rgba($lab-white, 0.08) !default;
+$lab-night-glass: color-mix(in srgb, $lab-night-raised 82%, transparent) !default;
+$lab-night-placeholder: #171322 !default;
+$lab-night-sheen: rgba($lab-white, 0.06) !default;
 /* Night neumorphic controls (theme-dropdown / lab-top-btn / pagination text):
    inset top highlight · inset bottom shadow · outer drop — consumed in _dark.scss */
 $lab-night-inset-hi: rgba($lab-white, 0.06) !default;
@@ -352,8 +436,24 @@ $lab-leading-loose: 1.6 !default;
   --lab-color-on-accent: #{$lab-on-accent};
 
   --lab-color-brand: #{$lab-blue};
+  --lab-color-brand-strong: #{$lab-blue-vivid};
+  --lab-color-brand-deep: #{$lab-blue-deep};
   --lab-color-accent: #{$lab-accent};
   --lab-color-accent-soft: #{$lab-accent-soft};
+  --lab-color-glow: #{$lab-glow-blue};
+  --lab-color-glow-soft: #{$lab-glow-cyan};
+
+  /* AI / tech surfaces */
+  --lab-color-bg-ice: #{$lab-ice};
+  --lab-color-bg-ice-soft: #{$lab-ice-soft};
+  --lab-color-tech-line: #{$lab-tech-line};
+  --lab-color-grid: #{$lab-tech-grid-line};
+  --lab-gradient-brand: #{$lab-gradient-brand};
+  --lab-gradient-hero: #{$lab-gradient-hero};
+  --lab-gradient-glass: #{$lab-gradient-glass};
+  --lab-body-bg:
+    radial-gradient(70rem 30rem at 88% -6%, rgba($lab-blue, 0.10), transparent 62%),
+    linear-gradient(180deg, $lab-ice-soft 0%, $lab-page-bg 40rem);
 
   --lab-color-success: #{$lab-success};
   --lab-color-success-soft: #{$lab-success-soft};
@@ -453,7 +553,7 @@ $lab-leading-loose: 1.6 !default;
   --hb-color-primary: var(--lab-color-brand);
 }
 
-/* Dark: LC c-blue-dark ladder; brand = lightened #4176E6 */
+/* Dark: LC c-blue-dark ladder; brand = lightened #526DE5 */
 .dark {
   --lab-color-bg: #{$lab-night-page};
   --lab-color-bg-subtle: #{$lab-night-alt};
@@ -462,12 +562,25 @@ $lab-leading-loose: 1.6 !default;
 
   --lab-color-fg: #{$lab-night-ink};
   --lab-color-fg-muted: #{$lab-night-secondary};
-  --lab-color-on-brand: #{$lab-night-page};
+  --lab-color-on-brand: #{$lab-white};
   --lab-color-on-accent: #{$lab-on-accent};
 
   --lab-color-brand: #{$lab-blue-dark};
+  --lab-color-brand-strong: #{$lab-blue-dark};
+  --lab-color-brand-deep: #{$lab-night-edge};
   --lab-color-accent: #{$lab-accent-dark};
   --lab-color-accent-soft: #{rgba($lab-accent, 0.16)};
+  --lab-color-glow: #{rgba($lab-blue-dark, 0.14)};
+  --lab-color-glow-soft: #{rgba($lab-blue, 0.10)};
+  --lab-color-bg-ice: #{$lab-night-raised};
+  --lab-color-bg-ice-soft: #{$lab-night-alt};
+  --lab-color-tech-line: #{rgba($lab-white, 0.12)};
+  --lab-color-grid: #{rgba($lab-blue-dark, 0.07)};
+  --lab-gradient-hero: #{$lab-gradient-hero-dark};
+  --lab-gradient-glass: #{$lab-gradient-glass-dark};
+  --lab-body-bg:
+    radial-gradient(70rem 30rem at 88% -6%, rgba($lab-blue-dark, 0.10), transparent 62%),
+    linear-gradient(180deg, $lab-night-alt 0%, $lab-night-page 40rem);
 
   --lab-color-success: #{$lab-success};
   --lab-color-success-soft: #{rgba($lab-success, 0.18)};
@@ -482,7 +595,7 @@ $lab-leading-loose: 1.6 !default;
 
   --lab-color-elevate: #{$lab-elevate-dark};
   --lab-color-elevate-hover: #{$lab-elevate-hover-dark};
-  --lab-color-shadow: #{rgba($lab-black, 0.45)};
+  --lab-color-shadow: #{rgba($lab-black, 0.35)};
   --lab-color-overlay: #{rgba($lab-night-page, 0.92)};
   --lab-color-sheen: #{$lab-night-sheen};
 

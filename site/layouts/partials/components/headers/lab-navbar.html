@@ -34,7 +34,7 @@
 
       {{ if $show_logo }}
       <a class="navbar-brand lab-navbar-brand-link" href="{{ site.Home.RelPermalink }}">
-        <span class="lab-logo" aria-hidden="true"></span>
+        <img class="lab-logo-img" src="{{ "images/brand/AIVA_XUT_exact_original.svg" | relURL }}" alt="" width="44" height="44" decoding="async">
         <span class="lab-navbar-brand">{{ site.Title }}</span>
       </a>
       {{ end }}
@@ -43,6 +43,28 @@
       <div class="lab-navbar-end">
       <div class="navbar-collapse main-menu-item collapse lab-navbar-menu" id="navbar-content">
         <ul class="navbar-nav lab-navbar-links">
+          {{/* Single-select nav: resolve the one menu item that owns the current
+               page before rendering, so at most one link can be active.
+               Note: Hugo already prefixes menu URLs with the base path, so the
+               home entry is "/lab_xiao/", not "/" — compare against
+               site.Home.RelPermalink rather than string literals. */}}
+          {{ $active_href := "" }}
+          {{ if $current_page.IsHome }}
+            {{ $active_href = site.Home.RelPermalink }}
+          {{ else if eq $current_page.Section "authors" }}
+            {{/* Member detail pages live under /authors/ but belong to 成员 */}}
+            {{ $active_href = partial "lab-menu-url.html" "/people/" }}
+          {{ else }}
+            {{ range site.Menus.main }}
+              {{ $href := partial "lab-menu-url.html" .URL }}
+              {{ $is_external := or (strings.HasPrefix $href "http://") (strings.HasPrefix $href "https://") (strings.HasPrefix $href "//") }}
+              {{/* Longest matching section wins (mutual exclusion). */}}
+              {{ if and (not $is_external) (ne $href site.Home.RelPermalink) (hasPrefix $current_page.RelPermalink $href) (gt (len $href) (len $active_href)) }}
+                {{ $active_href = $href }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+
           {{ range site.Menus.main }}
           {{ if .HasChildren }}
           <li class="nav-item dropdown">
@@ -66,30 +88,21 @@
             {{ end }}
           {{ end }}
 
-          {{ $is_link_in_current_path := false }}
+          {{ $menu_href := partial "lab-menu-url.html" .URL }}
+          {{ $is_link_in_current_path := and (ne $active_href "") (eq $menu_href $active_href) }}
           {{ $is_widget_page := or $current_page.IsHome (eq $current_page.Type "widget_page") }}
-          {{ $is_same_page := false }}
+          {{ $is_same_page := $is_link_in_current_path }}
           {{ $hash := findRE "#(.+)" .URL }}
 
-          {{ if or (eq .URL "/") (eq .URL "") (eq .URL "./") }}
-            {{/* Home: active only on home — never via substring match */}}
-            {{ $is_link_in_current_path = $current_page.IsHome }}
-            {{ $is_same_page = $current_page.IsHome }}
-          {{ else }}
-            {{ if gt (len .URL) 1 }}
-              {{ $is_link_in_current_path = in $current_page.RelPermalink .URL }}
-              {{ $is_same_page = $is_link_in_current_path }}
-            {{ end }}
-            {{ if gt (len $hash) 0 }}
-              {{ $hash = index $hash 0 }}
-              {{ $hash_removed := replace .URL $hash "" }}
-              {{ if eq (len $hash_removed) 0 }}{{ $hash_removed = "/" }}{{ end }}
-              {{ $is_same_page = eq (path.Dir $current_page.RelPermalink) (path.Dir (partial "lab-menu-url.html" $hash_removed)) }}
-            {{ end }}
+          {{ if gt (len $hash) 0 }}
+            {{ $hash = index $hash 0 }}
+            {{ $hash_removed := replace .URL $hash "" }}
+            {{ if eq (len $hash_removed) 0 }}{{ $hash_removed = "/" }}{{ end }}
+            {{ $is_same_page = eq $current_page.RelPermalink (partial "lab-menu-url.html" $hash_removed) }}
           {{ end }}
 
           <li class="nav-item">
-            <a class="nav-link {{ if and $highlight_active_link $is_link_in_current_path }}active{{ end }}" href="{{ partial "lab-menu-url.html" .URL }}"{{ if and $is_widget_page $is_same_page }} data-target="{{ $hash }}"{{ end }}{{ ($.Scratch.Get "target") | safeHTMLAttr }}>
+            <a class="nav-link {{ if and $highlight_active_link $is_link_in_current_path }}active{{ end }}" href="{{ $menu_href }}"{{ if and $is_widget_page $is_same_page }} data-target="{{ $hash }}"{{ end }}{{ ($.Scratch.Get "target") | safeHTMLAttr }}>
               {{- .Pre -}}<span>{{ .Name | safeHTML }}</span>{{- .Post -}}
             </a>
           </li>
@@ -163,7 +176,7 @@
         {{ if and $has_day_night_themes $show_day_night }}
         <li class="nav-item dropdown theme-dropdown">
           <button type="button" class="nav-link lab-nav-text-btn" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="{{ i18n "theme_selector" | default "Display preferences" }}">
-            {{ i18n "lab_nav_theme" }}
+            {{ i18n "lab_nav_theme" }}<span class="lab-nav-caret" aria-hidden="true"></span>
           </button>
           <div class="dropdown-menu lab-nav-menu dropdown-menu-right">
             <button type="button" class="dropdown-item js-set-theme-light">
@@ -182,7 +195,7 @@
         {{ if $show_lang }}
         <li class="nav-item dropdown i18n-dropdown">
           <button type="button" class="nav-link lab-nav-text-btn" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="{{ i18n "languages" | default "Languages" }}">
-            {{ i18n "lab_nav_lang" }}
+            {{ i18n "lab_nav_lang" }}<span class="lab-nav-caret" aria-hidden="true"></span>
           </button>
           <div class="dropdown-menu lab-nav-menu dropdown-menu-right">
             {{ with $zhPage }}

@@ -34,8 +34,17 @@ body {
   --lab-list-column: #{$lab-list-media-row-width};
 }
 
-.lab-list-page--people {
-  --lab-list-column: var(--lab-list-media-row-width);
+/* Outcomes hub: papers share the patent / award column width (1120) so the
+   cards and tables stay on the same left / right edges across tabs. */
+.lab-list-page--publications {
+  --lab-list-column: #{$lab-award-table-width};
+}
+
+/* Papers body shares the patent / award 1120px inset (was the 900px page
+   column, which kept the cards narrower than the other outcome tabs). */
+body:has(.page-body [data-lab-sticky]) .lab-list-page--publications .lab-list-body {
+  padding-left: max(var(--lab-page-gutter), calc((100% - (#{$lab-award-table-width} + 2 * var(--lab-page-gutter))) / 2 + var(--lab-page-gutter)));
+  padding-right: max(var(--lab-page-gutter), calc((100% - (#{$lab-award-table-width} + 2 * var(--lab-page-gutter))) / 2 + var(--lab-page-gutter)));
 }
 
 /* Overview grids follow --lab-list-column (900). */
@@ -56,7 +65,9 @@ body {
   padding: var(--lab-page-top) 0 var(--lab-space-section-sm);
   margin: 0 0 var(--lab-space-section-sm);
   text-align: center;
-  background: var(--lab-color-bg);
+  /* Transparent at rest so every list page shares the body's blue wash;
+     the stuck state gets its own glass fill in _header.scss. */
+  background: transparent;
   width: 100%;
 }
 
@@ -220,3 +231,27 @@ body {
   }
 }
 
+
+/* Projects list: title on its own row, search + year controls beneath.
+   Other list pages keep the inline title/filter band. */
+@include lab-bp-up(lg) {
+  .lab-list-page--projects .lab-list-header--filters .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    column-gap: 0;
+  }
+
+  .lab-list-page--projects .lab-list-header--filters .lab-list-title {
+    text-align: center;
+  }
+
+  .lab-list-page--projects .lab-list-header--filters .lab-list-filters {
+    align-self: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: none;
+    margin: var(--lab-space-4) 0 0;
+    transform: none;
+  }
+}

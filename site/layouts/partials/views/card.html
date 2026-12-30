@@ -101,11 +101,13 @@
       <span class="lab-card-meta-glyph" aria-hidden="true">{{ . }}</span>
       {{- end -}}
       {{- end -}}
-      <time datetime="{{ $item.Date.Format "2006" }}">{{ $year }}</time>
-      {{- with $badge -}}
-        <span class="lab-card-meta-sep" aria-hidden="true">·</span>
-        <span class="lab-card-meta-badge">{{ . }}</span>
-      {{- end -}}
+      <span class="lab-card-meta-facts">
+        <time datetime="{{ $item.Date.Format "2006" }}">{{ $year }}</time>
+        {{- with $badge -}}
+          <span class="lab-card-meta-sep" aria-hidden="true">·</span>
+          <span class="lab-card-meta-badge">{{ . }}</span>
+        {{- end -}}
+      </span>
       {{- range $pubLinks }}
       <a class="lab-card-link-pill lab-ext" href="{{ .href }}" target="_blank" rel="noopener">{{ .label }}</a>
       {{- end }}

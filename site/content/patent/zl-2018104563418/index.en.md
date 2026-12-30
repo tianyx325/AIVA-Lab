@@ -1,14 +1,13 @@
 ---
 title: Superpixel Segmentation-Based Method for Video Summarization
-summary: A video summarization method based on superpixel segmentation, compressing
-  redundant shot information while preserving key content for video understanding.
+summary: A video summarization method based on superpixel segmentation, compressing redundant shot information while preserving key content for video understanding.
 date: 2019-07-23
 application_date: 2018-05-14
 authors:
-- 金海燕
-- 李喻蒙
+- Haiyan Jin
+- Yumeng Li
 - admin
-- 李秀秀
+- li-xiuxiu
 patent_number: ZL201810456341.8
 patent_status: granted
 url_patent: https://patents.google.com/patent/CN108600865B/zh

@@ -50,7 +50,7 @@
 {{- end -}}
 
 {{- $ug := .Params.user_groups | default slice -}}
-{{- $isAdvisor := or (in $ug "导师") (in $ug "Supervisor") (in $ug "Advisors") -}}
+{{- $isAdvisor := or (in $ug "导师") (in $ug "Faculty") (in $ug "Supervisor") (in $ug "Advisors") -}}
 {{- /* Students: official research list tags. Advisors: free-text split (original). Body always free-text. */ -}}
 {{- $researchPages := slice -}}
 {{- $focusTopics := slice -}}
@@ -70,9 +70,11 @@
 {{- end -}}
 
 <div class="lab-member-profile lab-list-page">
-  <div class="lab-member-identity-band">
-    <div class="container">
-      <div class="lab-member-identity">
+  <div class="container">
+    <div class="lab-member-panel">
+      {{ partial "components/back-link.html" (dict "href" ("people/" | relLangURL)) }}
+      <div class="lab-member-identity-band">
+        <div class="lab-member-identity">
         {{- $initial := substr .Title 0 1 -}}
         <div class="lab-member-avatar{{ if not $src }} is-placeholder{{ end }}">
           {{ if $src }}
@@ -98,9 +100,18 @@
             {{- end -}}
             {{- if or $email $person.role -}}
             <p class="lab-member-identity-meta">
-              {{- with $person.role -}}<span class="lab-member-identity-role">{{ . | markdownify | emojify }}</span>{{- end -}}
+              {{- with $person.role -}}
+                {{- $roleText := replaceRE `[\n，,、]+` "|" . -}}
+                {{- range (split $roleText "|") -}}
+                  {{- $roleToken := replaceRE `^\s+|\s+$` "" . -}}
+                  {{- if $roleToken -}}<span class="lab-member-identity-role">{{ $roleToken | markdownify | emojify }}</span>{{- end -}}
+                {{- end -}}
+              {{- end -}}
               {{- with $email -}}
-              <a class="lab-member-identity-email" href="mailto:{{ . }}">{{ . }}</a>
+              <a class="lab-member-identity-email" href="mailto:{{ . }}">
+                <svg class="lab-member-identity-email-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <span>{{ . }}</span>
+              </a>
               {{- end -}}
             </p>
             {{- end -}}
@@ -199,9 +210,8 @@
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="lab-list-body container">
+      <div class="lab-member-body">
     {{- /* Intro: custom body first, else front-matter bio (every member has one) */ -}}
     {{- $isEn := eq site.Language.Lang "en" -}}
     {{- $intro := .Content -}}
@@ -237,6 +247,8 @@
     ) }}
     {{- end -}}
 
+      </div>
+    </div>
   </div>
 </div>
 {{ end }}

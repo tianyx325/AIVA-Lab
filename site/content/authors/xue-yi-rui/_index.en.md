@@ -16,9 +16,9 @@ enroll_year: 2026
 ---
 **Yirui Xue** is an **M.S. student** in the School of Computer Science and Technology, Xi'an University of Technology, advised by Prof. Zhaolin Xiao.
 
-**Research:** Agents.
+**Research:** LLM agents.
 
-**Study & Research**
+**Study and Research**
 
 - Interests: artificial intelligence, large language models, and agents.
 - Working knowledge of Python.

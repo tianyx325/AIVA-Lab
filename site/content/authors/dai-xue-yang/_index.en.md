@@ -18,7 +18,3 @@ enroll_year: 2026
 **Xueyang Dai** is an **M.S. student** in the School of Computer Science and Technology, Xi'an University of Technology, advised by Prof. Zhaolin Xiao.
 
 **Research:** Low-light depth estimation.
-
-**Personal**
-
-- From Zhoukou, Henan Province.

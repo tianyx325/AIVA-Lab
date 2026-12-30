@@ -4,6 +4,10 @@
 {{- $secNorm := partial "functions/normalize-section.html" $section -}}
 {{- $isList := in (slice "section" "taxonomy" "term") .Kind -}}
 
+{{- if or $isList .IsPage -}}
+  {{- $scripts = $scripts | append "js/lab/lab-return.js" -}}
+{{- end -}}
+
 {{- if in (slice "people" "authors") $section -}}
   {{- $scripts = $scripts | append (slice "js/lab/lab-people-nav.js" "js/lab/lab-member-works.js") -}}
 {{- end -}}
@@ -32,6 +36,16 @@
 {{- end -}}
 {{- if eq .Type "publications" -}}
   {{- $scripts = $scripts | append "js/lab/lab-hub-search.js" -}}
+{{- end -}}
+
+{{/* Awards hub: remember search/year/page/scroll for the "获奖图片" round trip. */}}
+{{- if and (eq .Type "publications") (eq (.Params.hub_section | default "") "award") -}}
+  {{- $scripts = $scripts | append "js/lab/lab-award-nav.js" -}}
+{{- end -}}
+
+{{/* Award photo page: thumbnail switcher + lightbox zoom. */}}
+{{- if and (eq .Type "award") .IsPage -}}
+  {{- $scripts = $scripts | append "js/lab/lab-award-gallery.js" -}}
 {{- end -}}
 
 {{- if .IsHome -}}

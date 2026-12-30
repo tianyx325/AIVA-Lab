@@ -1,29 +1,27 @@
-# Aligned to LangChain light/dark blue ladders; brand locked to #4176E6
-# Page #F2FAFF = LC c-blue-light-300 · Dark page #030710 = LC c-blue-dark-900
+# Brand violet taken from the AIVA logo (#6B35B8); light pages use #F7F6FA
 name = "Minimal"
 
 [light]
-  primary = "#4176E6"
+  primary = "#6B35B8"
 
   menu_primary = "#FFFFFF"
-  menu_text = "#000000"
-  menu_text_active = "#4176E6"
-  menu_title = "#000000"
+  menu_text = "#1C1830"
+  menu_text_active = "#6B35B8"
+  menu_title = "#1C1830"
 
-  home_section_odd = "#F2FAFF"
-  home_section_even = "#F2FAFF"
+  home_section_odd = "#F7F6FA"
+  home_section_even = "#F7F6FA"
 
 [dark]
-  # mix(white, #4176E6, 22%)
-  primary = "#6B94EC"
+  primary = "#946ECC"
 
-  link = "#6B94EC"
-  link_hover = "#96BBF7"
+  link = "#946ECC"
+  link_hover = "#B79CF2"
 
-  menu_primary = "#161F34"
-  menu_text = "#FFFFFF"
-  menu_text_active = "#6B94EC"
-  menu_title = "#FFFFFF"
+  menu_primary = "#1E192C"
+  menu_text = "#F5F2FB"
+  menu_text_active = "#946ECC"
+  menu_title = "#F5F2FB"
 
-  home_section_odd = "#030710"
-  home_section_even = "#030710"
+  home_section_odd = "#110E1A"
+  home_section_even = "#110E1A"

@@ -1,16 +1,39 @@
 {{- $prev := .PrevInSection -}}
 {{- $next := .NextInSection -}}
+{{- if eq .Section "publications" -}}
+  {{- /* Match the publications list order (Date, newest first): the item
+         above is 上一篇 / Previous, the item below is 下一篇 / Next. */ -}}
+  {{- $sorted := sort (where site.RegularPages "Section" "publications") "Date" "desc" -}}
+  {{- $idx := -1 -}}
+  {{- range $i, $p := $sorted -}}
+    {{- if eq $p.RelPermalink $.RelPermalink -}}{{- $idx = $i -}}{{- end -}}
+  {{- end -}}
+  {{- $prev = "" -}}
+  {{- $next = "" -}}
+  {{- if gt $idx 0 -}}
+    {{- $prev = index $sorted (sub $idx 1) -}}
+  {{- end -}}
+  {{- if and (ge $idx 0) (lt (add $idx 1) (len $sorted)) -}}
+    {{- $next = index $sorted (add $idx 1) -}}
+  {{- end -}}
+{{- end -}}
 {{- if or $prev $next }}
 <nav class="lab-prev-next" aria-label="{{ i18n "lab_prev_next" | default "Previous and next" }}">
   {{- with $prev }}
   <a class="lab-prev-next-link lab-prev-next-link--prev" href="{{ .RelPermalink }}" rel="prev">
-    <span class="lab-prev-next-label"><span aria-hidden="true">←</span> {{ i18n "lab_prev_item" | default "Previous" }}</span>
+    <span class="lab-prev-next-label">
+      <svg class="lab-prev-next-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8h-11M6.75 4.25 3 8l3.75 3.75"/></svg>
+      <span>{{ i18n "lab_prev_item" | default "Previous" }}</span>
+    </span>
     <span class="lab-prev-next-title">{{ .LinkTitle }}</span>
   </a>
   {{- end }}
   {{- with $next }}
   <a class="lab-prev-next-link lab-prev-next-link--next" href="{{ .RelPermalink }}" rel="next">
-    <span class="lab-prev-next-label">{{ i18n "lab_next_item" | default "Next" }} <span aria-hidden="true">→</span></span>
+    <span class="lab-prev-next-label">
+      <span>{{ i18n "lab_next_item" | default "Next" }}</span>
+      <svg class="lab-prev-next-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.25 4.25 13 8l-3.75 3.75"/></svg>
+    </span>
     <span class="lab-prev-next-title">{{ .LinkTitle }}</span>
   </a>
   {{- end }}

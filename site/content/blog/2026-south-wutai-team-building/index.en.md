@@ -18,7 +18,7 @@ South Wutai is known for its peaks, temples, cloud seas, and autumn color. Under
 
 ![Scenery 1](gallery/02.jpg)
 
-From the heights: layered ridges, autumn leaves, and summit buildings set against evergreen and gold.
+From the summit, layered ridges, autumn leaves, and temple buildings stood out against evergreens and gold foliage.
 
 ![Scenery 2](gallery/03.jpg)
 
@@ -28,4 +28,4 @@ A full-team photo at the “Zhongnan Mountains · South Wutai” landmark.
 
 ## Moving forward
 
-A day to rest, harden will, and climb together — on the mountain and in research.
+A day to recharge, build resolve, and climb together — on the mountain and in our research.

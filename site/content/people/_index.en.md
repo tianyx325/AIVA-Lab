@@ -1,10 +1,10 @@
 ---
 title: People
-summary: IPD Lab members
+summary: AIVA Lab members
 type: people
 user_groups:
-  - Supervisor
+  - Faculty
   - Current Students
-  - Alumni
+  - Graduates
 sort_ascending: true
 ---

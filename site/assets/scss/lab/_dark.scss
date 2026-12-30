@@ -2,12 +2,16 @@
    Components already using var(--lab-color-*) do NOT need re-listing here:
    .dark in _tokens.scss flips those vars once. */
 
-/* Hero mesh — night alphas (not expressible as light semantic vars) */
-.dark .home-section.lab-hero-section::before {
-  background:
-    radial-gradient($lab-hero-mesh-width $lab-measure-md at 16% 8%, $lab-mesh-blue-dark, transparent 70%),
-    radial-gradient($lab-measure-xl $lab-measure-sm at 84% 16%, $lab-mesh-green-dark, transparent 72%),
-    radial-gradient($lab-read-width-detail $lab-measure-base at 50% 0%, $lab-mesh-blue-faint-dark, transparent 75%);
+/* Navbar — keep the glass readable against the navy ground. */
+.dark .page-header {
+  background: color-mix(in srgb, var(--lab-color-bg-raised) 90%, transparent);
+  border-color: color-mix(in srgb, var(--lab-color-brand) 26%, transparent);
+}
+
+/* Homepage advisor cards — slightly stronger edge + depth on navy. */
+.dark .lab-page--home .lab-people-grid--advisors .lab-member-card {
+  border-color: color-mix(in srgb, var(--lab-color-brand) 24%, transparent);
+  background: linear-gradient(150deg, var(--lab-color-bg-raised), var(--lab-color-bg-ice-soft));
 }
 
 /* Dropdown hover wash — stronger brand tint on dark ground */

@@ -6,6 +6,11 @@
   gap: var(--lab-space-4);
 }
 
+/* Outcomes hub papers: same 1120 column as patent / award tables. */
+.lab-list-page--publications .lab-list-grid--media-rows {
+  grid-template-columns: minmax(0, #{$lab-award-table-width});
+}
+
 /* Row list (papers first; reusable via view: list) — gap, not hairlines */
 .lab-list-grid--rows,
 #container-publications.lab-list-grid--rows,
@@ -221,9 +226,10 @@
 }
 
 /* Media-row skin beats the isotope override (same tier, later
-   + higher specificity): publications render one row-card per line */
+   + higher specificity): publications render one row-card per line.
+   Papers use the same 1120 column as patent / award tables. */
 #container-publications.lab-list-grid--media-rows {
-  grid-template-columns: minmax(0, #{$lab-list-media-row-width});
+  grid-template-columns: minmax(0, #{$lab-award-table-width});
   justify-content: center;
   gap: var(--lab-space-4);
 }
@@ -247,15 +253,6 @@ button.lab-pagination-link {
 .lab-list-page + .universal-wrapper,
 .page-body > .universal-wrapper.pt-3:has(+ .lab-list-page) {
   display: none;
-}
-
-/* Research list page: cards sit inside lab-list-body container — align to container edges */
-.lab-list-page--research .lab-research-cards {
-  margin: 0 auto;
-  max-width: none;
-  padding-left: 0;
-  padding-right: 0;
-  background: transparent;
 }
 
 

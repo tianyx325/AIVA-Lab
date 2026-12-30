@@ -1,0 +1,388 @@
+/* ── Projects · academic table ───────────────────────────────────────
+   One row per project; the shared filter engine treats each <tr> as a
+   .lab-list-item, so search, year/status filtering and pagination keep
+   working unchanged. On phones rows collapse into stacked cards.
+
+   Palette (user ref image):
+   ┌─────────────────────┬───────────┬──────────────────────────────┐
+   │ 表头背景            │ #EEF1FA   │ 浅蓝紫（与专利 / 奖项表头一致）│
+   │ 内容区 / 卡片       │ #FFFFFF   │ 纯白                          │
+   │ 页面背景            │ #F7FAFD   │ 极浅蓝白                      │
+   │ 边框 / 分隔线       │ #E3EAF1   │ 浅灰蓝                        │
+   │ 标题文字 (名称/表头)│ #263449   │ 深蓝灰                        │
+   │ 普通描述文字        │ #737F91   │ 灰蓝                          │
+   │ 链接 (PI 等)       │ #8298C4   │ 柔和蓝                        │
+   │ 状态底 (在研)       │ #E8F3E8   │ 淡绿                          │
+   │ 状态字 (在研)       │ #57845C   │ 深绿                          │
+   └─────────────────────┴───────────┴──────────────────────────────┘
+*/
+
+/* Page-level tint — isolated to the projects list page so no other hub
+   inherits it. */
+.lab-list-page--projects {
+  background: #F7FAFD;
+}
+
+.lab-list-page--projects .lab-list-header .lab-list-filters {
+  justify-content: flex-end;
+  max-width: none;
+}
+
+/* Tighten the band between the filters and the table. */
+.lab-list-page--projects .lab-list-header {
+  padding-bottom: var(--lab-space-3);
+}
+
+.lab-list-page--projects .lab-list-body {
+  padding-top: 0;
+}
+
+.lab-list-page--projects .lab-project-table-card {
+  margin-top: var(--lab-space-2);
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid #E3EAF1 !important;
+  border-radius: 14px !important;
+  background: #FFFFFF !important;
+  box-shadow: none;
+}
+
+.lab-project-table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #263449;
+  font-size: $lab-text-xs;
+  box-sizing: border-box;
+}
+
+/* Total 100: 30 + 12 + 34 + 10 + 14 = 100 (中文).
+   EN bumps the status column to 16% (and scope absorbs 2%) because
+   "Completed" / "Ongoing" are wider than "已结题" / "在研". */
+.lab-project-col--name   { width: 30%; }
+.lab-project-col--pi     { width: 12%; }
+.lab-project-col--scope  { width: 34%; }
+.lab-project-col--year   { width: 10%; }
+.lab-project-col--status { width: 14%; }
+
+/* English has longer status labels — widen the status column and tighten
+   the research-focus column by the same 2% so the table still totals 100. */
+:root[lang|="en"] .lab-project-col--scope  { width: 32%; }
+:root[lang|="en"] .lab-project-col--status { width: 16%; }
+
+.lab-project-table th {
+  padding: var(--lab-space-3) var(--lab-space-4);
+  border-bottom: 1px solid #E3EAF1;
+  background: $lab-award-head-bg;
+  color: #263449;
+  font-size: $lab-text-xs;
+  font-weight: $lab-weight-semibold;
+  letter-spacing: $lab-tracking-label;
+  line-height: 1.6;
+  text-align: center;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.lab-project-table td {
+  padding: var(--lab-space-3) var(--lab-space-4);
+  border-top: 1px solid #E3EAF1;
+  line-height: 1.7;
+  vertical-align: middle;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Year and status columns never wrap — both cells are short, centered and
+   the status pill uses inline-flex. white-space:nowrap here is the key to
+   keeping 10%/14% column widths honest under table-layout:fixed. */
+.lab-project-table th.lab-project-cell--year,
+.lab-project-table th.lab-project-cell--status,
+.lab-project-table td.lab-project-cell--year,
+.lab-project-table td.lab-project-cell--status {
+  text-align: center;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.lab-project-table td.lab-project-cell--year time {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Status cells: dual-centering (horizontal + vertical).
+   IMPORTANT: the cell must stay `display: table-cell`. Setting flex on a
+   <td> makes the browser wrap it in an anonymous table cell, which drops
+   `vertical-align` and breaks the vertical centering — the pill then sticks
+   to the top of the row. A table cell already centers inline-level content
+   with `text-align: center` (horizontal) + `vertical-align: middle`
+   (vertical); the pill is inline-flex, so it behaves like a centered word.
+   Mobile still overrides to flex inside the media query below. */
+.lab-project-table th.lab-project-cell--status,
+.lab-project-table td.lab-project-cell--status {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.lab-project-table td.lab-project-cell--status {
+  white-space: nowrap !important;
+}
+
+/* .lab-list-item is a flex column for card grids; table rows must stay rows. */
+.lab-project-table tbody tr.lab-list-item {
+  display: table-row;
+}
+
+.lab-project-table tbody tr {
+  transition: background-color 0.18s ease;
+}
+
+.lab-project-table tbody tr:hover,
+.lab-project-table tbody tr:hover td {
+  background: #F7FAFD;
+}
+
+.lab-project-table tbody tr.lab-list-item.is-filtered-out,
+.lab-project-table tbody tr.lab-list-item.is-paged-out {
+  display: none;
+}
+
+.lab-project-table .lab-project-name {
+  color: #263449 !important;
+  font-weight: $lab-weight-semibold;
+  line-height: 1.55;
+  transition: color 0.18s ease;
+}
+
+.lab-project-table .lab-project-name:hover {
+  color: #8298C4 !important;
+}
+
+.lab-project-table .lab-project-pi,
+.lab-project-table .lab-project-pi:hover {
+  color: #8298C4 !important;
+}
+
+.lab-project-table .lab-project-pi {
+  font-weight: $lab-weight-body;
+}
+
+.lab-project-sep {
+  color: #737F91;
+}
+
+.lab-project-cell--scope {
+  color: #737F91;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.lab-project-cell--year {
+  color: #737F91;
+  font-variant-numeric: tabular-nums;
+  font-weight: $lab-weight-body;
+  background: transparent;
+}
+
+.lab-project-status {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: var(--lab-space-1) var(--lab-space-2);
+  border-radius: $lab-radius-pill;
+  font-size: $lab-text-xs;
+  font-weight: $lab-weight-medium;
+  line-height: 1.5;
+  white-space: nowrap !important;
+}
+
+.lab-project-status--ongoing {
+  background: #E8F3E8;
+  color: #57845C;
+}
+
+.lab-project-status--completed {
+  background: #F0F4F8;
+  color: #737F91;
+}
+
+/* Phones: one card per project, no horizontal table. */
+@include lab-bp-down(md) {
+  /* Search on its own line, year select beneath — no sideways scroll. */
+  .lab-list-page--projects .lab-list-header .lab-list-filters {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow-x: visible;
+  }
+
+  .lab-list-page--projects .lab-list-header .lab-list-filters .filter-search {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+  .lab-list-page--projects .lab-project-table-card {
+    margin-top: var(--lab-space-3);
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .lab-project-table,
+  .lab-project-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .lab-project-table colgroup,
+  .lab-project-table thead {
+    display: none;
+  }
+
+  .lab-project-table tbody tr.lab-list-item {
+    display: block;
+    padding: var(--lab-space-4);
+    border: 1px solid #E3EAF1;
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: none;
+  }
+
+  .lab-project-table tbody tr.lab-list-item + tr.lab-list-item {
+    margin-top: var(--lab-space-3);
+  }
+
+  .lab-project-table td {
+    display: flex;
+    gap: var(--lab-space-3);
+    padding: 0;
+    border: 0;
+    text-align: left;
+    background: transparent;
+  }
+
+  .lab-project-table td + td {
+    margin-top: var(--lab-space-2);
+  }
+
+  .lab-project-table td::before {
+    content: attr(data-label);
+    flex: 0 0 4.25rem;
+    color: #737F91;
+    font-size: $lab-text-xs;
+    font-weight: $lab-weight-medium;
+    line-height: 1.7;
+  }
+
+  .lab-project-table td.lab-project-cell--name {
+    margin-bottom: var(--lab-space-2);
+  }
+
+  .lab-project-table td.lab-project-cell--name::before {
+    display: none;
+  }
+
+  /* Status cell on mobile: hide the auto-generated td::before label so the
+     pill becomes the sole flex item — then justify-content:center +
+     align-items:center centers it exactly both horizontally and vertically
+     inside the full cell width, with no group-offset bias. */
+  .lab-project-table td.lab-project-cell--status {
+    justify-content: center;
+    align-items: center;
+  }
+  .lab-project-table td.lab-project-cell--status::before {
+    display: none;
+  }
+
+  .lab-project-table td.lab-project-cell--name .lab-project-name {
+    font-size: $lab-text-xs;
+  }
+
+  .lab-project-table td.lab-project-cell--year {
+    justify-content: flex-start;
+  }
+}
+
+/* ── Dark mode ───────────────────────────────────────────────────────
+   The light skin above uses hand-tuned paper colours; swap them for the
+   night palette so the page ground, title, filters and table all stay
+   readable instead of painting a white table on a dark page. */
+.dark .lab-list-page--projects {
+  background: var(--lab-color-bg);
+}
+
+.dark .lab-list-page--projects .lab-project-table-card {
+  border-color: var(--lab-color-border) !important;
+  background: var(--lab-color-bg-raised) !important;
+}
+
+.dark .lab-project-table {
+  color: var(--lab-color-fg);
+}
+
+.dark .lab-project-table th {
+  border-bottom-color: var(--lab-color-border);
+  background: color-mix(in srgb, var(--lab-color-brand) 12%, var(--lab-color-bg-raised));
+  color: var(--lab-color-fg);
+}
+
+.dark .lab-project-table td {
+  border-top-color: var(--lab-color-border);
+  background: var(--lab-color-bg-raised);
+  color: var(--lab-color-fg);
+}
+
+.dark .lab-project-table tbody tr:hover,
+.dark .lab-project-table tbody tr:hover td {
+  background: var(--lab-color-bg-subtle);
+}
+
+.dark .lab-project-table .lab-project-name {
+  color: var(--lab-color-fg) !important;
+}
+
+.dark .lab-project-table .lab-project-name:hover,
+.dark .lab-project-table .lab-project-name:focus-visible {
+  color: var(--lab-color-brand) !important;
+}
+
+.dark .lab-project-table .lab-project-pi,
+.dark .lab-project-table .lab-project-pi:hover {
+  color: color-mix(in srgb, var(--lab-color-brand) 55%, var(--lab-color-fg)) !important;
+}
+
+.dark .lab-project-sep {
+  color: var(--lab-color-fg-muted);
+}
+
+.dark .lab-project-table td.lab-project-cell--scope,
+.dark .lab-project-table td.lab-project-cell--year {
+  color: var(--lab-color-fg-muted);
+  background: transparent;
+}
+
+.dark .lab-project-status--ongoing {
+  background: var(--lab-color-success-soft);
+  color: color-mix(in srgb, var(--lab-color-success) 35%, var(--lab-color-fg));
+}
+
+.dark .lab-project-status--completed {
+  background: color-mix(in srgb, var(--lab-color-fg-muted) 16%, transparent);
+  color: var(--lab-color-fg-muted);
+}
+
+/* Phone cards: dark surface + matching border + readable field labels. */
+.dark .lab-project-table tbody tr.lab-list-item {
+  border-color: var(--lab-color-border);
+  background: var(--lab-color-bg-raised);
+}
+
+.dark .lab-project-table td::before {
+  color: var(--lab-color-fg-muted);
+}

@@ -16,7 +16,7 @@
   translation: No matching results
 
 - id: lab_filter_count
-  translation: '{n} result(s)'
+  translation: '{n} results'
 
 - id: lab_filter_error
   translation: Filtering is temporarily unavailable — showing the default list
@@ -45,6 +45,27 @@
 - id: lab_filter_status
   translation: Status
 
+- id: lab_projects_col_name
+  translation: Project
+
+- id: lab_projects_col_pi
+  translation: PI
+
+- id: lab_projects_col_scope
+  translation: Research focus
+
+- id: lab_projects_col_year
+  translation: Year
+
+- id: lab_projects_col_status
+  translation: Status
+
+- id: lab_research_col_area
+  translation: Research area
+
+- id: lab_research_col_detail
+  translation: Research content
+
 - id: lab_measure_item
   translation: items
 
@@ -67,16 +88,16 @@
   translation: Granted
 
 - id: lab_funding_key
-  translation: Key
+  translation: Key Program
 
 - id: lab_funding_general
-  translation: General
+  translation: General Program
 
 - id: lab_funding_provincial
-  translation: Provincial
+  translation: Provincial Program
 
 - id: lab_funding_youth
-  translation: Youth
+  translation: Youth Program
 
 - id: lab_funding_nsfc
   translation: NSFC
@@ -89,6 +110,18 @@
 
 - id: lab_patent_invention
   translation: Invention patent
+
+- id: lab_patent_number
+  translation: Patent no.
+
+- id: lab_patent_filed_year
+  translation: Filed year
+
+- id: lab_patents_col_title
+  translation: Patent Title
+
+- id: lab_patents_col_fulltext
+  translation: Full Text
 
 - id: lab_label_authors
   translation: Authors
@@ -115,7 +148,7 @@
   translation: Code
 
 - id: lab_label_dataset
-  translation: Data
+  translation: Dataset
 
 - id: lab_label_poster
   translation: Poster
@@ -160,7 +193,7 @@
   translation: Awardees
 
 - id: lab_label_rank
-  translation: Prize
+  translation: Award
 
 - id: lab_award_level_national
   translation: National
@@ -216,6 +249,9 @@
 - id: lab_back_to_people
   translation: Back to people
 
+- id: lab_label_back
+  translation: Back
+
 - id: lab_social_links
   translation: Social links
 
@@ -267,10 +303,10 @@
   translation: No posts yet
 
 - id: lab_blog_empty_lead
-  translation: Check back soon, or explore research outcomes.
+  translation: Check back soon, or explore our publications.
 
 - id: lab_blog_empty_cta
-  translation: Browse outcomes
+  translation: Browse publications
 
 - id: lab_hub_tabs_aria
   translation: Output categories
@@ -328,3 +364,72 @@
 
 - id: lab_lang_en_full
   translation: English
+
+- id: lab_awards_col_name
+  translation: Award
+
+- id: lab_awards_col_project
+  translation: Project
+
+- id: lab_awards_col_team
+  translation: Participants
+
+- id: lab_awards_col_advisor
+  translation: Advisor
+
+- id: lab_awards_col_year
+  translation: Year
+
+- id: lab_awards_col_photo
+  translation: Certificate
+
+- id: lab_awards_photo_btn
+  translation: View image
+
+- id: lab_award_cert_title
+  translation: Award certificate
+
+- id: lab_award_cert_close
+  translation: Close
+
+- id: lab_award_cert_prev
+  translation: Previous
+
+- id: lab_award_cert_next
+  translation: Next
+
+- id: lab_award_cert_missing
+  translation: No certificate image available.
+
+- id: lab_award_photo_page_title
+  translation: Award Certificate
+
+- id: lab_award_crumb_outcomes
+  translation: Outcomes
+
+- id: lab_award_crumb_awards
+  translation: Awards
+
+- id: lab_award_crumb_photo
+  translation: Certificate
+
+- id: lab_award_info_name
+  translation: Award
+
+- id: lab_award_info_project
+  translation: Project
+
+- id: lab_award_info_year
+  translation: Year
+
+- id: lab_award_no_photo
+  translation: No certificate image available.
+
+- id: lab_award_back
+  translation: Back to Awards
+
+- id: lab_award_thumb_label
+  translation: Image {n}
+
+- id: lab_award_lightbox_close
+  translation: Close enlarged image

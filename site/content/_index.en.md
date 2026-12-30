@@ -13,23 +13,23 @@ sections:
     design:
       columns: '1'
       spacing:
-        padding: ['3rem', '1.5rem', '2.5rem', '1.5rem']
+        padding: ['0', '0', '0', '0']
       css_class: lab-hero-section
 
   - block: markdown
     id: advisors-head
     content:
       title:
-      text: '{{< lab-section-head title="Advisors" >}}'
+      text: '{{< lab-section-head title="Faculty" >}}'
     design:
       columns: '1'
-      css_class: lab-block-head
+      css_class: lab-block-head lab-people-head
 
   - block: lab-people
     content:
       title:
       user_groups:
-        - Supervisor
+        - Faculty
       sort_by: Params.last_name
       sort_ascending: true
     design:
@@ -42,7 +42,7 @@ sections:
     id: outcomes-head
     content:
       title:
-      text: '{{< lab-section-head title="Outcomes" >}}'
+      text: '{{< lab-section-head title="Publications" >}}'
     design:
       columns: '1'
       css_class: lab-block-head

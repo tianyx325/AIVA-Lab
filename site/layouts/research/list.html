@@ -1,11 +1,14 @@
 {{- define "main" -}}
 
-{{/* Research list page — standard lab-list-page shell + research cards */}}
+{{/* Research list page — standard lab-list-page shell + direction table */}}
+{{- /* 中文页在标题下补一行小号英文副标题；英文页标题本身已是 Research Areas */ -}}
+{{- $subtitle := cond (eq .Language.Lang "en") "" "Research Areas" -}}
 <div class="lab-list-page lab-list-page--research">
   {{/* Short, filter-free list: no sticky band and no inner scroller, so a
-       four-card page never grows a phantom scrollbar. */}}
+       four-row table never grows a phantom scrollbar. */}}
   {{ partial "listing/header.html" (dict
     "title" .Title
+    "subtitle" $subtitle
     "lead" (partial "components/section-lead.html" (dict "page" . "key" "research"))
     "sticky" false
   ) }}
@@ -15,7 +18,7 @@
     <div class="article-style lab-list-intro">{{ . }}</div>
     {{ end }}
 
-    {{ partial "components/research-cards.html" (dict "page" . "count" 99) }}
+    {{ partial "components/research-table.html" . }}
   </div>
 </div>
 

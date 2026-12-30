@@ -92,14 +92,39 @@ $lab-home-sections: (
   display: block;
 }
 
+/* Homepage news: a centered three-column wall (breaks out to the page
+   column so all three cards share one row), 2→1 on tablet/phone.
+   Scoped to this section — the blog list keeps its own rhythm. */
+.home-section.lab-news-section .lab-news-list .lab-list-grid {
+  --lab-news-wall-w: min(68rem, calc(100% + 2 * var(--lab-page-gutter)));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--lab-space-4);
+  width: var(--lab-news-wall-w);
+  max-width: none;
+  margin-left: calc((100% - var(--lab-news-wall-w)) / 2);
+  margin-right: 0;
+}
+
+@include lab-bp-down(lg) {
+  .home-section.lab-news-section .lab-news-list .lab-list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@include lab-bp-down(md) {
+  .home-section.lab-news-section .lab-news-list .lab-list-grid {
+    @include lab-grid-cols(1);
+  }
+}
+
 .lab-outcomes-more {
-  @extend %lab-more-link;
-  display: block;
-  width: fit-content;
-  margin: var(--lab-space-block) auto 0;
-  padding: 0;
-  height: $lab-text-relative-lg;
-  text-align: center;
+  @extend %lab-more-pill;
+  margin-top: var(--lab-space-block);
+  margin-bottom: 0;
 }
 
 /* Homepage reuse of the list-page card grids: the section container already
@@ -120,18 +145,48 @@ $lab-home-sections: (
   text-align: center;
 }
 
-/* 查看更多 / 全部 — unified jump-link affordance (arrow comes from
-   %lab-more-link); no underline animation, no borders. */
-.lab-outcomes-more,
+/* 查看更多 — capsule action (%lab-more-pill): arrows/colors/transitions live
+   in the placeholder; only page rhythm belongs here. */
+.lab-outcomes-more:hover {
+  @extend %lab-more-pill-hover;
+}
+
+.lab-outcomes-more:active {
+  @extend %lab-more-pill-active;
+}
+
+.lab-outcomes-more:focus-visible {
+  @extend %lab-more-pill-focus;
+}
+
+/* 全部 — quiet text jump-link (arrow comes from %lab-more-link);
+   no underline animation, no borders. */
 .section-head a {
   border-bottom: none;
   text-decoration: none;
   box-shadow: none;
 }
 
-.lab-outcomes-more:hover,
 .section-head a:hover {
   @extend %lab-more-link-hover;
+}
+
+/* Reduced motion: keep the color/border feedback, drop the lift,
+   press-scale and arrow slide. */
+@media (prefers-reduced-motion: reduce) {
+  .lab-outcomes-more,
+  .lab-outcomes-more::after {
+    transition: none;
+  }
+
+  .lab-outcomes-more:hover,
+  .lab-outcomes-more:active {
+    transform: none;
+  }
+
+  .lab-outcomes-more:hover::after {
+    transform: none;
+  }
 }
 
 /* Match .section-head a (“全部”) — always centered.
@@ -201,7 +256,10 @@ $lab-home-sections: (
 */
 .section-head {
   position: relative;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.25rem);
   width: 100%;
   max-width: none;
   height: auto;
@@ -212,22 +270,54 @@ $lab-home-sections: (
   box-sizing: border-box;
 }
 
+/* Hairline rails either side of the section title (AI-lab index look). */
+.section-head::before,
+.section-head::after {
+  content: "";
+  display: block;
+  flex: 0 1 $lab-measure-lg;
+  width: min(16vw, 9rem);
+  height: $lab-hairline;
+  border-radius: $lab-radius-pill;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--lab-color-brand) 32%, transparent));
+}
+
+.section-head::after {
+  background: linear-gradient(270deg, transparent, color-mix(in srgb, var(--lab-color-brand) 32%, transparent));
+}
+
 .section-head h2 {
   @include lab-section-title;
-  position: static;
+  position: relative;
   left: auto;
   top: auto;
   transform: none;
   display: block;
-  width: 100%;
+  flex: 0 0 auto;
+  width: auto;
   max-width: none;
   margin: 0;
-  padding: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  padding: 0 $lab-space-1 $lab-space-3;
+  overflow: visible;
+  text-overflow: clip;
   white-space: nowrap;
   text-align: center;
+  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+  font-weight: $lab-weight-semibold;
   color: var(--lab-color-fg);
+}
+
+/* Short gradient underline below the title. */
+.section-head h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: $lab-space-5;
+  height: $lab-focus-width;
+  border-radius: $lab-radius-pill;
+  background: var(--lab-gradient-brand);
 }
 
 .section-head a {
@@ -263,5 +353,289 @@ $lab-home-sections: (
   max-width: none;
   margin-left: 0;
   margin-right: 0;
+}
+
+/* ── Homepage polish · unified Swiss-modern academic rhythm ───────────
+   1) 三大板块统一「标题带 → 内容」的垂直节奏；
+   2) 首页卡片（论文行 / 新闻卡）与导师卡共用同一套表面质感：
+      白底微蓝渐变、品牌色细描边、悬停轻抬升 + 柔和品牌阴影。 */
+
+.home-section.lab-block-head,
+.home-section.lab-row-head {
+  padding-top: clamp(3rem, 5vw, 4rem);
+  padding-bottom: 0;
+}
+
+.home-section.lab-people-section,
+.home-section.lab-outcomes-section,
+.home-section.lab-news-section {
+  padding-top: var(--lab-space-6);
+}
+
+/* 卡片表面：白 → 极浅冰蓝，发丝级品牌描边 */
+.home-section .lab-card.view-card {
+  background:
+    linear-gradient(
+      165deg,
+      var(--lab-color-bg-raised) 52%,
+      color-mix(in srgb, var(--lab-color-bg-ice) 46%, var(--lab-color-bg-raised))
+    );
+  border-color: color-mix(in srgb, var(--lab-color-brand) 12%, var(--lab-color-border));
+}
+
+/* 悬停：轻抬升 + 品牌色描边 + 双层柔和阴影（与导师卡一致） */
+.home-section .lab-card.view-card:hover,
+.home-section a.lab-card.view-card:hover {
+  border-color: color-mix(in srgb, var(--lab-color-brand) 36%, transparent);
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--lab-color-brand) 10%, transparent),
+    0 14px 30px color-mix(in srgb, var(--lab-color-brand) 12%, transparent);
+  transform: translateY(-3px);
+}
+
+/* 新闻卡：标题在悬停时变主题蓝（封面链接整卡可点） */
+.home-section .lab-card.view-card:hover .lab-card-title {
+  color: color-mix(in srgb, var(--lab-color-brand) 88%, var(--lab-color-fg));
+}
+
+/* 论文行卡：摘要行高略收，三行余量内更从容 */
+.home-section .lab-card.view-card.lab-card--media-row .lab-card-summary {
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-section .lab-card.view-card:hover,
+  .home-section a.lab-card.view-card:hover {
+    transform: none;
+  }
+}
+
+/* ── Homepage polish pass · one 1200px editorial column ───────────────
+   Hero copy / research wall / navbar already share a 1200px column, while
+   advisor, outcomes and news walls were capped at 900–1054px with different
+   left edges. On desktop all homepage sections now snap to the same 1200px
+   grid; tablet & phone keep their existing responsive stacks. */
+@include lab-bp-up(lg) {
+  body.lab-page--home .page-body .home-section:not(.lab-hero-section) > .container {
+    max-width: calc(1200px + 2 * var(--lab-page-gutter));
+  }
+
+  body.lab-page--home .lab-people-section .lab-people-grid--advisors {
+    --lab-advisor-grid-w: 100%;
+  }
+
+  body.lab-page--home .lab-news-section .lab-news-list .lab-list-grid {
+    --lab-news-wall-w: 100%;
+  }
+
+  body.lab-page--home .lab-outcomes .lab-list-grid--media-rows {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* Faculty now takes over the spot directly under the hero (the research-area
+   cards were removed): pull the "导师团队" strip and its three cards up so
+   the whole row sits inside the first desktop screen. */
+/* 导师团队标题比其余模块标题小一个字号。 */
+.home-section.lab-people-head .section-head h2 {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+}
+
+@include lab-bp-up(lg) {
+  .home-section.lab-people-head {
+    padding-top: clamp(0.75rem, 1vw, 1rem);
+  }
+
+  .home-section.lab-people-section {
+    padding-top: clamp(0.6rem, 0.8vw, 0.85rem);
+  }
+}
+
+/* Section titles: slightly clearer hairlines + underline accent. */
+.home-section .section-head::before {
+  width: min(18vw, 10rem);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--lab-color-brand) 42%, transparent)
+  );
+}
+
+.home-section .section-head::after {
+  width: min(18vw, 10rem);
+  background: linear-gradient(
+    270deg,
+    transparent,
+    color-mix(in srgb, var(--lab-color-brand) 42%, transparent)
+  );
+}
+
+.home-section .section-head h2::after {
+  width: 2.25rem;
+  height: 3px;
+}
+
+/* Card typography: semibold titles read as a clear hierarchy step above
+   the muted body copy (was regular 400 everywhere). */
+.home-section .lab-card.view-card .lab-card-title {
+  font-weight: $lab-weight-semibold;
+  letter-spacing: -0.012em;
+}
+
+/* ── News cards ── */
+.home-section .lab-news-list .lab-card-title {
+  line-height: 1.35;
+}
+
+.home-section .lab-news-list .lab-card-summary {
+  font-size: $lab-text-xs;
+  line-height: 1.62;
+}
+
+.home-section .lab-news-list .lab-card-date {
+  font-size: $lab-text-2xs;
+  letter-spacing: 0.01em;
+}
+
+.home-section .lab-news-list .lab-card-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: $lab-radius-pill;
+  background: color-mix(in srgb, $lab-home-secondary 12%, transparent);
+  color: color-mix(in srgb, $lab-home-secondary 55%, var(--lab-color-fg));
+  font-size: $lab-text-2xs;
+  font-weight: $lab-weight-semibold;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+/* ── Outcome rows (papers) ── */
+.home-section .lab-outcomes .lab-card-title {
+  line-height: 1.34;
+}
+
+.home-section .lab-outcomes .lab-card-authors {
+  font-size: $lab-text-xs;
+  line-height: 1.5;
+}
+
+.home-section .lab-outcomes .lab-card-summary {
+  font-size: $lab-text-xs;
+  line-height: 1.65;
+}
+
+/* Side rail: year → tinted venue pill, separated by a hairline — replaces
+   the tiny spread-out mono facts line. Only on the 3-zone desktop row. */
+@include lab-bp-up(md) {
+  .home-section .lab-outcomes .lab-card--media-row .lab-card-meta {
+    border-left: $lab-hairline solid color-mix(in srgb, var(--lab-color-brand) 14%, var(--lab-color-border));
+    font-family: $lab-font-sans;
+    letter-spacing: 0.01em;
+  }
+
+  .home-section .lab-outcomes .lab-card--media-row .lab-card-meta-facts {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .home-section .lab-outcomes .lab-card--media-row .lab-card-meta-sep {
+    display: none;
+  }
+
+  .home-section .lab-outcomes .lab-card--media-row .lab-card-meta-facts time {
+    font-size: 1rem;
+    font-weight: $lab-weight-semibold;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    color: var(--lab-color-fg);
+  }
+
+  .home-section .lab-outcomes .lab-card--media-row .lab-card-meta-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 0.18rem 0.65rem;
+    border-radius: $lab-radius-pill;
+    background: color-mix(in srgb, $lab-home-secondary 12%, transparent);
+    color: color-mix(in srgb, $lab-home-secondary 55%, var(--lab-color-fg));
+    font-size: $lab-text-2xs;
+    font-weight: $lab-weight-semibold;
+    line-height: 1.45;
+    text-align: center;
+  }
+}
+
+/* Compact desktop (992–1199px): three news cards get narrow enough that a
+   fixed 4:5 poster box clips the last summary line; let them size to content
+   and equalise across the row instead. */
+@include lab-bp-up(lg) {
+  @include lab-bp-down(xl) {
+    .home-section .lab-news-list .lab-list-grid {
+      align-items: stretch;
+    }
+
+    .home-section .lab-news-list .lab-list-item {
+      display: flex;
+    }
+
+    .home-section .lab-news-list .lab-card.view-card {
+      flex: 1 1 auto;
+      aspect-ratio: auto;
+    }
+
+    .home-section .lab-news-list .lab-card.view-card .lab-card-media {
+      flex: 0 0 auto;
+      aspect-ratio: 16 / 9;
+      max-height: none;
+    }
+
+    .home-section .lab-news-list .lab-card.view-card .lab-card-body {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+/* Phones: stacked media-row cards put the meta below the text as a wrapped
+   row (was a side rail that squeezed the title into a narrow column), and
+   news cards hug their content instead of a fixed 4:5 box with dead space. */
+@include lab-bp-down(md) {
+  .home-section .lab-outcomes .lab-card--media-row .lab-card-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--lab-space-2);
+  }
+
+  .home-section .lab-outcomes .lab-card--media-row .lab-card-text {
+    flex: 0 0 auto;
+  }
+
+  .home-section .lab-outcomes .lab-card--media-row .lab-card-meta {
+    order: 3;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--lab-space-1) var(--lab-space-3);
+    text-align: left;
+  }
+
+  .home-section .lab-news-list .lab-card.view-card {
+    aspect-ratio: auto;
+  }
+
+  .home-section .lab-news-list .lab-card.view-card .lab-card-media {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
+    max-height: none;
+  }
+
+  .home-section .lab-news-list .lab-card.view-card .lab-card-body {
+    flex: 1 1 auto;
+  }
 }
 

@@ -11,17 +11,41 @@
 }
 
 .lab-hero-brand,
+.lab-hero-motto,
 .lab-hero-title,
-.lab-hero-lead {
+.lab-hero-lead,
+.lab-hero-actions,
+.lab-hero-photo {
   animation: lab-fade-up $lab-duration-slow ease both;
 }
 
+.lab-hero-motto,
 .lab-hero-title {
   animation-delay: $lab-delay-2;
 }
 
-.lab-hero-lead {
+.lab-hero-lead,
+.lab-hero-actions {
   animation-delay: $lab-delay-4;
+}
+
+.lab-hero-photo {
+  animation-delay: $lab-delay-1;
+}
+
+/* The motto rule draws itself in right beneath the fade-up copy. */
+@keyframes lab-rule-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.lab-hero-motto::after {
+  transform-origin: left center;
+  animation: lab-rule-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .home-section.lab-major .lab-research-cards .lab-card {
@@ -63,10 +87,18 @@ a.lab-card:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .lab-hero-brand,
+  .lab-hero-motto,
+  .lab-hero-motto::after,
   .lab-hero-title,
   .lab-hero-lead,
+  .lab-hero-actions,
+  .lab-hero-photo,
   .home-section.lab-major .lab-research-cards .lab-card {
     animation: none;
+  }
+
+  .lab-hero-motto::after {
+    transform: none;
   }
 }
 

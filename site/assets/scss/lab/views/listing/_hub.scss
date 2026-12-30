@@ -133,24 +133,22 @@
   padding-right: 0;
 }
 
+
 /* Desktop hub header: tabs left · title centered · filters right, all on
    one shared column */
 @include lab-bp-up(lg) {
+  /* Title owns the first row (centred); tabs + filters share one fixed
+     control row so English labels never collide with the title. */
   .lab-list-header--hub .container {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
     grid-template-areas:
-      "tabs  title filters"
-      ".     lead  .";
-    align-items: end;
+      "title title title"
+      "lead  lead  lead"
+      "tabs  .     filters";
+    align-items: center;
     column-gap: $lab-space-6;
-  }
-
-  .lab-list-header--hub .lab-hub-tabs {
-    grid-area: tabs;
-    justify-self: start;
-    justify-content: flex-start;
-    margin-top: 0;
+    row-gap: $lab-space-4;
   }
 
   .lab-list-header--hub .lab-list-title {
@@ -162,17 +160,29 @@
   .lab-list-header--hub .lab-list-lead {
     grid-area: lead;
     justify-self: center;
+    margin: 0;
     text-align: center;
+  }
+
+  .lab-list-header--hub .lab-hub-tabs {
+    grid-area: tabs;
+    justify-self: start;
+    justify-content: flex-start;
+    margin-top: 0;
+    /* Keep every label at its natural width. */
+    max-width: none;
   }
 
   .lab-list-header--hub .lab-hub-filters {
     grid-area: filters;
-    justify-self: stretch;
-    align-self: end;
+    justify-self: end;
+    min-width: max-content;
   }
 
+  /* Search + year filter stay one line and never shrink. */
   .lab-list-header--hub .lab-hub-filters .lab-list-filters {
-    width: 100%;
+    width: max-content;
+    flex-wrap: nowrap;
     margin: 0;
   }
 }

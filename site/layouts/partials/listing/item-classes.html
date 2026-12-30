@@ -3,7 +3,11 @@
    Accepts singular or plural section names. */ -}}
 {{- $section := partial "functions/normalize-section.html" .section -}}
 {{- $item := .item -}}
-{{- $classes := slice (printf "year-%s" ($item.Date.Format "2006")) -}}
+{{- $year := $item.Date.Format "2006" -}}
+{{- if eq $section "patent" -}}
+  {{- with $item.Params.application_date -}}{{- $year = . | time.Format "2006" -}}{{- end -}}
+{{- end -}}
+{{- $classes := slice (printf "year-%s" $year) -}}
 {{- if eq $section "publications" -}}
   {{- $pubtype := "0" -}}
   {{- with $item.Params.publication_types }}{{ $pubtype = index . 0 }}{{ end -}}
@@ -12,6 +16,7 @@
   {{- with $item.Params.project_status }}{{ $classes = $classes | append (printf "status-%s" .) }}{{ end -}}
 {{- else if eq $section "patent" -}}
   {{- with $item.Params.patent_status }}{{ $classes = $classes | append (printf "status-%s" .) }}{{ end -}}
+  {{- with $item.Params.patent_type }}{{ $classes = $classes | append (printf "ptype-%s" .) }}{{ end -}}
 {{- else if eq $section "blog" -}}
   {{- range ($item.Params.categories | default slice) -}}
     {{- $classes = $classes | append (printf "cat-%s" (. | urlize)) -}}

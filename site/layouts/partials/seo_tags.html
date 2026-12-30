@@ -75,7 +75,7 @@
      all other pages use .Permalink. .Paginator is only touched on node pages,
      where Hugo guarantees it exists. */}}
 {{ $canonical := .Permalink }}
-{{ if and .IsBranch (gt .Paginator.TotalPages 1) }}
+{{ if and .IsBranch (gt (len .Pages) 0) (gt .Paginator.TotalPages 1) }}
   {{ $canonical = .Paginator.URL | absURL }}
 {{ end }}
 <link rel="canonical" href="{{ $canonical }}" />

@@ -9,7 +9,7 @@
   margin: 0 0 var(--lab-space-section-sm);
   padding: var(--lab-page-top) 0 0;
   text-align: center;
-  background: var(--lab-color-bg);
+  background: transparent;
 }
 
 .lab-article-header > .container {
@@ -21,14 +21,36 @@
   padding-right: var(--lab-page-gutter);
 }
 
+/* Back pill sits at the top-left of the reading column. */
+.lab-article-back {
+  display: flex;
+  justify-content: flex-start;
+  margin: 0 0 $lab-space-4;
+}
+
 .lab-article-title {
   /* Narrow column + title (reading pages) */
   @include lab-display-title;
+  position: relative;
   font-size: $lab-text-display-sm;
   margin: 0;
+  padding-bottom: $lab-space-3;
   color: var(--lab-color-fg);
   text-align: center;
   text-wrap: balance;
+}
+
+/* Same brand-gradient rule as list titles — one title language sitewide. */
+.lab-article-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: $lab-space-6;
+  height: $lab-focus-width;
+  border-radius: $lab-radius-pill;
+  background: var(--lab-gradient-brand);
 }
 
 /* Detail titles may run wider than the 700px reading column so most
@@ -312,49 +334,112 @@ html[lang^="zh"] .lab-list-intro > p:has(> strong:first-child) {
 }
 
 
-/* ---------- Previous / next item ---------- */
+/* ---------- Previous / next item — paired cards ---------- */
 .lab-prev-next {
   display: flex;
   justify-content: space-between;
-  gap: $lab-space-5;
+  align-items: stretch;
+  gap: $lab-space-4;
   margin-top: $lab-space-section;
 }
 
 .lab-prev-next-link {
   display: flex;
+  flex: 0 1 auto;
   flex-direction: column;
-  gap: $lab-space-1;
+  align-items: flex-start;
+  gap: $lab-space-2;
+  width: fit-content;
   min-width: 0;
+  /* Content-sized card, capped at just under half the row. */
   max-width: 48%;
+  margin: 0;
+  padding: $lab-space-3;
   color: inherit;
   text-decoration: none;
+  background: var(--lab-color-bg-raised);
+  border: $lab-hairline solid var(--lab-color-border-brand);
+  border-radius: $lab-radius-md;
+  box-shadow: var(--lab-color-elevate);
+  transition: border-color $lab-transition, box-shadow $lab-transition,
+    transform $lab-transition;
 }
 
+/* A lone "next" card still sits on the right edge. */
 .lab-prev-next-link--next {
   margin-left: auto;
+  align-items: flex-end;
   text-align: right;
 }
 
+.lab-prev-next-link:hover {
+  border-color: var(--lab-color-brand);
+  box-shadow: var(--lab-color-elevate-hover);
+  transform: translateY(-$lab-space-0-5);
+  text-decoration: none;
+}
+
+.lab-prev-next-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 $lab-focus-width var(--lab-color-brand);
+}
+
 .lab-prev-next-label {
+  display: inline-flex;
+  align-items: center;
+  gap: $lab-space-1-5;
   font-size: $lab-text-xs;
-  line-height: $lab-leading-snug;
+  font-weight: $lab-weight-medium;
+  line-height: $lab-leading-none;
   letter-spacing: $lab-tracking-ui;
   color: var(--lab-color-fg-muted);
 }
 
+.lab-prev-next-arrow {
+  flex: 0 0 auto;
+  width: $lab-icon-arrow;
+  height: $lab-icon-arrow;
+  transition: transform $lab-transition;
+}
+
+.lab-prev-next-link--prev:hover .lab-prev-next-arrow {
+  transform: translateX(-$lab-space-0-5);
+}
+
+.lab-prev-next-link--next:hover .lab-prev-next-arrow {
+  transform: translateX($lab-space-0-5);
+}
+
 .lab-prev-next-title {
+  /* Two-line clamp: long CN/EN titles stay readable, cards stay even. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
+  max-width: 100%;
   font-size: $lab-text-sm;
   font-weight: $lab-weight-medium;
   line-height: $lab-leading-snug;
   color: var(--lab-color-fg);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: break-word;
   transition: color $lab-transition;
 }
 
 .lab-prev-next-link:hover .lab-prev-next-title {
   color: var(--lab-color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-prev-next-link:hover {
+    transform: none;
+  }
+
+  .lab-prev-next-arrow,
+  .lab-prev-next-link:hover .lab-prev-next-arrow {
+    transition: none;
+    transform: none;
+  }
 }
 
 @include lab-bp-down(md) {
@@ -369,6 +454,7 @@ html[lang^="zh"] .lab-list-intro > p:has(> strong:first-child) {
 
   .lab-prev-next-link--next {
     margin-left: 0;
+    align-items: flex-start;
     text-align: left;
   }
 }

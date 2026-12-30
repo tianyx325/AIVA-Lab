@@ -1,0 +1,287 @@
+/* ── Patents · academic table (6 columns) ────────────────────────────
+   专利名称 / 发明人 / 专利号 / 全文链接 / PDF / 年份。
+   与奖项表格共用同一套视觉语言（浅蓝紫表头、白色表体、蓝紫链接、底部分页）。
+   每行 <tr> 仍是 .lab-list-item，由 lab-list-filter-engine.js 负责
+   搜索、年份筛选与前端分页（10 条/页）。
+*/
+
+.lab-list-page--patents {
+  --lab-list-column: #{$lab-award-table-width};
+  padding-bottom: var(--lab-space-7);
+  background: $lab-table-page-bg;
+}
+
+/* 筛选器靠右，与表格右缘对齐 */
+.lab-list-page--patents .lab-list-header .lab-list-filters {
+  justify-content: flex-end;
+  max-width: none;
+}
+
+/* 上下留白收紧：标题带更紧凑，表格紧随其后 */
+.lab-list-page--patents .lab-hub-sticky .lab-list-header {
+  padding-top: var(--lab-space-4);
+  padding-bottom: var(--lab-space-3);
+}
+
+.lab-list-page--patents .lab-hub-filters {
+  padding-bottom: var(--lab-space-3);
+}
+
+/* 表格主体与奖项页同宽（1120px）：覆盖 sticky 页的居中内边距公式（原按 900 列宽） */
+body:has(.page-body [data-lab-sticky]) .lab-list-page--patents .lab-list-body {
+  max-width: none;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: max(var(--lab-page-gutter), calc((100% - (#{$lab-award-table-width} + 2 * var(--lab-page-gutter))) / 2 + var(--lab-page-gutter)));
+  padding-right: max(var(--lab-page-gutter), calc((100% - (#{$lab-award-table-width} + 2 * var(--lab-page-gutter))) / 2 + var(--lab-page-gutter)));
+}
+
+.lab-list-page--patents .lab-list-body {
+  padding-top: 0;
+}
+
+.lab-patent-table-card {
+  margin-top: 0;
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid $lab-award-line;
+  border-radius: $lab-radius-md;
+  background: $lab-table-surface;
+  box-shadow: 0 2px 12px rgba(38, 52, 73, 0.06);
+}
+
+.lab-patent-table {
+  width: 100%;
+  min-width: 920px; /* 窄屏横向滚动，保证六列内容不被挤压截断 */
+  max-width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: $lab-table-title;
+  font-size: $lab-text-xs;
+  box-sizing: border-box;
+}
+
+/* 合计 100：27 + 21 + 22 + 11 + 9 + 10
+   列宽只由 <colgroup> 的这组类定义一次，表头与数据行共用。 */
+.lab-patent-col--title     { width: 27%; }
+.lab-patent-col--inventors { width: 21%; }
+.lab-patent-col--number    { width: 22%; }
+.lab-patent-col--fulltext  { width: 11%; }
+.lab-patent-col--pdf       { width: 9%; }
+.lab-patent-col--year      { width: 10%; }
+
+/* 表头：加高，极浅蓝紫底，水平 + 垂直居中 */
+.lab-patent-table th {
+  padding: var(--lab-space-4) var(--lab-space-3);
+  border-bottom: 1px solid $lab-award-line;
+  background: $lab-award-head-bg;
+  color: $lab-table-title;
+  font-size: $lab-text-xs;
+  font-weight: $lab-weight-semibold;
+  letter-spacing: $lab-tracking-label;
+  line-height: 1.6;
+  text-align: center;
+  vertical-align: middle;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 单元格：上下内边距约 20px，内容自然换行，不设固定行高 */
+.lab-patent-table td {
+  padding: 1.15rem var(--lab-space-3);
+  border-top: 1px solid $lab-award-line;
+  line-height: 1.7;
+  vertical-align: middle;
+  background: $lab-table-surface;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* 列对齐：除专利名称外，各列表头与数据统一水平 + 垂直居中 */
+.lab-patent-table td {
+  text-align: center;
+}
+
+/* 专利名称列：表头「专利名称」保持居中，标题内容左对齐 */
+.lab-patent-table td.lab-patent-cell--title {
+  text-align: left;
+}
+
+/* .lab-list-item is a flex column for card grids; table rows must stay rows. */
+.lab-patent-table tbody tr.lab-list-item {
+  display: table-row;
+}
+
+.lab-patent-table tbody tr {
+  transition: background-color 0.18s ease;
+}
+
+.lab-patent-table tbody tr:hover,
+.lab-patent-table tbody tr:hover td {
+  background: $lab-award-row-hover;
+}
+
+.lab-patent-table tbody tr.lab-list-item.is-filtered-out,
+.lab-patent-table tbody tr.lab-list-item.is-paged-out {
+  display: none;
+}
+
+/* 专利名称：加粗标题链接（保留原有详情页入口），悬停变蓝紫色 */
+.lab-patent-table a.lab-patent-title-link {
+  color: $lab-table-title;
+  font-weight: $lab-weight-semibold;
+  line-height: 1.55;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.lab-patent-table a.lab-patent-title-link:hover,
+.lab-patent-table a.lab-patent-title-link:focus-visible {
+  color: $lab-award-accent;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* 发明人：姓名完整显示，不在姓名中间断行 */
+.lab-patent-table .lab-patent-person {
+  display: inline-block;
+  color: $lab-table-title;
+  white-space: nowrap;
+}
+
+.lab-patent-sep {
+  color: $lab-table-muted;
+}
+
+.lab-patent-empty {
+  color: $lab-table-muted;
+}
+
+/* 专利号：原始号码完整显示 */
+.lab-patent-cell--number {
+  color: $lab-table-title;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 全文 / PDF：蓝紫色文字链接 */
+.lab-patent-table a.lab-patent-action {
+  color: $lab-award-accent;
+  font-weight: $lab-weight-medium;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.lab-patent-table a.lab-patent-action:hover,
+.lab-patent-table a.lab-patent-action:focus-visible {
+  color: $lab-award-accent-strong;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 年份：水平 + 垂直居中（td 已是 vertical-align: middle） */
+.lab-patent-table td.lab-patent-cell--year {
+  white-space: nowrap;
+  color: $lab-table-muted;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-patent-table td.lab-patent-cell--year time {
+  display: inline-block;
+}
+
+/* 空状态由过滤引擎插入，位置在表格卡片之后 */
+.lab-list-page--patents .lab-filter-empty {
+  margin-top: var(--lab-space-4);
+}
+
+/* 底部分页：上一页 / 页码 / 下一页，蓝紫色主题 */
+.lab-list-page--patents .lab-pagination {
+  margin-top: var(--lab-space-4);
+}
+
+.lab-list-page--patents .lab-pagination-list {
+  gap: var(--lab-space-2);
+}
+
+.lab-list-page--patents .lab-pagination-link {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 var(--lab-space-2);
+  border: 1px solid $lab-award-line;
+  border-radius: 8px;
+  background: $lab-table-surface;
+  color: $lab-table-muted;
+  font-size: $lab-text-xs;
+  font-weight: $lab-weight-medium;
+  letter-spacing: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.lab-list-page--patents .lab-pagination-link--text {
+  min-width: auto;
+  padding: 0 var(--lab-space-3);
+  letter-spacing: $lab-tracking-ui;
+}
+
+.lab-list-page--patents .lab-pagination-link:hover:not(.is-disabled):not(.is-current) {
+  border-color: $lab-award-accent-border;
+  background: $lab-award-accent-soft;
+  color: $lab-award-accent-strong;
+}
+
+.lab-list-page--patents .lab-pagination-link.is-current {
+  border-color: $lab-award-accent;
+  background: $lab-award-accent;
+  color: $lab-white;
+  font-weight: $lab-weight-semibold;
+}
+
+.lab-list-page--patents .lab-pagination-link.is-disabled {
+  border-color: $lab-award-line;
+  background: $lab-table-surface;
+  color: color-mix(in srgb, $lab-table-muted 55%, $lab-table-surface);
+  cursor: default;
+}
+
+.lab-list-page--patents .lab-pagination-link:focus-visible {
+  outline: $lab-focus-width solid rgba($lab-award-accent, 0.5);
+  outline-offset: $lab-focus-offset;
+}
+
+/* 手机端：筛选器换行，表格内边距收紧，分页间距收紧 */
+@include lab-bp-down(md) {
+  .lab-list-page--patents .lab-list-header .lab-list-filters {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow-x: visible;
+  }
+
+  .lab-list-page--patents .lab-list-header .lab-list-filters .filter-search {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lab-list-page--patents .lab-list-body {
+    margin-top: var(--lab-space-2);
+  }
+
+  .lab-patent-table th {
+    padding: var(--lab-space-3) var(--lab-space-2);
+  }
+
+  .lab-patent-table td {
+    padding: var(--lab-space-3) var(--lab-space-2);
+  }
+
+  .lab-list-page--patents .lab-pagination-list {
+    gap: var(--lab-space-1);
+  }
+}
