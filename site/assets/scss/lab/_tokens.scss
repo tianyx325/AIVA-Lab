@@ -40,6 +40,7 @@ $lab-fs-border: #E2E8F0 !default;
 $lab-fs-arrow-bg: #EEF2FF !default;
 $lab-fs-icon-bg: #EFF6FF !default; /* research card icon box */
 $lab-fs-serif: "EB Garamond", "Songti SC", "Noto Serif SC", serif !default;
+$lab-fs-width: 83.5rem !default; /* 1336px first-screen column: nav / hero copy / advisors share both edges (1400px mockup wrap − 2×32px padding) */
 $lab-ice: #F2EEF9 !default;
 $lab-ice-soft: #FAF9FC !default;
 $lab-tech-line: rgba($lab-blue, 0.18) !default;
@@ -513,6 +514,7 @@ $lab-leading-loose: 1.6 !default;
 
   /* Layout */
   --lab-content-width: #{$lab-content-width};
+  --lab-fs-width: #{$lab-fs-width};
   --lab-home-content-width: #{$lab-home-content-width};
   --lab-detail-width: #{$lab-detail-width};
   --lab-list-media-row-width: #{$lab-list-media-row-width};

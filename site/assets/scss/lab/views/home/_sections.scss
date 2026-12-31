@@ -643,7 +643,7 @@ $lab-home-sections: (
 /* ── First-screen redesign · 导师团队 (approved 2026-12-30 mockup) ──
    Scoped to the homepage advisors strip only: centred title with hairlines
    and a short blue rule, three narrower/taller white horizontal cards
-   (~1260px container, ~140px tall), circular avatars, name above role,
+   (shared first-screen column width, ~140px tall), circular avatars,
    chevron. Pulled up so nav + hero + advisor cards fit one desktop screen.
    Outcomes / news / members page are untouched. */
 .home-section.lab-people-head .section-head::before {
@@ -671,7 +671,7 @@ body.dark .home-section.lab-people-head .section-head h2 {
 
 @include lab-bp-up(lg) {
   body.lab-page--home .lab-people-section .lab-people-grid--advisors {
-    --lab-advisor-grid-w: min(78.75rem, calc(100vw - 2 * var(--lab-page-gutter)));
+    --lab-advisor-grid-w: min(var(--lab-fs-width), calc(100vw - #{$lab-space-5}));
     width: var(--lab-advisor-grid-w);
     max-width: none;
     margin-left: calc((100% - var(--lab-advisor-grid-w)) / 2);
