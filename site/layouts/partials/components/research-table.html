@@ -13,6 +13,7 @@
 <div class="lab-research-grid">
   {{- range $pages }}
   <article class="lab-research-card">
+    <div class="lab-research-card-head">
     <div class="lab-research-icon" aria-hidden="true">
       {{- if eq .Params.placeholder_art "agent" }}
       <svg viewBox="0 0 24 24" focusable="false"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/><circle cx="12" cy="12" r="1.6"/></svg>
@@ -27,6 +28,7 @@
     <h2 class="lab-research-card-title">
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     </h2>
+    </div>
     <p class="lab-research-card-text">{{ .Params.summary | default .Summary | plainify }}</p>
     {{- with .Params.keywords }}
     <ul class="lab-research-tags">
