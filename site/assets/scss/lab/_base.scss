@@ -156,7 +156,7 @@ body {
 .nav-link.active,
 .navbar .nav-item.active > .nav-link,
 .navbar-nav .nav-link.active {
-  color: var(--lab-color-brand);
+  color: var(--lab-color-nav-active);
 }
 
 .article-style a,
@@ -420,12 +420,12 @@ a.lab-member-card:focus-visible {
 }
 
 #navbar-main .lab-navbar-links > .nav-item > .nav-link.active {
-  color: var(--lab-color-brand);
+  color: var(--lab-color-nav-active);
   font-weight: $lab-weight-semibold;
 }
 
 #navbar-main .lab-navbar-links > .nav-item > .nav-link.active:hover {
-  color: var(--lab-color-brand);
+  color: var(--lab-color-nav-active);
 }
 
 #navbar-main .lab-navbar-links > .nav-item > .nav-link:not(.active):hover,
