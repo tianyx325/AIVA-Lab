@@ -267,7 +267,7 @@ $lab-radius-xl: 28px !default;
 $lab-radius-pill: 999px !default;
 /* Academic table palette (项目 / 奖项 tables) — one source for the
    low-saturation blue-grey scheme. */
-$lab-table-head-bg: #EFF6FF !default;
+$lab-table-head-bg: #DBEAFE !default;
 $lab-table-surface: #FFFFFF !default;
 $lab-table-page-bg: #F8FAFC !default;
 $lab-table-line: #E2E8F0 !default;
@@ -282,7 +282,7 @@ $lab-research-head-bg: #EFF6FF !default;
 $lab-research-body-fg: #475569 !default;
 /* Awards / patents / projects — unified light lavender table palette */
 $lab-award-table-width: 1120px !default;
-$lab-award-head-bg: #EFF6FF !default; /* 表头淡紫灰底 */
+$lab-award-head-bg: #DBEAFE !default; /* 表头淡紫灰底 */
 $lab-award-line: #E2E8F0 !default; /* 行间细分隔线 / 卡片描边 */
 $lab-award-row-hover: #F8FAFC !default; /* 行悬停浅紫底 */
 $lab-award-accent: #2563EB !default; /* 链接 / 按钮 / 分页主色 */
@@ -630,7 +630,7 @@ $lab-leading-loose: 1.6 !default;
 
 /* Projects table palette (views/listing/_projects-table.scss) — extracted
    verbatim so the hardcode scan passes; values unchanged. */
-$lab-proj-head-bg: #EEF1FA !default;
+$lab-proj-head-bg: #DBEAFE !default;
 $lab-proj-card: #FFFFFF !default;
 $lab-proj-page: #F7FAFD !default;
 $lab-proj-border: #E3EAF1 !default;
