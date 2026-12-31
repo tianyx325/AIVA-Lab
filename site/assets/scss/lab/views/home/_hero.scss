@@ -37,8 +37,8 @@ body.lab-page--home .page-header.scrolled {
     0 4px 14px color-mix(in srgb, $lab-home-primary 6%, transparent);
 }
 
-/* Desktop: widen the capsule by its inner 7px gutters so the content inside
-   the navbar lines up with the 1200px homepage column edge-to-edge. */
+/* Desktop: capsule outer edges line up with the shared first-screen
+   column (--lab-fs-width), same as hero copy and advisor cards. */
 @include lab-bp-up(lg) {
   body.lab-page--home .page-header {
     left: 0;
@@ -46,8 +46,8 @@ body.lab-page--home .page-header.scrolled {
     margin-left: auto;
     margin-right: auto;
     transform: none;
-    width: min(100% - #{$lab-space-5}, calc(var(--lab-navbar-width) + 2 * var(--lab-navbar-gutter)));
-    max-width: calc(var(--lab-navbar-width) + 2 * var(--lab-navbar-gutter));
+    width: min(100% - #{$lab-space-5}, var(--lab-fs-width));
+    max-width: var(--lab-fs-width);
   }
 }
 
@@ -74,9 +74,9 @@ body.lab-page--home .page-header.scrolled {
   content: none;
 }
 
-/* Hero copy keeps the 1200px column left edge (same as the research cards
-   below); the campus photo now breaks out to the right viewport edge, like
-   the reference mock — large, edge-to-edge and feather-faded into the page. */
+/* Hero copy keeps the shared first-screen column left edge (same as the
+   navbar and advisor cards); the campus photo breaks out to the right
+   viewport edge, like the reference mock — large, edge-to-edge and feather-faded into the page. */
 .page-body .home-section.lab-hero-section > .container {
   position: relative;
   z-index: $lab-z-raised;
@@ -105,8 +105,9 @@ body.lab-page--home .page-header.scrolled {
   width: 100%;
   max-width: none;
   margin: 0;
-  /* copy block aligns to the 1200px site column; photo runs to the right edge */
-  padding-left: max(var(--lab-page-gutter), calc((100% - 1200px) / 2));
+  /* copy block aligns to the first-screen column; photo runs to the right edge.
+     Below the column width the 1rem inset matches the navbar side inset. */
+  padding-left: max(#{$lab-space-3}, calc((100% - var(--lab-fs-width)) / 2));
   padding-right: 0;
   box-sizing: border-box;
   text-align: left;
