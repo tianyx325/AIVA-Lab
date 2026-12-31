@@ -20,7 +20,33 @@
 /* Page-level tint — isolated to the projects list page so no other hub
    inherits it. */
 .lab-list-page--projects {
-  background: $lab-proj-page;
+  --lab-list-column: 896px; /* mockup 960px wrap − 2×32px padding */
+  background:
+    radial-gradient(900px 420px at 50% -80px, color-mix(in srgb, $lab-fs-icon-bg-2 40%, transparent), transparent),
+    $lab-fs-bg;
+}
+
+.lab-list-page--projects .lab-list-title {
+  color: $lab-fs-navy;
+  font-family: $lab-fs-serif;
+  font-size: 2.625rem;
+}
+
+.lab-list-page--projects .lab-list-title::after {
+  width: 52px;
+  height: 3px;
+  background: $lab-fs-blue;
+}
+
+/* No lead sentence on projects page (user confirmed mockup). */
+.lab-list-page--projects .lab-list-lead {
+  display: none;
+}
+
+.lab-list-page--projects .lab-list-body.container {
+  width: 100%;
+  max-width: calc(896px + 2 * var(--lab-page-gutter));
+  margin-inline: auto;
 }
 
 .lab-list-page--projects .lab-list-header .lab-list-filters {
@@ -42,9 +68,9 @@
   overflow-x: auto;
   overflow-y: visible;
   border: 1px solid $lab-proj-border !important; /* hardcode-allow: override vendor table styles */
-  border-radius: 14px !important; /* hardcode-allow: override vendor table styles */
+  border-radius: 20px !important; /* hardcode-allow: override vendor table styles */
   background: $lab-proj-card !important; /* hardcode-allow: override vendor table styles */
-  box-shadow: none;
+  box-shadow: 0 10px 30px color-mix(in srgb, $lab-fs-navy 6%, transparent);
 }
 
 .lab-project-table {
@@ -53,7 +79,7 @@
   border-collapse: collapse;
   table-layout: fixed;
   color: $lab-proj-ink;
-  font-size: $lab-text-xs;
+  font-size: 0.96875rem;
   box-sizing: border-box;
 }
 
@@ -72,11 +98,11 @@
 :root[lang|="en"] .lab-project-col--status { width: 16%; }
 
 .lab-project-table th {
-  padding: var(--lab-space-3) var(--lab-space-4);
-  border-bottom: 1px solid $lab-proj-border;
-  background: $lab-award-head-bg;
-  color: $lab-proj-ink;
-  font-size: $lab-text-xs;
+  padding: 1rem 1.375rem;
+  border-bottom: 0;
+  background: $lab-fs-navy;
+  color: $lab-proj-card;
+  font-size: 0.9375rem;
   font-weight: $lab-weight-semibold;
   letter-spacing: $lab-tracking-label;
   line-height: 1.6;
@@ -86,8 +112,9 @@
 }
 
 .lab-project-table td {
-  padding: var(--lab-space-3) var(--lab-space-4);
-  border-top: 1px solid $lab-proj-border;
+  padding: 1.0625rem 1.375rem;
+  border-top: 1px solid color-mix(in srgb, $lab-fs-card-border 65%, $lab-proj-card);
+  text-align: center;
   line-height: 1.7;
   vertical-align: middle;
   background: $lab-proj-card;
@@ -152,14 +179,14 @@
 }
 
 .lab-project-table .lab-project-name {
-  color: $lab-proj-ink !important; /* hardcode-allow: override vendor table styles */
+  color: $lab-fs-navy !important; /* hardcode-allow: override vendor table styles */
   font-weight: $lab-weight-semibold;
   line-height: 1.55;
   transition: color 0.18s ease;
 }
 
 .lab-project-table .lab-project-name:hover {
-  color: $lab-proj-link !important; /* hardcode-allow: override vendor table styles */
+  color: $lab-fs-blue !important; /* hardcode-allow: override vendor table styles */
 }
 
 .lab-project-table .lab-project-pi,
@@ -182,7 +209,8 @@
 }
 
 .lab-project-cell--year {
-  color: $lab-proj-muted;
+  color: $lab-fs-navy;
+  font-family: $lab-fs-serif;
   font-variant-numeric: tabular-nums;
   font-weight: $lab-weight-body;
   background: transparent;
@@ -207,8 +235,8 @@
 }
 
 .lab-project-status--completed {
-  background: $lab-proj-hover;
-  color: $lab-proj-muted;
+  background: $lab-proj-done-bg;
+  color: $lab-fs-lead-muted;
 }
 
 /* Phones: one card per project, no horizontal table. */
@@ -315,6 +343,10 @@
    readable instead of painting a white table on a dark page. */
 .dark .lab-list-page--projects {
   background: var(--lab-color-bg);
+}
+
+.dark .lab-list-page--projects .lab-list-title {
+  color: var(--lab-color-fg);
 }
 
 .dark .lab-list-page--projects .lab-project-table-card {

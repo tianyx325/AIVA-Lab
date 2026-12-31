@@ -122,16 +122,16 @@
   line-height: $lab-leading-snug;
 }
 
-/* 标题深蓝（选择器加页面前缀，压过全局链接紫色） */
+/* 标题深蓝（全局链接紫色优先级更高，需 !important 压过） */
 .lab-list-page--research .lab-research-card-title a {
-  color: $lab-fs-navy;
+  color: $lab-fs-navy !important; /* hardcode-allow: override vendor link colour */
   text-decoration: none;
   transition: color $lab-duration-normal ease;
 }
 
 .lab-list-page--research .lab-research-card-title a:hover,
 .lab-list-page--research .lab-research-card-title a:focus-visible {
-  color: $lab-fs-blue;
+  color: $lab-fs-blue !important; /* hardcode-allow: override vendor link colour */
   text-decoration: none;
 }
 
@@ -221,12 +221,12 @@
 }
 
 .dark .lab-list-page--research .lab-research-card-title a {
-  color: var(--lab-color-fg);
+  color: var(--lab-color-fg) !important; /* hardcode-allow: override vendor link colour */
 }
 
 .dark .lab-list-page--research .lab-research-card-title a:hover,
 .dark .lab-list-page--research .lab-research-card-title a:focus-visible {
-  color: var(--lab-color-brand-strong);
+  color: var(--lab-color-brand-strong) !important; /* hardcode-allow: override vendor link colour */
 }
 
 .dark .lab-research-card-text {
