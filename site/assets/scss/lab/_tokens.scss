@@ -6,8 +6,8 @@
    Do NOT dump a second copy via assets/css/custom.css. */
 
 /* ═══ PRIMITIVE · COLOR SEEDS ═══ */
-$lab-blue: #6B35B8 !default; /* 与实验室 Logo 一致的学术紫主色 */
-$lab-page-bg: #F7F6FA !default; /* 浅灰白页面底色 */
+$lab-blue: #2563EB !default; /* 全站主色：亮蓝（紫色仅导航高亮） */
+$lab-page-bg: #F8FAFC !default; /* 浅灰白页面底色 */
 $lab-white: #fff !default;
 $lab-black: #000 !default;
 
@@ -15,18 +15,20 @@ $lab-black: #000 !default;
    Additive layer: a vivid brand ramp + ice/glass surfaces for the hero
    illustration, navbar glass and advisor cards. Keeps $lab-blue intact so
    theme sync (minimal.toml / lab.yaml) stays valid. */
-$lab-blue-vivid: #8A5CE6 !default;
-$lab-blue-deep: #4E249C !default;
-$lab-purple: #8A5CE6 !default; /* 明亮紫辅助色 */
+$lab-blue-vivid: #3B82F6 !default;
+$lab-blue-deep: #1E3A5F !default;
+$lab-purple: #2563EB !default; /* 辅助蓝（原紫已全站替换） */
+$lab-nav-active: #6B35B8 !default; /* 紫色仅保留导航当前页高亮 */
+$lab-nav-active-dark: #B79CF2 !default;
 
 /* ═══ HOMEPAGE · light palette (scoped to body.lab-page--home, never global) ═══ */
-$lab-home-bg: #F7F6FA !default;        /* 浅灰白页面底色 */
+$lab-home-bg: #F8FAFC !default;        /* 浅灰白页面底色 */
 $lab-home-card: #FFFFFF !default;      /* 卡片纯白 */
-$lab-home-primary: #6B35B8 !default;   /* 主页主色 — 取自 Logo 深紫 */
-$lab-home-secondary: #8A5CE6 !default; /* 主页辅助紫 */
-$lab-home-ink: #1C1830 !default;       /* 标题墨色 */
-$lab-home-muted: #676178 !default;     /* 正文次级文字 */
-$lab-home-border: #E7E2F0 !default;    /* 浅紫灰细边框 */
+$lab-home-primary: #1E3A5F !default;   /* 主页主色 — 取自 Logo 深紫 */
+$lab-home-secondary: #2563EB !default; /* 主页辅助紫 */
+$lab-home-ink: #1E3A5F !default;       /* 标题墨色 */
+$lab-home-muted: #475569 !default;     /* 正文次级文字 */
+$lab-home-border: #E2E8F0 !default;    /* 浅紫灰细边框 */
 /* Homepage first screen (nav + hero + advisors) — approved 2026-12-30 mockup:
    white / navy / blue / gold, scoped to the first screen only so outcomes,
    news and other pages keep the existing palette. */
@@ -45,39 +47,39 @@ $lab-fs-card-border: #E6EDF5 !default; /* research card / lead pill border */
 $lab-fs-lead-muted: #64748B !default; /* research lead pill text */
 $lab-fs-serif: "EB Garamond", "Songti SC", "Noto Serif SC", serif !default;
 $lab-fs-width: 83.5rem !default; /* 1336px first-screen column: nav / hero copy / advisors share both edges (1400px mockup wrap − 2×32px padding) */
-$lab-ice: #F2EEF9 !default;
-$lab-ice-soft: #FAF9FC !default;
+$lab-ice: #EFF6FF !default;
+$lab-ice-soft: #F8FAFC !default;
 $lab-tech-line: rgba($lab-blue, 0.18) !default;
 $lab-tech-grid-line: rgba($lab-blue, 0.07) !default;
 $lab-glow-blue: rgba($lab-blue-vivid, 0.26) !default;
 $lab-glow-cyan: rgba(94, 168, 255, 0.22) !default;
 /* Hero backdrop tint — cool lavender that bridges blue and the artwork fog */
-$lab-hero-lavender: #D9CCEB !default;
+$lab-hero-lavender: #BFDBFE !default;
 $lab-gradient-brand: linear-gradient(135deg, $lab-blue-vivid 0%, $lab-blue 58%, $lab-blue-deep 100%) !default;
-$lab-gradient-hero: linear-gradient(180deg, #FAF9FC 0%, $lab-home-bg 100%) !default;
-$lab-gradient-hero-dark: linear-gradient(180deg, #171322 0%, #110E1A 55%, #110E1A 100%) !default;
+$lab-gradient-hero: linear-gradient(180deg, #F8FAFC 0%, $lab-home-bg 100%) !default;
+$lab-gradient-hero-dark: linear-gradient(180deg, #0F1B2D 0%, #0B1220 55%, #0B1220 100%) !default;
 $lab-gradient-glass: linear-gradient(150deg, rgba($lab-white, 0.94), rgba($lab-ice, 0.64)) !default;
 $lab-gradient-glass-dark: linear-gradient(150deg, rgba($lab-white, 0.10), rgba($lab-white, 0.03)) !default;
 
 /* ═══ LIGHT · 紫色品牌阶梯（与 Logo 一致，白/浅灰底） ═══ */
-$lab-blue-wash: #F1ECFA !default;
-$lab-surface-alt: #F1EEF8 !default;
+$lab-blue-wash: #EFF6FF !default;
+$lab-surface-alt: #F1F5F9 !default;
 $lab-card-bg: #FFFFFF !default;
-$lab-placeholder-bg: #E4DAF4 !default;
+$lab-placeholder-bg: #DBEAFE !default;
 $lab-navbar-bg: $lab-card-bg !default;
 $lab-disabled-bg: $lab-surface-alt !default;
 /* 正文墨色：深紫灰，避免纯黑 */
-$lab-ink: #1C1830 !default;
-$lab-muted: #66617A !default;
-$lab-stroke: #E5E0F0 !default;
+$lab-ink: #1E3A5F !default;
+$lab-muted: #475569 !default;
+$lab-stroke: #E2E8F0 !default;
 $lab-sheen: rgba($lab-white, 0.55) !default;
 $lab-ph-ink: rgba($lab-ink, 0.14) !default;
 $lab-ph-ink-soft: rgba($lab-ink, 0.09) !default;
 
 /* CTA accent — 同属紫色系 */
-$lab-accent: #8A5CE6 !default;
-$lab-accent-soft: #F2EDFA !default;
-$lab-on-accent: #2B1455 !default;
+$lab-accent: #2563EB !default;
+$lab-accent-soft: #EFF6FF !default;
+$lab-on-accent: #1E3A5F !default;
 $lab-accent-dark: mix($lab-white, $lab-accent, 12%) !default;
 
 /* System colors (LC) */
@@ -265,28 +267,28 @@ $lab-radius-xl: 28px !default;
 $lab-radius-pill: 999px !default;
 /* Academic table palette (项目 / 奖项 tables) — one source for the
    low-saturation blue-grey scheme. */
-$lab-table-head-bg: #F4F1FA !default;
+$lab-table-head-bg: #EFF6FF !default;
 $lab-table-surface: #FFFFFF !default;
-$lab-table-page-bg: #F7F6FA !default;
-$lab-table-line: #E8E4F1 !default;
-$lab-table-title: #221D35 !default;
-$lab-table-muted: #747085 !default;
-$lab-table-link: #6B35B8 !default;
-$lab-table-hover: #F6F3FB !default;
+$lab-table-page-bg: #F8FAFC !default;
+$lab-table-line: #E2E8F0 !default;
+$lab-table-title: #1E3A5F !default;
+$lab-table-muted: #64748B !default;
+$lab-table-link: #2563EB !default;
+$lab-table-hover: #F8FAFC !default;
 $lab-table-green-bg: #EFF6EF !default;
 $lab-table-green-fg: #4C7A54 !default;
 /* /research/ 研究方向表 — 浅紫表头 + 深灰正文（页面专属配色） */
-$lab-research-head-bg: #F2EDFA !default;
-$lab-research-body-fg: #626273 !default;
+$lab-research-head-bg: #EFF6FF !default;
+$lab-research-body-fg: #475569 !default;
 /* Awards / patents / projects — unified light lavender table palette */
 $lab-award-table-width: 1120px !default;
-$lab-award-head-bg: #F4F1FA !default; /* 表头淡紫灰底 */
-$lab-award-line: #EAE6F2 !default; /* 行间细分隔线 / 卡片描边 */
-$lab-award-row-hover: #FAF8FD !default; /* 行悬停浅紫底 */
-$lab-award-accent: #6B35B8 !default; /* 链接 / 按钮 / 分页主色 */
-$lab-award-accent-strong: #53279C !default; /* 悬停加深 */
-$lab-award-accent-border: #D8CCEC !default; /* 浅紫描边 */
-$lab-award-accent-soft: #F3EEFA !default; /* 悬停淡紫底 */
+$lab-award-head-bg: #EFF6FF !default; /* 表头淡紫灰底 */
+$lab-award-line: #E2E8F0 !default; /* 行间细分隔线 / 卡片描边 */
+$lab-award-row-hover: #F8FAFC !default; /* 行悬停浅紫底 */
+$lab-award-accent: #2563EB !default; /* 链接 / 按钮 / 分页主色 */
+$lab-award-accent-strong: #1E3A5F !default; /* 悬停加深 */
+$lab-award-accent-border: #BFDBFE !default; /* 浅紫描边 */
+$lab-award-accent-soft: #EFF6FF !default; /* 悬停淡紫底 */
 
 $lab-focus-width: 2px !default;
 $lab-focus-offset: 2px !default;
@@ -357,23 +359,23 @@ $lab-align-glyph-nudge: 0.03em !default; /* uppercase mono glyph sits high → n
 $lab-align-arrow-nudge: -0.03em !default; /* "→" glyph sits low → nudge up */
 
 /* Placeholder cover hues — one violet family */
-$lab-ph-hue-violet: #8A5CE6 !default;
-$lab-ph-hue-green: #7C6BD9 !default;
-$lab-ph-hue-gold: #B9A6E8 !default;
+$lab-ph-hue-violet: #2563EB !default;
+$lab-ph-hue-green: #3B82F6 !default;
+$lab-ph-hue-gold: #A16207 !default;
 
 /* ═══ DARK · 紫调夜间色阶（避免纯黑） ═══ */
-$lab-night-page: #110E1A !default;
-$lab-night-alt: #171322 !default;
-$lab-night-raised: #1E192C !default;
-$lab-night-line: #2D2540 !default;
-$lab-night-edge: #473A63 !default;
-$lab-night-ink: #F5F2FB !default;
-$lab-night-secondary: #B6AEC9 !default;
-$lab-night-muted: #8A829F !default;
-$lab-night-wash: #2A2140 !default;
+$lab-night-page: #0B1220 !default;
+$lab-night-alt: #0F1B2D !default;
+$lab-night-raised: #16263D !default;
+$lab-night-line: #24344D !default;
+$lab-night-edge: #3B5B8C !default;
+$lab-night-ink: #F1F5F9 !default;
+$lab-night-secondary: #CBD5E1 !default;
+$lab-night-muted: #94A3B8 !default;
+$lab-night-wash: #1E3A5F !default;
 $lab-night-navbar: $lab-night-raised !default;
 $lab-night-glass: color-mix(in srgb, $lab-night-raised 82%, transparent) !default;
-$lab-night-placeholder: #171322 !default;
+$lab-night-placeholder: #0F1B2D !default;
 $lab-night-sheen: rgba($lab-white, 0.06) !default;
 /* Night neumorphic controls (theme-dropdown / lab-top-btn / pagination text):
    inset top highlight · inset bottom shadow · outer drop — consumed in _dark.scss */
@@ -454,6 +456,7 @@ $lab-leading-loose: 1.6 !default;
   --lab-color-on-accent: #{$lab-on-accent};
 
   --lab-color-brand: #{$lab-blue};
+  --lab-color-nav-active: #{$lab-nav-active};
   --lab-color-brand-strong: #{$lab-blue-vivid};
   --lab-color-brand-deep: #{$lab-blue-deep};
   --lab-color-accent: #{$lab-accent};
@@ -585,6 +588,7 @@ $lab-leading-loose: 1.6 !default;
   --lab-color-on-accent: #{$lab-on-accent};
 
   --lab-color-brand: #{$lab-blue-dark};
+  --lab-color-nav-active: #{$lab-nav-active-dark};
   --lab-color-brand-strong: #{$lab-blue-dark};
   --lab-color-brand-deep: #{$lab-night-edge};
   --lab-color-accent: #{$lab-accent-dark};
@@ -630,9 +634,9 @@ $lab-proj-head-bg: #EEF1FA !default;
 $lab-proj-card: #FFFFFF !default;
 $lab-proj-page: #F7FAFD !default;
 $lab-proj-border: #E3EAF1 !default;
-$lab-proj-ink: #263449 !default;
+$lab-proj-ink: #1E3A5F !default;
 $lab-proj-muted: #737F91 !default;
-$lab-proj-link: #8298C4 !default;
+$lab-proj-link: #2563EB !default;
 $lab-proj-ok-bg: #DCFCE7 !default;
 $lab-proj-ok: #15803D !default;
 $lab-proj-done-bg: #F1F5F9 !default; /* completed status pill */

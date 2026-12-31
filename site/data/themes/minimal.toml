@@ -1,27 +1,27 @@
-# Brand violet taken from the AIVA logo (#6B35B8); light pages use #F7F6FA
+# Brand violet taken from the AIVA logo (#2563EB); light pages use #F8FAFC
 name = "Minimal"
 
 [light]
-  primary = "#6B35B8"
+  primary = "#2563EB"
 
   menu_primary = "#FFFFFF"
-  menu_text = "#1C1830"
+  menu_text = "#1E3A5F"
   menu_text_active = "#6B35B8"
-  menu_title = "#1C1830"
+  menu_title = "#1E3A5F"
 
-  home_section_odd = "#F7F6FA"
-  home_section_even = "#F7F6FA"
+  home_section_odd = "#F8FAFC"
+  home_section_even = "#F8FAFC"
 
 [dark]
-  primary = "#946ECC"
+  primary = "#93C5FD"
 
-  link = "#946ECC"
-  link_hover = "#B79CF2"
+  link = "#93C5FD"
+  link_hover = "#BFDBFE"
 
-  menu_primary = "#1E192C"
-  menu_text = "#F5F2FB"
-  menu_text_active = "#946ECC"
-  menu_title = "#F5F2FB"
+  menu_primary = "#16263D"
+  menu_text = "#F1F5F9"
+  menu_text_active = "#B79CF2"
+  menu_title = "#F1F5F9"
 
-  home_section_odd = "#110E1A"
-  home_section_even = "#110E1A"
+  home_section_odd = "#0B1220"
+  home_section_even = "#0B1220"
