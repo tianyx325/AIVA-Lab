@@ -1,4 +1,4 @@
-# AIVA Lab — purple brand palette derived from the lab logo (#2563EB)
+# AIVA Lab — purple brand palette derived from the lab logo (#6B35B8)
 hugoblox:
   meta:
     format: "hugoblox-theme@1"
@@ -6,36 +6,36 @@ hugoblox:
     vendor: "lab-xiao"
     version: "1.1.0"
     license: "MIT"
-    description: "Brand #2563EB · accent #2563EB · ink #1E3A5F · white / light-grey"
+    description: "Brand #6B35B8 · accent #8A5CE6 · ink #1C1830 · white / light-grey"
 
   type: "dual"
 
   light:
     colors:
-      primary: "#2563EB"
-      secondary: "#1E3A5F"
-      neutral: "#475569"
+      primary: "#6B35B8"
+      secondary: "#1C1830"
+      neutral: "#66617A"
     surfaces:
-      background: "#F8FAFC"
-      foreground: "#1E3A5F"
+      background: "#F7F6FA"
+      foreground: "#1C1830"
       header:
         background: "#FFFFFF"
-        foreground: "#1E3A5F"
+        foreground: "#1C1830"
       footer:
-        background: "#F8FAFC"
-        foreground: "#475569"
+        background: "#F7F6FA"
+        foreground: "#66617A"
 
   dark:
     colors:
-      primary: "#93C5FD"
-      secondary: "#F1F5F9"
-      neutral: "#CBD5E1"
+      primary: "#946ECC"
+      secondary: "#F5F2FB"
+      neutral: "#B6AEC9"
     surfaces:
-      background: "#0B1220"
-      foreground: "#F1F5F9"
+      background: "#110E1A"
+      foreground: "#F5F2FB"
       header:
-        background: "#16263D"
-        foreground: "#F1F5F9"
+        background: "#1E192C"
+        foreground: "#F5F2FB"
       footer:
-        background: "#0B1220"
-        foreground: "#CBD5E1"
+        background: "#110E1A"
+        foreground: "#B6AEC9"
