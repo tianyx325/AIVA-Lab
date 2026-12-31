@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = join(root, "public");
-const basePath = "/lab_xiao/";
+const basePath = "/AIVA-Lab/";
 
 if (!existsSync(publicDir)) {
   console.error("public/ not found — run `npm run build` first.");
